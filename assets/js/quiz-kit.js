@@ -147,7 +147,6 @@
           <p class="qk-best" id="qk-best-start"></p>
           <div class="qk-links">
             <a class="mm-back-link" href="../oyunlar.html">← Tüm oyunlar</a>
-            ${cfg.note ? `<a class="mm-back-link" href="${cfg.note}">Konu anlatımı</a>` : ""}
           </div>
         </div>
       </div>
@@ -164,7 +163,6 @@
           <button class="qk-start" id="qk-again">Yeniden oyna</button>
           <div class="qk-links">
             <a class="mm-back-link" href="../oyunlar.html">← Tüm oyunlar</a>
-            ${cfg.note ? `<a class="mm-back-link" href="${cfg.note}">Konu anlatımını oku</a>` : ""}
           </div>
         </div>
       </div>`;
