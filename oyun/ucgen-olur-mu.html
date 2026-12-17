@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Üçgen Olur mu? | Merakla Matematik</title>
+    <meta name="description" content="Üçgen eşitsizliği ve Pisagor bağıntısıyla hızlı sıralama oyunu." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <link rel="stylesheet" href="../assets/css/quiz-kit.css" />
+    <script src="../assets/js/game.js"></script>
+    <script src="../assets/js/quiz-svg.js"></script>
+    <script src="../assets/js/quiz-kit.js"></script>
+    <script src="../assets/js/arcade-kit.js"></script>
+  </head>
+  <body class="qk-body">
+    <div id="app"></div>
+    <noscript><p style="padding:24px;color:#fff">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+    <script>
+      (function () {
+      const { int, pick, shuffle } = QR;
+      const TRIPLES = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [9, 12, 15], [6, 8, 10], [12, 16, 20], [20, 21, 29], [9, 40, 41]];
+
+      function make(level) {
+        const r = Math.random();
+        let s, bin;
+        if (r < 0.33) {
+          const t = pick(level === 0 ? TRIPLES.slice(0, 2) : TRIPLES);
+          const m = level === 0 ? int(1, 2) : t[2] > 20 ? 1 : int(1, 3);
+          s = t.map((v) => v * m);
+          bin = 2;
+        } else if (r < 0.66) {
+          // geçerli ama dik olmayan
+          for (;;) {
+            s = [int(3, 15), int(3, 15), int(3, 15)];
+            const [a, b, c] = s.slice().sort((x, y) => x - y);
+            if (a + b > c && a * a + b * b !== c * c) break;
+          }
+          // bazen pisagor üçlüsüne çok yakın tuzak
+          if (level > 0 && Math.random() < 0.4) {
+            const t = pick(TRIPLES);
+            s = [t[0], t[1], t[2] + pick([-1, 1])];
+          }
+          bin = 1;
+        } else {
+          for (;;) {
+            const a = int(2, 9), b = int(2, 9);
+            const c = a + b + (level === 0 ? int(1, 6) : pick([0, 0, 1, 2, 3]));
+            s = [a, b, c];
+            break;
+          }
+          bin = 0;
+        }
+        s = shuffle(s);
+        const [a, b, c] = s.slice().sort((x, y) => x - y);
+        const explain =
+          bin === 0
+            ? `En büyük kenar ${c}, diğer ikisinin toplamı ${a + b}. Üçgen için ${a} + ${b} > ${c} olmalı.`
+            : bin === 2
+            ? `${a}² + ${b}² = ${a * a} + ${b * b} = ${c * c} = ${c}². Pisagor bağıntısı sağlanıyor.`
+            : `${a} + ${b} > ${c}, üçgen olur. Ama ${a}² + ${b}² = ${a * a + b * b}, ${c}² = ${c * c}; dik değil.`;
+        return { html: `<small>Kenar uzunlukları</small><span style="font-size:1.45em">${s.join(" cm, ")} cm</span>`, bin, explain };
+      }
+
+      SortKit({
+        id: "ucgen-olur-mu",
+        title: "Üçgen Olur mu?",
+        unit: "9. ünite · Üçgenler",
+        glyph: "△?",
+        intro: "Üç kenar uzunluğu geliyor. Bu kenarlarla üçgen çizilemez mi, çizilir mi, yoksa dik üçgen mi olur? Hızlı karar ver.",
+        how: ["Kutulara dokun ya da ←, ↓, → tuşlarını kullan.", "Üçgen eşitsizliği: iki kenarın toplamı üçüncüden büyük olmalı.", "Dik üçgende a² + b² = c² olur."],
+        note: "../notlar/ucgenler.html",
+        bins: [{ label: "Olmaz", sub: "üçgen çizilemez" }, { label: "Olur", sub: "dik değil" }, { label: "Dik üçgen", sub: "a² + b² = c²" }],
+        make,
+      });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Torba Kur | Merakla Matematik</title>
+    <meta name="description" content="Torbaya renkli top yerleştirerek istenen olasılığı kurma oyunu." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <link rel="stylesheet" href="../assets/css/quiz-kit.css" />
+    <script src="../assets/js/game.js"></script>
+    <script src="../assets/js/quiz-svg.js"></script>
+    <script src="../assets/js/quiz-kit.js"></script>
+  </head>
+  <body class="qk-body">
+    <div id="app"></div>
+    <noscript><p style="padding:24px;color:#fff">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+    <script>
+      (function () {
+      const { int, pick, frac } = QR;
+      const C = [
+        { key: "k", ad: "kırmızı", renk: "#ef5b4c" },
+        { key: "m", ad: "mavi", renk: "#4c8ff0" },
+        { key: "s", ad: "sarı", renk: "#f4b41a" },
+      ];
+      const MAX = 12;
+
+      function bag(v, ghost) {
+        const W = 300, H = 230;
+        let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Torba">`;
+        s += `<path d="M70 58 Q60 40 96 34 L204 34 Q240 40 230 58 L258 190 Q262 222 226 222 L74 222 Q38 222 42 190 Z" fill="#12402f" stroke="#2a6a51" stroke-width="3"/>`;
+        s += `<path d="M96 34 Q150 52 204 34" fill="none" stroke="#c6dbd0" stroke-width="3"/>`;
+        const balls = [];
+        C.forEach((c) => {
+          for (let i = 0; i < v[c.key]; i++) balls.push(c.renk);
+        });
+        const per = 7, r = 13;
+        balls.forEach((col, i) => {
+          const row = Math.floor(i / per), colI = i % per;
+          const inRow = Math.min(per, balls.length - row * per);
+          const x = 150 - ((inRow - 1) * 29) / 2 + colI * 29;
+          const y = 200 - row * 27;
+          s += `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="#051710" stroke-width="2"/><circle cx="${x - 4}" cy="${y - 4}" r="3.5" fill="rgba(255,255,255,.45)"/>`;
+        });
+        const tot = balls.length;
+        s += `<text class="sv-mut" text-anchor="middle" x="150" y="22">${tot ? `Torbada ${tot} top var` : "Torba boş"}</text>`;
+        if (ghost) s += `<text class="sv-txt" text-anchor="middle" x="150" y="${H - 2}" style="fill:#4fd69c">Bir doğru cevap: ${ghost}</text>`;
+        return s + "</svg>";
+      }
+
+      const tot = (v) => v.k + v.m + v.s;
+      const P = (v, key, p, q) => tot(v) > 0 && v[key] * q === p * tot(v);
+      const ad = (key) => C.find((c) => c.key === key).ad;
+
+      function make(level) {
+        const kinds =
+          level === 0 ? ["toplam", "kesin", "imkansiz"] : level === 1 ? ["toplam", "iki", "imkansiz"] : ["iki", "kat", "esit", "iki"];
+        const kind = pick(kinds);
+        let prompt, cond, sol, explain;
+        if (kind === "toplam") {
+          // Toplam N, P(renk) = p/q
+          const q = pick([2, 3, 4, 5, 6]);
+          const mult = int(1, Math.floor(MAX / q));
+          const N = q * mult;
+          const p = int(1, q - 1);
+          const key = pick(["k", "m", "s"]);
+          const c = (p * N) / q;
+          prompt = `Torbada <b>${N}</b> top olsun ve <b>${ad(key)}</b> top çekme olasılığı ${frac(p, q)} olsun.`;
+          cond = (v) => tot(v) === N && P(v, key, p, q);
+          const others = ["k", "m", "s"].filter((k) => k !== key);
+          sol = { k: 0, m: 0, s: 0, [key]: c };
+          sol[others[0]] = N - c;
+          explain = `${N} topun ${frac(p, q)} kadarı ${ad(key)} olmalı: ${N} × ${frac(p, q)} = ${c} ${ad(key)} top. Kalan ${N - c} top başka renklerden olur.`;
+        } else if (kind === "kesin") {
+          const key = pick(["k", "m", "s"]);
+          const N = int(3, 8);
+          prompt = `Torbada <b>${N}</b> top olsun ve <b>${ad(key)}</b> top çekmek <b>kesin</b> olay olsun.`;
+          cond = (v) => tot(v) === N && v[key] === N;
+          sol = { k: 0, m: 0, s: 0, [key]: N };
+          explain = `Kesin olayın olasılığı 1'dir. Torbadaki ${N} topun hepsi ${ad(key)} olmalı.`;
+        } else if (kind === "imkansiz") {
+          const [a, b] = pick([["k", "m"], ["m", "s"], ["s", "k"], ["m", "k"]]);
+          const q = pick([2, 3, 4]);
+          const p = int(1, q - 1);
+          const N = q * int(2, Math.floor(MAX / q));
+          prompt = `<b>${ad(b)[0].toLocaleUpperCase("tr") + ad(b).slice(1)}</b> top çekmek imkânsız olsun ve torbadaki <b>${N}</b> toptan <b>${ad(a)}</b> top çekme olasılığı ${frac(p, q)} olsun.`;
+          const third = ["k", "m", "s"].find((k) => k !== a && k !== b);
+          cond = (v) => tot(v) === N && v[b] === 0 && P(v, a, p, q);
+          sol = { k: 0, m: 0, s: 0, [a]: (p * N) / q, [third]: N - (p * N) / q };
+          explain = `İmkânsız olay için ${ad(b)} top hiç olmamalı. ${N} topun ${frac(p, q)} kadarı, yani ${(p * N) / q} tanesi ${ad(a)}, kalanı ${ad(third)} olur.`;
+        } else if (kind === "iki") {
+          // P(k)=a/q, P(m)=b/q, toplam N
+          const q = pick([4, 5, 6, 3]);
+          const N = q * (q <= 4 ? int(1, 3) : int(1, 2));
+          let a = int(1, q - 1), b = int(1, q - 1);
+          while (a + b > q || a === b) {
+            a = int(1, q - 1);
+            b = int(1, q - 1);
+          }
+          prompt = `Torbada <b>${N}</b> top olsun. Kırmızı çekme olasılığı ${frac(a, q)}, mavi çekme olasılığı ${frac(b, q)} olsun.`;
+          cond = (v) => tot(v) === N && P(v, "k", a, q) && P(v, "m", b, q);
+          sol = { k: (a * N) / q, m: (b * N) / q, s: N - ((a + b) * N) / q };
+          explain = `Kırmızı: ${N} × ${frac(a, q)} = ${sol.k}. Mavi: ${N} × ${frac(b, q)} = ${sol.m}. ${sol.s ? `Sarı: kalan ${sol.s} top.` : "Kalan top yok, sarı top konmaz."}`;
+        } else if (kind === "kat") {
+          // P(m) = t · P(k), toplam N, sarı yok değil
+          const t = pick([2, 3]);
+          const k = int(1, 3);
+          const s0 = int(1, 4);
+          const N = k + t * k + s0;
+          prompt = `Torbada <b>${N}</b> top olsun. Mavi çekme olasılığı kırmızı çekme olasılığının <b>${t} katı</b> olsun ve sarı top da bulunsun.`;
+          cond = (v) => tot(v) === N && v.m === t * v.k && v.k > 0 && v.s > 0;
+          sol = { k, m: t * k, s: s0 };
+          explain = `Mavi top sayısı kırmızının ${t} katı olmalı. Örneğin ${k} kırmızı, ${t * k} mavi ve ${s0} sarı top: toplam ${N}.`;
+        } else {
+          // kırmızı ile mavi eşit olasılıklı, sarı olasılığı p/q
+          const q = pick([2, 3, 4, 5]);
+          const p = int(1, q - 1);
+          let N = q * int(1, 4);
+          while ((N - (p * N) / q) % 2 || N > MAX) N = q * int(1, 4);
+          prompt = `Torbada <b>${N}</b> top olsun. Kırmızı ve mavi çekme olasılıkları <b>eşit</b>, sarı çekme olasılığı ${frac(p, q)} olsun.`;
+          const sy = (p * N) / q;
+          cond = (v) => tot(v) === N && v.k === v.m && v.k > 0 && P(v, "s", p, q);
+          sol = { k: (N - sy) / 2, m: (N - sy) / 2, s: sy };
+          explain = `Sarı: ${N} × ${frac(p, q)} = ${sy}. Kalan ${N - sy} top kırmızı ve mavi arasında eşit bölünür: ${sol.k} ve ${sol.m}.`;
+        }
+        if (C.some((c) => sol[c.key] < 0 || sol[c.key] > MAX || sol[c.key] % 1)) return make(level);
+        const solText = C.filter((c) => sol[c.key]).map((c) => `${sol[c.key]} ${c.ad}`).join(", ");
+        return {
+          prompt,
+          answerText: solText,
+          explain,
+          mount(el) {
+            el.innerHTML = `<div style="width:100%;display:flex;justify-content:center;max-width:320px"></div><div></div>`;
+            const box = el.firstElementChild;
+            let ghost = null;
+            const st = QS.steppers(
+              el.lastElementChild,
+              C.map((c) => ({ key: c.key, label: c.ad[0].toLocaleUpperCase("tr") + c.ad.slice(1), dot: c.renk, min: 0, max: MAX, val: 0 })),
+              () => draw()
+            );
+            const draw = () => (box.innerHTML = bag(st.vals, ghost));
+            draw();
+            return {
+              check: () => cond(st.vals),
+              reveal() {
+                ghost = solText;
+                draw();
+              },
+              solve() {
+                C.forEach((c) => st.set(c.key, sol[c.key]));
+                draw();
+              },
+            };
+          },
+        };
+      }
+
+      QuizKit({
+        id: "torba-kur",
+        title: "Torba Kur",
+        unit: "5. ünite · Basit Olayların Olasılığı",
+        glyph: "◍",
+        intro: "Bu kez soruyu sen kuruyorsun. Torbaya renkli topları öyle yerleştir ki istenen olasılıklar tam tutsun.",
+        how: ["Her renk için + ve − ile top ekle ya da çıkar.", "Olasılık = o renkteki top sayısı ÷ toplam top sayısı.", "Birden çok doğru cevap olabilir, koşulu sağlaman yeter."],
+        note: "../notlar/olasilik.html",
+        time: 60,
+        round: 8,
+        make,
+      });
+      })();
+    </script>
+  </body>
+</html>

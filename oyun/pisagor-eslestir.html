@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pisagor Eşleştir | Merakla Matematik</title>
+    <meta name="description" content="Pisagor bağıntısıyla eksik kenarı bulduğun hafıza oyunu." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <link rel="stylesheet" href="../assets/css/quiz-kit.css" />
+    <script src="../assets/js/game.js"></script>
+    <script src="../assets/js/quiz-svg.js"></script>
+    <script src="../assets/js/quiz-kit.js"></script>
+    <script src="../assets/js/arcade-kit.js"></script>
+  </head>
+  <body class="qk-body">
+    <div id="app"></div>
+    <noscript><p style="padding:24px;color:#fff">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+    <script>
+      (function () {
+      const { int, pick, shuffle } = QR;
+      const TR = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [12, 16, 20], [7, 24, 25], [15, 20, 25], [10, 24, 26], [20, 21, 29], [12, 35, 37], [9, 40, 41]];
+      const kok = (n) => {
+        for (let k = Math.floor(Math.sqrt(n)); k > 1; k--) if (n % (k * k) === 0) return k * k === n ? String(k) : `${k}√${n / (k * k)}`;
+        return `√${n}`;
+      };
+
+      function pairs(level) {
+        const out = [], seen = new Set();
+        const add = (a, b, key) => {
+          if (seen.has(key)) return;
+          seen.add(key);
+          out.push([a, b]);
+        };
+        const list = shuffle(TR);
+        for (let t = 0; out.length < 6 && t < 400; t++) {
+          if (level === 0) {
+            const [a, b, c] = list[t % list.length];
+            add(`Dik kenarlar<br><b>${a}</b> ve <b>${b}</b>`, `Hipotenüs <b>${c}</b>`, c);
+          } else if (level === 1) {
+            const [a, b, c] = list[t % list.length];
+            const leg = pick([a, b]), other = leg === a ? b : a;
+            add(`Hipotenüs <b>${c}</b><br>bir dik kenar <b>${leg}</b>`, `Diğer dik kenar <b>${other}</b>`, other);
+          } else {
+            const a = int(1, 7), b = int(1, 7);
+            const s = a * a + b * b;
+            if (Number.isInteger(Math.sqrt(s))) continue;
+            add(`Dik kenarlar<br><b>${a}</b> ve <b>${b}</b>`, `Hipotenüs <b>${kok(s)}</b>`, s);
+          }
+        }
+        return out;
+      }
+
+      MatchKit({
+        id: "pisagor-eslestir",
+        title: "Pisagor Eşleştir",
+        unit: "9. ünite · Üçgenler",
+        glyph: "a²+b²",
+        intro: "Hafıza oyunu: kartları ikişer aç. Dik üçgenin verilen kenarlarını eksik kenarla eşleştir. Son tahtada köklü cevaplar var.",
+        how: ["a² + b² = c²: c hipotenüs, yani dik açının karşısındaki kenar.", "Yeşil kart ile onun eksik kenarı olan sarı kartı bul.", "3 tahta var, az hatalı deneme bonus getirir."],
+        note: "../notlar/ucgenler.html",
+        tags: ["Verilen", "Eksik kenar"],
+        pairs,
+      });
+      })();
+    </script>
+  </body>
+</html>

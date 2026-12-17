@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Özdeşlik mi? | Merakla Matematik</title>
+    <meta name="description" content="Tam kare ve iki kare farkı tuzaklarını yakaladığın hızlı sıralama oyunu." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <link rel="stylesheet" href="../assets/css/quiz-kit.css" />
+    <script src="../assets/js/game.js"></script>
+    <script src="../assets/js/quiz-svg.js"></script>
+    <script src="../assets/js/quiz-kit.js"></script>
+    <script src="../assets/js/arcade-kit.js"></script>
+  </head>
+  <body class="qk-body">
+    <div id="app"></div>
+    <noscript><p style="padding:24px;color:#fff">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+    <script>
+      (function () {
+      const { int, pick, poly, n: N } = QR;
+      const sq = (a, b) => [[a * a, "x²"], [2 * a * b, "x"], [b * b, ""]];
+      const bin = (a, b) => poly([[a, "x"], [b, ""]]);
+      const par = (s) => `(${s})`;
+      const sup2 = (s) => `${par(s)}²`;
+
+      // Doğru eşitliği ve olası yanlış biçimlerini üret
+      function item(level) {
+        const kind = pick(level === 0 ? ["kare", "kare", "fark", "ortak"] : level === 1 ? ["kare", "fark", "ortak", "ters"] : ["kare2", "fark2", "ters", "ortak"]);
+        let L, R, wrong, explain;
+        if (kind === "kare" || kind === "kare2") {
+          const a = kind === "kare2" ? pick([2, 3]) : 1;
+          const b = pick([1, 2, 3, 4, 5, 6]) * pick([1, -1]);
+          L = sup2(bin(a, b));
+          R = poly(sq(a, b));
+          explain = `${L} = ${R}. Ortadaki terim iki katıdır: 2 · ${a === 1 ? "x" : a + "x"} · ${N(Math.abs(b))}.`;
+          wrong = [poly([[a * a, "x²"], [b * b, ""]]), poly([[a * a, "x²"], [a * b, "x"], [b * b, ""]]), poly([[a * a, "x²"], [2 * a * b, "x"], [-b * b, ""]]), poly([[a, "x²"], [2 * a * b, "x"], [b * b, ""]])];
+        } else if (kind === "fark" || kind === "fark2") {
+          const a = kind === "fark2" ? pick([2, 3, 4]) : 1;
+          const b = int(1, 9);
+          L = `${par(bin(a, -b))}${par(bin(a, b))}`;
+          R = poly([[a * a, "x²"], [-b * b, ""]]);
+          explain = `İki kare farkı: ${L} = ${R}.`;
+          wrong = [poly([[a * a, "x²"], [b * b, ""]]), poly([[a * a, "x²"], [-2 * a * b, "x"], [-b * b, ""]]), poly([[a * a, "x²"], [-2 * b, ""]]), poly([[a, "x²"], [-b * b, ""]])];
+        } else if (kind === "ortak") {
+          const k = pick([2, 3, 4, 5, 6]);
+          let p = int(1, 5), q = int(1, 7) * pick([1, -1]);
+          if (QR.gcd(p, q) !== 1) q += q > 0 ? 1 : -1;
+          if (q === 0) q = 1;
+          L = poly([[k * p, "x"], [k * q, ""]]);
+          R = `${k}${par(bin(p, q))}`;
+          explain = `Ortak çarpan ${k}: ${L} = ${R}.`;
+          wrong = [`${k}${par(bin(p, k * q))}`, `${k}${par(bin(k * p, q))}`, `${k}${par(bin(p, -q))}`, `${k * p}${par(bin(1, q))}`];
+        } else {
+          // çarpanlara ayırma, sağ ve sol yer değiştirmiş
+          const b = int(2, 7) * pick([1, -1]);
+          L = poly(sq(1, b));
+          R = sup2(bin(1, b));
+          explain = `${L} bir tam karedir: ${R}.`;
+          wrong = [sup2(bin(1, -b)), `${par(bin(1, b))}${par(bin(1, -b))}`, sup2(bin(1, 2 * b))];
+        }
+        const ok = Math.random() < 0.5;
+        const shown = ok ? R : pick(wrong.filter((w) => w !== R));
+        return { html: `<span style="font-size:1.15em">${L} = ${shown}</span>`, bin: ok ? 0 : 1, explain };
+      }
+
+      SortKit({
+        id: "ozdeslik-mi",
+        title: "Özdeşlik mi?",
+        unit: "6. ünite · Cebirsel İfadeler ve Özdeşlikler",
+        glyph: "≡?",
+        intro: "Ekrana düşen eşitlik her x için doğru mu? Tam kare, iki kare farkı ve ortak çarpan tuzaklarını yakala.",
+        how: ["Doğruysa sola, yanlışsa sağa at: ← ve → tuşları da çalışır.", "60 saniye ve 3 can. Seri yaptıkça puan artar.", "(a + b)² ≠ a² + b², ortadaki terimi unutma."],
+        note: "../notlar/cebirsel-ifadeler.html",
+        bins: [{ label: "Doğru", sub: "özdeşlik" }, { label: "Yanlış", sub: "özdeşlik değil" }],
+        make: item,
+      });
+      })();
+    </script>
+  </body>
+</html>

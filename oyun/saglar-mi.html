@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sağlar mı? | Merakla Matematik</title>
+    <meta name="description" content="Sayıların bir eşitsizliği sağlayıp sağlamadığına karar verdiğin hızlı sıralama oyunu." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <link rel="stylesheet" href="../assets/css/quiz-kit.css" />
+    <script src="../assets/js/game.js"></script>
+    <script src="../assets/js/quiz-svg.js"></script>
+    <script src="../assets/js/quiz-kit.js"></script>
+    <script src="../assets/js/arcade-kit.js"></script>
+  </head>
+  <body class="qk-body">
+    <div id="app"></div>
+    <noscript><p style="padding:24px;color:#fff">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+    <script>
+      (function () {
+      const { int, pick, poly, n: N } = QR;
+      const OPS = ["<", ">", "≤", "≥"];
+      const H = (op) => op.replace("<", "&lt;").replace(">", "&gt;");
+      const test = (op, l, r) => (op === "<" ? l < r : op === ">" ? l > r : op === "≤" ? l <= r : l >= r);
+      const dec = (v) => (Number.isInteger(v) ? N(v) : N(Math.trunc(v)).replace(/^0$/, v < 0 ? "−0" : "0") + "," + String(Math.abs(v)).split(".")[1]);
+
+      let rule = null, left = 0;
+      function newRule(level) {
+        const op = pick(OPS);
+        if (level === 0) {
+          const a = int(-5, 5);
+          return { op, k: 1, b: 0, c: a, text: `x ${H(op)} ${N(a)}`, solved: `x ${H(op)} ${N(a)}` };
+        }
+        const k = pick(level === 1 ? [2, 3, -2] : [2, 3, -2, -3, 4]);
+        const a = int(-4, 4);
+        const b = int(-6, 6);
+        const c = k * a + b;
+        const sOp = k < 0 ? { "<": ">", ">": "<", "≤": "≥", "≥": "≤" }[op] : op;
+        return { op, k, b, c, text: `${poly([[k, "x"], [b, ""]])} ${H(op)} ${N(c)}`, solved: `x ${H(sOp)} ${N(a)}` };
+      }
+
+      function make(level) {
+        if (!rule || left <= 0 || rule.level !== level) {
+          rule = { ...newRule(level), level };
+          left = int(5, 6);
+        }
+        left--;
+        const bound = (rule.c - rule.b) / rule.k;
+        // sınıra yakın değerler seç; bazen sınırın kendisi
+        let v;
+        const r = Math.random();
+        if (r < 0.2 && Number.isInteger(bound)) v = bound;
+        else if (level === 2 && r < 0.45) v = Math.round(bound) + pick([-1.5, -0.5, 0.5, 1.5]);
+        else v = Math.round(bound) + int(-4, 4);
+        const lhs = rule.k * v + rule.b;
+        const ok = test(rule.op, lhs, rule.c);
+        const explain =
+          rule.k === 1 && rule.b === 0
+            ? `${dec(v)} ${H(rule.op)} ${N(rule.c)} ifadesi ${ok ? "doğru" : "yanlış"}.`
+            : `x = ${dec(v)} için ${poly([[rule.k, "x"], [rule.b, ""]])} = ${dec(lhs)}. ${dec(lhs)} ${H(rule.op)} ${N(rule.c)} ${ok ? "doğru" : "yanlış"}. Çözüm kümesi: ${rule.solved}.`;
+        return {
+          html: `<small>x =</small><span style="font-size:1.6em">${dec(v)}</span>`,
+          rule: `Kural: <b>${rule.text}</b>`,
+          bin: ok ? 0 : 1,
+          explain,
+        };
+      }
+
+      SortKit({
+        id: "saglar-mi",
+        title: "Sağlar mı?",
+        unit: "8. ünite · Eşitsizlikler",
+        glyph: "x?",
+        intro: "Üstte bir eşitsizlik, ortada bir sayı var. Sayı eşitsizliği sağlıyorsa sola, sağlamıyorsa sağa at. Kural birkaç sayıda bir değişir.",
+        how: ["← ve → tuşları ya da kutulara dokunarak oyna.", "Sınır değerine dikkat: ≤ ve ≥ sınırı da kapsar.", "Negatif katsayıda çözerken yön değişir."],
+        note: "../notlar/esitsizlikler.html",
+        bins: [{ label: "Sağlar", sub: "çözüm kümesinde" }, { label: "Sağlamaz", sub: "çözüm dışında" }],
+        make,
+      });
+      })();
+    </script>
+  </body>
+</html>

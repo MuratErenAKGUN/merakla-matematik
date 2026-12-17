@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Benzerlik Büyüteci | Merakla Matematik</title>
+    <meta name="description" content="Benzerlik oranı, eksik kenar ve gölge problemleriyle eşlik ve benzerlik oyunu." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <link rel="stylesheet" href="../assets/css/quiz-kit.css" />
+    <script src="../assets/js/game.js"></script>
+    <script src="../assets/js/quiz-svg.js"></script>
+    <script src="../assets/js/quiz-kit.js"></script>
+  </head>
+  <body class="qk-body">
+    <div id="app"></div>
+    <noscript><p style="padding:24px;color:#fff">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+    <script>
+      (function () {
+      const { int, pick, shuffle, frac, options } = QR;
+      const BASE = [[3, 4, 5], [4, 5, 6], [5, 6, 7], [4, 6, 8], [5, 7, 8], [6, 7, 9], [3, 5, 6]];
+      const deg = (r) => (r * 180) / Math.PI;
+      // a = BC, b = AC, c = AB kenarlarından açıları bulur
+      function angles(a, b, c) {
+        const A = deg(Math.acos((b * b + c * c - a * a) / (2 * b * c)));
+        const B = deg(Math.acos((a * a + c * c - b * b) / (2 * a * c)));
+        return [A, B];
+      }
+      const pair = (left, right) => `<div style="display:grid;grid-template-columns:1fr 1.35fr;gap:6px;align-items:end">${left}${right}</div>`;
+
+      function rect(w, h, label) {
+        const sc = 22, W = w * sc + 60, H = h * sc + 50;
+        return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Dikdörtgen" style="max-width:${W}px"><rect x="30" y="16" width="${w * sc}" height="${h * sc}" rx="3" fill="rgba(79,214,156,.18)" stroke="#4fd69c" stroke-width="2.5"/><text class="sv-txt" text-anchor="middle" x="${30 + (w * sc) / 2}" y="${H - 10}">${w}</text><text class="sv-txt" text-anchor="end" x="24" y="${16 + (h * sc) / 2 + 5}">${h}</text>${label ? `<text class="sv-big" x="${30 + (w * sc) / 2}" text-anchor="middle" y="${16 + (h * sc) / 2 + 7}">${label}</text>` : ""}</svg>`;
+      }
+
+      function shadow(h, s, H, S) {
+        const W = 440, base = 190;
+        let v = `<svg viewBox="0 0 ${W} 220" role="img" aria-label="Gölge problemi">`;
+        v += `<line class="sv-axis" x1="10" y1="${base}" x2="${W - 10}" y2="${base}"/>`;
+        v += `<line x1="70" y1="${base}" x2="70" y2="${base - 60}" stroke="#f4b41a" stroke-width="6" stroke-linecap="round"/>`;
+        v += `<line x1="70" y1="${base}" x2="150" y2="${base}" stroke="#86e5bb" stroke-width="6"/><line x1="70" y1="${base - 60}" x2="150" y2="${base}" stroke="#6f9a87" stroke-dasharray="5 5"/>`;
+        v += `<text class="sv-txt" x="40" y="${base - 66}">${h} m</text><text class="sv-txt" text-anchor="middle" x="110" y="${base + 22}">${s} m</text>`;
+        v += `<rect x="248" y="${base - 150}" width="14" height="150" fill="#8b5a2b"/><circle cx="255" cy="${base - 150}" r="34" fill="#1f8a5b"/>`;
+        v += `<line x1="255" y1="${base}" x2="430" y2="${base}" stroke="#86e5bb" stroke-width="6"/><line x1="255" y1="${base - 150}" x2="430" y2="${base}" stroke="#6f9a87" stroke-dasharray="5 5"/>`;
+        v += `<text class="sv-big" x="200" y="${base - 70}">${H}</text><text class="sv-txt" text-anchor="middle" x="342" y="${base + 22}">${S} m</text>`;
+        return v + "</svg>";
+      }
+
+      function make(level) {
+        const kinds = ["eksik", "oran", "es", "dikdortgen", "cevre", "golge"];
+        const kind = pick(level === 0 ? ["eksik", "oran", "es", "dikdortgen"] : kinds);
+        if (kind === "eksik" || kind === "oran") {
+          const [a, b, c] = shuffle(pick(BASE));
+          const k = level === 0 ? pick([2, 3]) : pick([2, 3, 4]);
+          const [A, B] = angles(a, b, c);
+          if (kind === "eksik") {
+            const which = pick(["a", "b"]);
+            const small = QS.triangle(A, B, { a, b, c, A: "A", B: "B", C: "C" });
+            const L = { c: c * k, A: "D", B: "E", C: "F" };
+            L[which === "a" ? "b" : "a"] = (which === "a" ? b : a) * k;
+            L[which] = "x";
+            const big = QS.triangle(A, B, L);
+            const ans = (which === "a" ? a : b) * k;
+            const o = options(ans, [ans + k, ans - k, (which === "a" ? a : b) + k, ans + 1, c * k].filter((v) => v > 0 && v !== ans));
+            return {
+              visual: pair(small, big),
+              prompt: "ABC ve DEF üçgenleri benzerdir. Buna göre x kaçtır?",
+              ...o,
+              explain: `Benzerlik oranı ${c * k} ÷ ${c} = ${k}. Karşılık gelen kenar ${which === "a" ? a : b} olduğundan x = ${which === "a" ? a : b} · ${k} = ${ans}.`,
+            };
+          }
+          const small = QS.triangle(A, B, { a, b, c });
+          const big = QS.triangle(A, B, { a: a * k, b: b * k, c: c * k, A: "D", B: "E", C: "F" });
+          const bigFirst = Math.random() < 0.5;
+          const ans = bigFirst ? String(k) : frac(1, k);
+          const o = options(ans, [bigFirst ? frac(1, k) : String(k), String(k + 1), frac(1, k + 1), String(k * k)]);
+          return {
+            visual: pair(small, big),
+            prompt: `ABC ve DEF benzer üçgenlerdir. <b>${bigFirst ? "DEF'nin ABC'ye" : "ABC'nin DEF'ye"}</b> benzerlik oranı kaçtır?`,
+            ...o,
+            explain: `Karşılık gelen kenarları oranla: ${bigFirst ? `${c * k} ÷ ${c}` : `${c} ÷ ${c * k}`} = ${ans}. Bütün kenar çiftlerinde aynı oran çıkar.`,
+          };
+        }
+        if (kind === "es") {
+          const order = shuffle(["A", "B", "C"]);
+          const map = { A: "D", B: "E", C: "F" };
+          const [p, q] = order;
+          const ans = map[p] + map[q];
+          const o = options(ans, ["DE", "EF", "DF", "ED", "FE", "FD"].filter((v) => v !== ans && v.split("").reverse().join("") !== ans));
+          return {
+            prompt: `ABC ≅ DEF olduğuna göre <b>${p}${q}</b> kenarı hangi kenara eştir?`,
+            ...o,
+            explain: `Eşlikte harflerin sırası karşılık gelen köşeleri gösterir: A → D, B → E, C → F. Bu yüzden ${p}${q} = ${ans}.`,
+          };
+        }
+        if (kind === "dikdortgen") {
+          const w = int(2, 5), h = int(1, w - 1) || 1, k = pick([2, 3]);
+          const ans = `${w * k} × ${h * k}`;
+          const cands = [[w + k, h + k], [w * k, h + k], [w * k, h * k + k], [w * k, h * k + 1], [w * k + 1, h * k], [w + 1, h * k]];
+          const similar = ([x, y]) => x * h === y * w || x * w === y * h;
+          const o = options(ans, cands.filter((c) => !similar(c)).map(([x, y]) => `${x} × ${y}`));
+          return {
+            visual: rect(w, h),
+            prompt: `Kenarları ${w} ve ${h} birim olan dikdörtgene <b>benzer</b> olan dikdörtgen hangisidir?`,
+            ...o,
+            explain: `Benzer çokgenlerde kenarlar aynı oranda büyür. İki kenar da ${k} ile çarpılır: ${ans}. Kenarlara aynı sayıyı eklemek benzerlik vermez.`,
+          };
+        }
+        if (kind === "cevre") {
+          const [a, b, c] = pick(BASE), k = pick([2, 3, 4]);
+          const P = a + b + c;
+          const o = options(P * k, [P + k, P * k * k, P * (k + 1), P * k - k].filter((v) => v !== P * k));
+          return {
+            prompt: `Kenarları ${a}, ${b} ve ${c} cm olan bir üçgene benzer üçgenin en kısa kenarı ${Math.min(a, b, c) * k} cm'dir. Büyük üçgenin çevresi kaç cm'dir?`,
+            ...o,
+            explain: `Benzerlik oranı ${Math.min(a, b, c) * k} ÷ ${Math.min(a, b, c)} = ${k}. Çevreler de aynı oranda büyür: ${P} · ${k} = ${P * k} cm.`,
+          };
+        }
+        // golge
+        const h = int(1, 3), s = h * pick([2, 3]) / 1, mul = int(3, 6);
+        const S = s * mul, H = h * mul;
+        const o = options(H, [H + h, S, H * 2, H - 1].filter((v) => v > 0 && v !== H));
+        return {
+          visual: shadow(h, s, "?", S),
+          prompt: `Aynı anda ${h} m boyundaki direğin gölgesi ${s} m, ağacın gölgesi ${S} m ölçülüyor. Ağacın boyu kaç metredir?`,
+          ...o,
+          explain: `Güneş ışınları aynı açıyla geldiği için oluşan üçgenler benzerdir. Gölge ${S} ÷ ${s} = ${mul} kat uzun, boy da ${mul} kat olur: ${h} · ${mul} = ${H} m.`,
+        };
+      }
+
+      QuizKit({
+        id: "benzerlik-buyuteci",
+        title: "Benzerlik Büyüteci",
+        unit: "10. ünite · Eşlik ve Benzerlik",
+        glyph: "🔍",
+        intro: "Benzer şekillerde benzerlik oranını bul, eksik kenarı hesapla, gölge problemlerini çöz.",
+        how: ["Benzer şekillerin açıları eşit, kenarları orantılıdır.", "Eş şekillerde benzerlik oranı 1'dir.", "Hızlı cevap daha çok puan getirir."],
+        note: "../notlar/eslik-ve-benzerlik.html",
+        make,
+      });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sayı Doğrusu | Merakla Matematik</title>
+    <meta name="description" content="Sayı doğrusunda gösterim, eşitsizlik çözme ve aralıktaki tam sayıları sayma oyunu." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <link rel="stylesheet" href="../assets/css/quiz-kit.css" />
+    <script src="../assets/js/game.js"></script>
+    <script src="../assets/js/quiz-svg.js"></script>
+    <script src="../assets/js/quiz-kit.js"></script>
+  </head>
+  <body class="qk-body">
+    <div id="app"></div>
+    <noscript><p style="padding:24px;color:#fff">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+    <script>
+      (function () {
+      const { int, pick, poly, n, options } = QR;
+      const LT = "&lt;", GT = "&gt;", LE = "≤", GE = "≥";
+      const flip = { [LT]: GT, [GT]: LT, [LE]: GE, [GE]: LE };
+      const ineq = (op, a) => `x ${op} ${n(a)}`;
+
+      function make(level) {
+        const kinds = ["oku", "coz", "say", "enBuyuk", "aralik", "negatif"];
+        const kind = pick(level === 0 ? ["oku", "oku", "coz", "say"] : level === 1 ? kinds.slice(0, 5) : kinds);
+        if (kind === "oku") {
+          const a = int(-4, 4), closed = Math.random() < 0.5, dir = pick(["left", "right"]);
+          const op = dir === "right" ? (closed ? GE : GT) : closed ? LE : LT;
+          const others = [LT, GT, LE, GE].filter((o) => o !== op).map((o) => ineq(o, a));
+          const o = options(ineq(op, a), others.concat([ineq(op, -a)]));
+          return {
+            visual: QS.numberLine(a, closed, dir),
+            prompt: "Sayı doğrusunda gösterilen eşitsizlik hangisidir?",
+            ...o,
+            explain: `Daire ${closed ? "dolu, yani " + n(a) + " dahil" : "boş, yani " + n(a) + " dahil değil"}. Taralı kısım ${dir === "right" ? "sağa, büyük sayılara" : "sola, küçük sayılara"} gidiyor. Cevap: ${ineq(op, a)}.`,
+          };
+        }
+        if (kind === "aralik") {
+          const a = int(-5, 1), b = int(a + 2, 5), ca = Math.random() < 0.5, cb = Math.random() < 0.5;
+          const s = (aa, oa, bb, ob) => `${n(aa)} ${oa} x ${ob} ${n(bb)}`;
+          const right = s(a, ca ? LE : LT, b, cb ? LE : LT);
+          const o = options(right, [s(a, ca ? LT : LE, b, cb ? LE : LT), s(a, ca ? LE : LT, b, cb ? LT : LE), s(a, ca ? LT : LE, b, cb ? LT : LE), s(-b, LE, -a, LE)]);
+          return {
+            visual: QS.numberLine(a, ca, null, { lo: -6, hi: 6, b, bClosed: cb }),
+            prompt: "Sayı doğrusunda gösterilen aralık hangisidir?",
+            ...o,
+            explain: `Dolu daire o sayının dahil olduğunu, boş daire dahil olmadığını gösterir. Aralık: ${right}.`,
+          };
+        }
+        if (kind === "coz" || kind === "negatif") {
+          const neg = kind === "negatif";
+          const p = neg ? -int(2, 5) : int(2, 6), t = int(-5, 6), q = int(-9, 9);
+          const r = p * t + q;
+          const op = pick([LT, GT, LE, GE]);
+          const res = neg ? flip[op] : op;
+          const L = poly([[p, "x"], [q, ""]]);
+          const o = options(ineq(res, t), [ineq(flip[res], t), ineq(res, -t), ineq(res, t + 1), ineq(res, t - 1), ineq(flip[res], -t)]);
+          return {
+            prompt: `<span class="big">${L} ${op} ${n(r)}</span> eşitsizliğinin çözüm kümesi hangisidir?`,
+            ...o,
+            explain: neg
+              ? `${n(q)} terimini karşıya at: ${n(p)}x ${op} ${n(r - q)}. İki tarafı negatif sayıya (${n(p)}) bölünce eşitsizlik yön değiştirir: ${ineq(res, t)}.`
+              : `${n(q)} terimini karşıya at: ${p}x ${op} ${n(r - q)}. İki tarafı ${p} sayısına böl: ${ineq(res, t)}.`,
+          };
+        }
+        if (kind === "say") {
+          const a = int(-6, 2), b = int(a + 2, a + 9), ca = Math.random() < 0.5, cb = Math.random() < 0.5;
+          let cnt = 0;
+          for (let v = a; v <= b; v++) if ((v > a || ca) && (v < b || cb)) cnt++;
+          const text = `${n(a)} ${ca ? LE : LT} x ${cb ? LE : LT} ${n(b)}`;
+          const o = options(cnt, [cnt + 1, cnt - 1, cnt + 2, b - a].filter((v) => v >= 0));
+          const list = [];
+          for (let v = a; v <= b; v++) if ((v > a || ca) && (v < b || cb)) list.push(n(v));
+          return { prompt: `<span class="big">${text}</span> eşitsizliğini sağlayan kaç tam sayı vardır?`, ...o, explain: `Tam sayılar: ${list.join(", ")}. Toplam ${cnt} tane.` };
+        }
+        // enBuyuk: sözel problem
+        const k = int(2, 6), e = int(1, 12), lim = k * int(3, 9) + e + int(0, k - 1);
+        const strict = Math.random() < 0.5;
+        // kx + e < lim  ya da  kx + e ≤ lim
+        const bound = (lim - e) / k;
+        let best = Math.floor(bound);
+        if (strict && Number.isInteger(bound)) best -= 1;
+        const o = options(best, [best + 1, best - 1, Math.ceil(bound) + 1, lim - e].filter((v) => v !== best));
+        return {
+          prompt: `Bir tam sayının ${k} katının ${e} fazlası ${lim} sayısından ${strict ? "küçüktür" : "küçük ya da ona eşittir"}. Bu sayı en çok kaç olabilir?`,
+          ...o,
+          explain: `${k}x + ${e} ${strict ? LT : LE} ${lim} ⇒ ${k}x ${strict ? LT : LE} ${lim - e} ⇒ x ${strict ? LT : LE} ${Number.isInteger(bound) ? bound : (lim - e) / QR.gcd(lim - e, k) + "/" + k / QR.gcd(lim - e, k)}. Bunu sağlayan en büyük tam sayı ${best}.`,
+        };
+      }
+
+      QuizKit({
+        id: "sayi-dogrusu",
+        title: "Sayı Doğrusu",
+        unit: "8. ünite · Eşitsizlikler",
+        glyph: "📏",
+        intro: "Sayı doğrusundaki gösterimi oku, eşitsizlikleri çöz, aralıktaki tam sayıları say.",
+        how: ["Dolu daire: sayı dahil. Boş daire: sayı dahil değil.", "Negatif sayıyla çarpar ya da bölersen eşitsizlik yön değiştirir.", "Hızlı cevap daha çok puan getirir."],
+        note: "../notlar/esitsizlikler.html",
+        make,
+      });
+      })();
+    </script>
+  </body>
+</html>

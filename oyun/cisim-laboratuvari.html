@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cisim Laboratuvarı | Merakla Matematik</title>
+    <meta name="description" content="Prizma ve silindirin hacmi, yüzey alanı, açınımı ve elemanlarıyla geometrik cisimler oyunu." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <link rel="stylesheet" href="../assets/css/quiz-kit.css" />
+    <script src="../assets/js/game.js"></script>
+    <script src="../assets/js/quiz-svg.js"></script>
+    <script src="../assets/js/quiz-kit.js"></script>
+  </head>
+  <body class="qk-body">
+    <div id="app"></div>
+    <noscript><p style="padding:24px;color:#fff">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+    <script>
+      (function () {
+      const { int, pick, options } = QR;
+      const POLY = [[3, "üçgen"], [4, "kare"], [5, "beşgen"], [6, "altıgen"], [8, "sekizgen"]];
+
+      function box(a, b, c, labels = true) {
+        // a: en, b: derinlik, c: yükseklik (çizim ölçeği sabit)
+        const x0 = 70, y0 = 200, W = 190, D = 70, H = 110;
+        const p = (x, y) => `${x},${y}`;
+        const F = [[x0, y0], [x0 + W, y0], [x0 + W, y0 - H], [x0, y0 - H]];
+        const o = [D * 0.8, -D * 0.6];
+        const Bk = F.map(([x, y]) => [x + o[0], y + o[1]]);
+        let s = `<svg viewBox="0 0 400 240" role="img" aria-label="Dikdörtgenler prizması">`;
+        s += `<polygon points="${[F[3], F[2], Bk[2], Bk[3]].map((q) => p(...q)).join(" ")}" fill="rgba(79,214,156,.28)" stroke="#4fd69c" stroke-width="2.5"/>`;
+        s += `<polygon points="${[F[1], Bk[1], Bk[2], F[2]].map((q) => p(...q)).join(" ")}" fill="rgba(79,214,156,.12)" stroke="#4fd69c" stroke-width="2.5"/>`;
+        s += `<polygon points="${F.map((q) => p(...q)).join(" ")}" fill="rgba(79,214,156,.2)" stroke="#4fd69c" stroke-width="2.5"/>`;
+        s += `<polyline points="${[F[0], Bk[0], Bk[1]].map((q) => p(...q)).join(" ")}" fill="none" stroke="#4fd69c" stroke-width="1.5" stroke-dasharray="5 5"/><line x1="${Bk[0][0]}" y1="${Bk[0][1]}" x2="${Bk[3][0]}" y2="${Bk[3][1]}" stroke="#4fd69c" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+        if (labels) {
+          s += `<text class="sv-big" text-anchor="middle" x="${x0 + W / 2}" y="${y0 + 26}">${a}</text>`;
+          s += `<text class="sv-big" x="${x0 + W + D * 0.4 + 10}" y="${y0 - D * 0.3 + 10}">${b}</text>`;
+          s += `<text class="sv-big" text-anchor="end" x="${x0 - 10}" y="${y0 - H / 2 + 6}">${c}</text>`;
+        }
+        return s + "</svg>";
+      }
+
+      function cylinder(r, h) {
+        const cx = 200, top = 40, bot = 190, rx = 80, ry = 22;
+        let s = `<svg viewBox="0 0 400 240" role="img" aria-label="Silindir">`;
+        s += `<path d="M${cx - rx} ${top} V${bot} A${rx} ${ry} 0 0 0 ${cx + rx} ${bot} V${top}" fill="rgba(79,214,156,.16)" stroke="#4fd69c" stroke-width="2.5"/>`;
+        s += `<path d="M${cx - rx} ${bot} A${rx} ${ry} 0 0 1 ${cx + rx} ${bot}" fill="none" stroke="#4fd69c" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+        s += `<ellipse cx="${cx}" cy="${top}" rx="${rx}" ry="${ry}" fill="rgba(79,214,156,.3)" stroke="#4fd69c" stroke-width="2.5"/>`;
+        s += `<line x1="${cx}" y1="${top}" x2="${cx + rx}" y2="${top}" stroke="#f4b41a" stroke-width="2.5"/><circle cx="${cx}" cy="${top}" r="3.5" fill="#f4b41a"/>`;
+        s += `<text class="sv-big" text-anchor="middle" x="${cx + rx / 2}" y="${top - 6}">r = ${r}</text>`;
+        s += `<line x1="${cx + rx + 22}" y1="${top}" x2="${cx + rx + 22}" y2="${bot}" stroke="#c6dbd0" stroke-width="1.5"/><text class="sv-big" x="${cx + rx + 30}" y="${(top + bot) / 2 + 6}">h = ${h}</text>`;
+        return s + "</svg>";
+      }
+
+      function triPrism(p, q, h) {
+        // dik üçgen tabanlı dik prizma
+        const A = [80, 200], B = [80 + 140, 200], C = [80, 200 - 100];
+        const o = [110, -50];
+        const sh = (P) => [P[0] + o[0], P[1] + o[1]];
+        const pt = (P) => P.join(",");
+        let s = `<svg viewBox="0 0 400 240" role="img" aria-label="Üçgen dik prizma">`;
+        s += `<polygon points="${[B, sh(B), sh(C), C].map(pt).join(" ")}" fill="rgba(79,214,156,.14)" stroke="#4fd69c" stroke-width="2.5"/>`;
+        s += `<polygon points="${[A, B, C].map(pt).join(" ")}" fill="rgba(79,214,156,.3)" stroke="#4fd69c" stroke-width="2.5"/>`;
+        s += `<line x1="${C[0]}" y1="${C[1]}" x2="${sh(C)[0]}" y2="${sh(C)[1]}" stroke="#4fd69c" stroke-width="2.5"/>`;
+        s += `<polyline points="${[A, sh(A), sh(B)].map(pt).join(" ")}" fill="none" stroke="#4fd69c" stroke-width="1.5" stroke-dasharray="5 5"/><line x1="${sh(A)[0]}" y1="${sh(A)[1]}" x2="${sh(C)[0]}" y2="${sh(C)[1]}" stroke="#4fd69c" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+        s += `<path d="M${A[0] + 14} ${A[1]} v-14 h-14" fill="none" stroke="#c6dbd0" stroke-width="2"/>`;
+        s += `<text class="sv-big" text-anchor="middle" x="${(A[0] + B[0]) / 2}" y="${A[1] + 26}">${q}</text>`;
+        s += `<text class="sv-big" text-anchor="end" x="${A[0] - 10}" y="${(A[1] + C[1]) / 2 + 6}">${p}</text>`;
+        s += `<text class="sv-big" x="${(B[0] + sh(B)[0]) / 2 + 12}" y="${(B[1] + sh(B)[1]) / 2 + 14}">${h}</text>`;
+        return s + "</svg>";
+      }
+
+      function make(level) {
+        const kinds = ["kutuHacim", "kupHacim", "eleman", "acinim", "kutuAlan", "ucgenPrizma", "silindirHacim", "silindirYanal", "silindirAlan", "kupAlan"];
+        const kind = pick(level === 0 ? kinds.slice(0, 4) : level === 1 ? kinds.slice(0, 8) : kinds);
+        if (kind === "kutuHacim" || kind === "kutuAlan") {
+          const a = int(2, 9), b = int(2, 7), c = int(2, 8);
+          const V = a * b * c, S = 2 * (a * b + b * c + a * c);
+          if (kind === "kutuHacim") {
+            const o = options(V, [S, a + b + c, a * b + c, 2 * V, V + a * b].filter((v) => v !== V));
+            return { visual: box(a, b, c), prompt: `Ayrıt uzunlukları ${a} cm, ${b} cm ve ${c} cm olan dikdörtgenler prizmasının hacmi kaç cm³'tür?`, ...o, explain: `Hacim = taban alanı × yükseklik = ${a} · ${b} · ${c} = ${V} cm³.` };
+          }
+          const o = options(S, [V, S / 2, a * b + b * c + a * c + a * b, 6 * a * b].filter((v) => v !== S));
+          return {
+            visual: box(a, b, c),
+            prompt: `Ayrıt uzunlukları ${a} cm, ${b} cm ve ${c} cm olan dikdörtgenler prizmasının yüzey alanı kaç cm²'dir?`,
+            ...o,
+            explain: `Karşılıklı yüzler eştir: 2 · (${a}·${b} + ${b}·${c} + ${a}·${c}) = 2 · ${a * b + b * c + a * c} = ${S} cm².`,
+          };
+        }
+        if (kind === "kupHacim" || kind === "kupAlan") {
+          const a = int(2, 9);
+          const V = a ** 3, S = 6 * a * a;
+          const isV = kind === "kupHacim";
+          const ans = isV ? V : S;
+          const o = options(ans, [isV ? S : V, 3 * a, a * a, isV ? 3 * a * a : 4 * a * a, 12 * a].filter((v) => v !== ans));
+          return {
+            visual: box(a, a, a),
+            prompt: `Bir ayrıtı ${a} cm olan küpün ${isV ? "hacmi kaç cm³'tür" : "yüzey alanı kaç cm²'dir"}?`,
+            ...o,
+            explain: isV ? `Küpün hacmi a³: ${a} · ${a} · ${a} = ${V} cm³.` : `Küpün 6 eş kare yüzü var: 6 · ${a}² = 6 · ${a * a} = ${S} cm².`,
+          };
+        }
+        if (kind === "ucgenPrizma") {
+          const p = int(2, 8), q = 2 * int(2, 5), h = int(3, 10);
+          const V = (p * q * h) / 2;
+          const o = options(V, [p * q * h, V + h, (p + q) * h, (p * q) / 2 + h].filter((v) => v !== V));
+          return {
+            visual: triPrism(p, q, h),
+            prompt: `Tabanı dik kenarları ${p} cm ve ${q} cm olan dik üçgen, yüksekliği ${h} cm olan dik prizmanın hacmi kaç cm³'tür?`,
+            ...o,
+            explain: `Taban alanı (${p} · ${q}) ÷ 2 = ${(p * q) / 2} cm². Hacim = ${(p * q) / 2} · ${h} = ${V} cm³.`,
+          };
+        }
+        if (kind.startsWith("silindir")) {
+          const r = int(1, 6), h = int(2, 10);
+          const V = 3 * r * r * h, Y = 6 * r * h, T = 6 * r * r + 6 * r * h;
+          const pi = "(π = 3 alınız)";
+          if (kind === "silindirHacim") {
+            const o = options(V, [3 * r * h, 6 * r * h, 3 * r * r * h * 2, 3 * r * r + h, r * r * h].filter((v) => v !== V));
+            return { visual: cylinder(r, h), prompt: `Taban yarıçapı ${r} cm, yüksekliği ${h} cm olan silindirin hacmi kaç cm³'tür? ${pi}`, ...o, explain: `Hacim = π · r² · h = 3 · ${r * r} · ${h} = ${V} cm³.` };
+          }
+          if (kind === "silindirYanal") {
+            const o = options(Y, [3 * r * h, V, T, 6 * r * r, 3 * r * r * h + 1].filter((v) => v !== Y));
+            return {
+              visual: cylinder(r, h),
+              prompt: `Taban yarıçapı ${r} cm, yüksekliği ${h} cm olan silindirin yanal alanı kaç cm²'dir? ${pi}`,
+              ...o,
+              explain: `Yanal yüzey açılınca dikdörtgen olur: kısa kenarı h, uzun kenarı tabanın çevresi 2πr. 2 · 3 · ${r} · ${h} = ${Y} cm².`,
+            };
+          }
+          const o = options(T, [Y, 3 * r * r + 6 * r * h, V, T + 3 * r * r].filter((v) => v !== T));
+          return {
+            visual: cylinder(r, h),
+            prompt: `Taban yarıçapı ${r} cm, yüksekliği ${h} cm olan silindirin yüzey alanı kaç cm²'dir? ${pi}`,
+            ...o,
+            explain: `Yüzey alanı = 2 taban + yanal = 2 · 3 · ${r * r} + 2 · 3 · ${r} · ${h} = ${6 * r * r} + ${Y} = ${T} cm².`,
+          };
+        }
+        if (kind === "eleman") {
+          const [k, ad] = pick(POLY);
+          const prizma = Math.random() < 0.5;
+          const ne = pick(["yüz", "ayrıt", "köşe"]);
+          const val = prizma ? { yüz: k + 2, ayrıt: 3 * k, köşe: 2 * k }[ne] : { yüz: k + 1, ayrıt: 2 * k, köşe: k + 1 }[ne];
+          const o = options(val, [k + 2, 3 * k, 2 * k, k + 1, k, 4 * k].filter((v) => v !== val));
+          const rule = prizma
+            ? `n kenarlı tabanı olan prizmada yüz sayısı n + 2, ayrıt sayısı 3n, köşe sayısı 2n'dir.`
+            : `n kenarlı tabanı olan piramitte yüz sayısı n + 1, ayrıt sayısı 2n, köşe sayısı n + 1'dir.`;
+          const ek = { yüz: "yüzü", ayrıt: "ayrıtı", köşe: "köşesi" }[ne];
+          return { prompt: `Tabanı ${ad} olan bir ${prizma ? "dik prizmanın" : "piramidin"} kaç ${ek} vardır?`, ...o, explain: `${rule} Burada n = ${k}, yani ${val}.` };
+        }
+        // acinim
+        const C = pick([
+          ["silindirin yanal yüzeyi", "Dikdörtgen"],
+          ["koninin yanal yüzeyi", "Daire dilimi"],
+          ["kare piramidin yanal yüzleri", "Üçgenler"],
+          ["dik prizmanın yanal yüzleri", "Dikdörtgenler"],
+          ["silindirin tabanları", "Daireler"],
+        ]);
+        const all = ["Dikdörtgen", "Daire dilimi", "Üçgenler", "Dikdörtgenler", "Daireler", "Yamuk"];
+        const o = options(C[1], all.filter((v) => v !== C[1] && !(C[1] === "Dikdörtgen" && v === "Dikdörtgenler") && !(C[1] === "Dikdörtgenler" && v === "Dikdörtgen")));
+        return {
+          prompt: `Açınımda <b>${C[0]}</b> hangi şekil ya da şekillerdir?`,
+          ...o,
+          explain: {
+            Dikdörtgen: "Silindirin yanal yüzeyi açılınca bir kenarı yükseklik, diğer kenarı taban çevresi olan dikdörtgen olur.",
+            "Daire dilimi": "Koninin yanal yüzeyi açılınca daire dilimi olur. Dilimin yay uzunluğu tabanın çevresine eşittir.",
+            Üçgenler: "Piramidin yanal yüzleri tepe noktasında birleşen üçgenlerdir.",
+            Dikdörtgenler: "Dik prizmanın yanal yüzleri dikdörtgendir.",
+            Daireler: "Silindirin iki tabanı eş dairelerdir.",
+          }[C[1]],
+        };
+      }
+
+      QuizKit({
+        id: "cisim-laboratuvari",
+        title: "Cisim Laboratuvarı",
+        unit: "12. ünite · Geometrik Cisimler",
+        glyph: "🧊",
+        intro: "Prizmaların ve silindirin hacmini, yüzey alanını hesapla. Cisimlerin yüz, ayrıt, köşe sayılarını ve açınımlarını tanı.",
+        how: ["Dik prizmada hacim = taban alanı × yükseklik.", "Silindir sorularında π = 3 alınır.", "Hızlı cevap daha çok puan getirir."],
+        note: "../notlar/geometrik-cisimler.html",
+        make,
+      });
+      })();
+    </script>
+  </body>
+</html>

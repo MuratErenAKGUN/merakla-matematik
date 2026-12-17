@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Benzer mi? | Merakla Matematik</title>
+    <meta name="description" content="Dikdörtgen ve üçgenlerin benzer olup olmadığına karar verdiğin hızlı sıralama oyunu." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <link rel="stylesheet" href="../assets/css/quiz-kit.css" />
+    <script src="../assets/js/game.js"></script>
+    <script src="../assets/js/quiz-svg.js"></script>
+    <script src="../assets/js/quiz-kit.js"></script>
+    <script src="../assets/js/arcade-kit.js"></script>
+  </head>
+  <body class="qk-body">
+    <div id="app"></div>
+    <noscript><p style="padding:24px;color:#fff">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+    <script>
+      (function () {
+      const { int, pick, shuffle } = QR;
+
+      function rects(A, B) {
+        const U = 12, W = 300, H = 130;
+        const r = ([w, h], x, col) => `<rect x="${x}" y="${H - 10 - h * U}" width="${w * U}" height="${h * U}" fill="${col}" fill-opacity=".25" stroke="${col}" stroke-width="2.5"/>
+          <text class="sv-txt" text-anchor="middle" x="${x + (w * U) / 2}" y="${H - 14 - h * U}">${w} × ${h}</text>`;
+        const x2 = 20 + A[0] * U + 30;
+        return `<svg viewBox="0 0 ${Math.max(W, x2 + B[0] * U + 20)} ${H}" role="img" aria-label="İki dikdörtgen">${r(A, 20, "#4fd69c")}${r(B, x2, "#f4b41a")}</svg>`;
+      }
+
+      function make(level) {
+        const kind = pick(level === 0 ? ["dik", "dik", "aci"] : ["dik", "aci", "kenar"]);
+        const yes = Math.random() < 0.5;
+        if (kind === "dik") {
+          let A, B;
+          for (;;) {
+            A = [int(2, 5), int(1, 4)];
+            if (A[0] === A[1]) continue;
+            const k = pick(level === 0 ? [2, 3] : [2, 3, 0.5, 1.5]);
+            B = [A[0] * k, A[1] * k];
+            if (!B.every(Number.isInteger) || B[0] > 10 || B[1] > 7) continue;
+            if (!yes) {
+              // bir kenara aynı sayıyı ekle: sık yapılan hata
+              const d = int(1, 3);
+              B = Math.random() < 0.5 ? [A[0] + d, A[1] + d] : [B[0], B[1] + pick([-1, 1])];
+              if (B[1] < 1 || B[1] > 7 || B[0] > 10 || B[0] * A[1] === B[1] * A[0]) continue;
+            }
+            if (Math.random() < 0.3) B = [B[1], B[0]];
+            if (B[1] > 7) continue;
+            break;
+          }
+          const sim = A[0] * B[1] === A[1] * B[0] || A[0] * B[0] === A[1] * B[1];
+          return {
+            html: `<small>Dikdörtgenler benzer mi?</small>${rects(A, B)}`,
+            bin: sim ? 0 : 1,
+            explain: sim
+              ? `Kısa kenarların oranı ile uzun kenarların oranı aynı: ${Math.min(...B)}/${Math.min(...A)} = ${Math.max(...B)}/${Math.max(...A)}.`
+              : `Kısa kenarlar ${Math.min(...A)} ve ${Math.min(...B)}, uzun kenarlar ${Math.max(...A)} ve ${Math.max(...B)}. Oranlar eşit değil.`,
+          };
+        }
+        if (kind === "aci") {
+          let a, b;
+          do { a = int(3, 10) * 5; b = int(3, 14) * 5; } while (a + b >= 170 || a === b);
+          const c = 180 - a - b;
+          let T2 = [a, b, c];
+          if (!yes) {
+            const d = pick([5, 10]);
+            T2 = [a + d, b - d, c];
+            if (T2[1] <= 0) T2 = [a + d, b, c - d];
+          }
+          const shown2 = shuffle(T2.slice(0, 2));
+          const same = yes || [...T2].sort((x, y) => x - y).join() === [a, b, c].sort((x, y) => x - y).join();
+          return {
+            html: `<small>İki üçgenin ikişer açısı</small>1. üçgen: ${a}°, ${b}°<br>2. üçgen: ${shown2[0]}°, ${shown2[1]}°`,
+            bin: same ? 0 : 1,
+            explain: `Üçüncü açılar: 180° − ${a + b}° = ${c}° ve 180° − ${shown2[0] + shown2[1]}° = ${180 - shown2[0] - shown2[1]}°. ${same ? "Açılar eşit, üçgenler benzer." : "Açılar eşit değil, benzer değiller."}`,
+          };
+        }
+        // kenar uzunlukları verilen üçgenler
+        const base = pick([[3, 4, 5], [2, 3, 4], [4, 5, 6], [3, 5, 7], [5, 12, 13]]);
+        const k = pick([2, 3]);
+        let T2 = base.map((v) => v * k);
+        if (!yes) {
+          const i = int(0, 2);
+          T2 = T2.slice();
+          T2[i] += pick([-1, 1, 2]);
+        }
+        const sorted = [...T2].sort((x, y) => x - y);
+        const sim = sorted.every((v, i) => v * base[0] === sorted[0] * base[i]);
+        return {
+          html: `<small>Üçgenlerin kenarları</small>${base.join(", ")} ve ${shuffle(T2).join(", ")}`,
+          bin: sim ? 0 : 1,
+          explain: sim
+            ? `Küçükten büyüğe eşleyince her oran ${k}: ${sorted.join(", ")} = ${k} × (${base.join(", ")}).`
+            : `Küçükten büyüğe eşle: ${sorted.map((v, i) => `${v}/${base[i]}`).join(", ")}. Oranların hepsi aynı değil.`,
+        };
+      }
+
+      SortKit({
+        id: "benzer-mi",
+        title: "Benzer mi?",
+        unit: "10. ünite · Eşlik ve Benzerlik",
+        glyph: "∼?",
+        intro: "Dikdörtgenler, açıları verilen üçgenler, kenarları verilen üçgenler... Benzer olanları sola, olmayanları sağa ayır.",
+        how: ["← ve → tuşları ya da kutulara dokunarak oyna.", "Benzerlikte kenarlar aynı oranda büyür; aynı sayı eklenmez.", "Üçgenlerde iki açı eşitse üçgenler benzerdir."],
+        note: "../notlar/eslik-ve-benzerlik.html",
+        bins: [{ label: "Benzer", sub: "oranlar eşit" }, { label: "Benzer değil", sub: "oranlar farklı" }],
+        make,
+      });
+      })();
+    </script>
+  </body>
+</html>

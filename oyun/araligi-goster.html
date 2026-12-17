@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aralığı Göster | Merakla Matematik</title>
+    <meta name="description" content="Eşitsizliğin çözüm kümesini sayı doğrusunda çizdiğin oyun." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <link rel="stylesheet" href="../assets/css/quiz-kit.css" />
+    <script src="../assets/js/game.js"></script>
+    <script src="../assets/js/quiz-svg.js"></script>
+    <script src="../assets/js/quiz-kit.js"></script>
+  </head>
+  <body class="qk-body">
+    <div id="app"></div>
+    <noscript><p style="padding:24px;color:#fff">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+    <script>
+      (function () {
+      const { int, pick, n: N, poly } = QR;
+      const OPS = { "<": "&lt;", ">": "&gt;", "<=": "≤", ">=": "≥" };
+      const flip = { "<": ">", ">": "<", "<=": ">=", ">=": "<=" };
+
+      // Sayı doğrusu çizimi. st: { pts: [{ v, closed }], dir: "left" | "right" | null }
+      function line(lo, hi, st, ghost) {
+        const W = 460, H = ghost ? 150 : 96;
+        const X = (v) => 30 + ((v - lo) * (W - 60)) / (hi - lo);
+        const one = (y, s, color, hot) => {
+          let t = `<line class="sv-axis" x1="12" y1="${y}" x2="${W - 12}" y2="${y}"/>`;
+          t += `<path d="M${W - 12} ${y} l-9 -5 v10z" fill="#6f9a87"/><path d="M12 ${y} l9 -5 v10z" fill="#6f9a87"/>`;
+          for (let v = lo; v <= hi; v++) {
+            t += `<line class="sv-axis" x1="${X(v)}" y1="${y - 7}" x2="${X(v)}" y2="${y + 7}"/>`;
+            if (hot) t += `<text class="sv-mut" text-anchor="middle" x="${X(v)}" y="${y + 28}">${N(v)}</text>`;
+          }
+          const ps = s.pts.slice().sort((a, b) => a.v - b.v);
+          if (ps.length === 2) t += `<line x1="${X(ps[0].v)}" y1="${y}" x2="${X(ps[1].v)}" y2="${y}" stroke="${color}" stroke-width="6"/>`;
+          else if (ps.length === 1 && s.dir) {
+            const end = s.dir === "right" ? W - 22 : 22;
+            t += `<line x1="${X(ps[0].v)}" y1="${y}" x2="${end}" y2="${y}" stroke="${color}" stroke-width="6" stroke-linecap="round"/>`;
+          }
+          ps.forEach((p) => (t += `<circle cx="${X(p.v)}" cy="${y}" r="9" fill="${p.closed ? color : "#0a261c"}" stroke="${color}" stroke-width="3"/>`));
+          if (hot)
+            for (let v = lo; v <= hi; v++)
+              t += `<rect class="hot" data-v="${v}" x="${X(v) - (W - 60) / (hi - lo) / 2}" y="${y - 26}" width="${(W - 60) / (hi - lo)}" height="52" fill="transparent"/>`;
+          return t;
+        };
+        let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sayı doğrusu">`;
+        s += one(40, st, "#f4b41a", true);
+        if (ghost) s += `<text class="sv-txt" x="12" y="104" style="fill:#4fd69c">Doğrusu</text>` + one(126, ghost, "#4fd69c", false);
+        return s + "</svg>";
+      }
+
+      const ineq = (op, a) => `x ${OPS[op]} ${N(a)}`;
+
+      function make(level) {
+        let prompt, explain, goal, lo, hi;
+        const kind = level === 0 ? "basit" : level === 1 ? pick(["coz", "coz", "basit"]) : pick(["aralik", "aralik", "coz"]);
+        if (kind === "basit" || kind === "coz") {
+          const a = int(-4, 4);
+          const op = pick(Object.keys(OPS));
+          goal = { pts: [{ v: a, closed: op.length === 2 }], dir: op[0] === ">" ? "right" : "left" };
+          lo = Math.max(-8, a - 5 - int(0, 1));
+          hi = lo + 10;
+          if (kind === "basit") {
+            prompt = `<b>${ineq(op, a)}</b> eşitsizliğinin çözüm kümesini sayı doğrusunda göster.`;
+            explain = `${N(a)} ${op.length === 2 ? "çözüme dahil, bu yüzden daire dolu" : "çözüme dahil değil, bu yüzden daire boş"}. ${op[0] === ">" ? "Büyük" : "Küçük"} sayılar istendiği için ${op[0] === ">" ? "sağa" : "sola"} doğru gider.`;
+          } else {
+            // k·x + b op c biçimine çevir; k negatifse yön değişir
+            const k = pick([2, 3, -2, -3, 4, -1]);
+            const b = int(-6, 6);
+            const opShown = k < 0 ? flip[op] : op;
+            const c = k * a + b;
+            prompt = `<b>${poly([[k, "x"], [b, ""]])} ${OPS[opShown]} ${N(c)}</b> eşitsizliğini çöz ve çözümünü sayı doğrusunda göster.`;
+            explain =
+              `${b !== 0 ? `Önce ${b > 0 ? `iki taraftan ${b} çıkar` : `iki tarafa ${-b} ekle`}: ${N(k)}x ${OPS[opShown]} ${N(c - b)}. ` : ""}` +
+              `Sonra ${N(k)} ile böl${k < 0 ? "; negatif sayıyla böldüğün için eşitsizlik yön değiştirir" : ""}: ${ineq(op, a)}.`;
+            if (k === -1) explain = `${b !== 0 ? `Önce ${b > 0 ? `iki taraftan ${b} çıkar` : `iki tarafa ${-b} ekle`}: −x ${OPS[opShown]} ${N(c - b)}. ` : ""}Sonra iki tarafı −1 ile çarp, eşitsizlik yön değiştirir: ${ineq(op, a)}.`;
+          }
+        } else {
+          let a = int(-5, 2), b = a + int(2, 5);
+          const ca = Math.random() < 0.5, cb = Math.random() < 0.5;
+          goal = { pts: [{ v: a, closed: ca }, { v: b, closed: cb }], dir: null };
+          lo = a - int(1, 3);
+          hi = lo + 10;
+          if (hi < b + 1) hi = b + 1;
+          const opa = ca ? "≤" : "&lt;", opb = cb ? "≤" : "&lt;";
+          if (Math.random() < 0.5) {
+            prompt = `<b>${N(a)} ${opa} x ${opb} ${N(b)}</b> aralığını sayı doğrusunda göster.`;
+            explain = `İki sınır da işaretlenir: ${N(a)} ${ca ? "dahil (dolu)" : "dahil değil (boş)"}, ${N(b)} ${cb ? "dahil (dolu)" : "dahil değil (boş)"}. Aradaki kısım boyanır.`;
+          } else {
+            const k = pick([2, 3]), m = int(-3, 3);
+            prompt = `<b>${N(k * a + m)} ${opa} ${poly([[k, "x"], [m, ""]])} ${opb} ${N(k * b + m)}</b> eşitsizliğini çöz ve sayı doğrusunda göster.`;
+            explain = `${m > 0 ? `Üç taraftan ${m} çıkar` : `Üç tarafa ${-m} ekle`}, sonra ${k} ile böl: ${N(a)} ${opa} x ${opb} ${N(b)}.`;
+            if (m === 0) explain = `Üç tarafı ${k} ile böl: ${N(a)} ${opa} x ${opb} ${N(b)}.`;
+          }
+        }
+        const two = goal.pts.length === 2;
+        const ans = two
+          ? `${N(goal.pts[0].v)} ${goal.pts[0].closed ? "≤" : "&lt;"} x ${goal.pts[1].closed ? "≤" : "&lt;"} ${N(goal.pts[1].v)}`
+          : `x ${goal.dir === "right" ? (goal.pts[0].closed ? "≥" : "&gt;") : goal.pts[0].closed ? "≤" : "&lt;"} ${N(goal.pts[0].v)}`;
+        return {
+          prompt,
+          answerText: ans,
+          explain,
+          mount(el) {
+            el.innerHTML = `<div style="width:100%;display:flex;justify-content:center"></div>
+              <p class="qk-hint">${two ? "İki sınıra dokun." : "Sınır noktasına dokun, yönü seç."} Noktaya tekrar dokununca dolu ya da boş olur.</p>
+              ${two ? "" : `<div class="qk-seg" role="group" aria-label="Yön"><button type="button" data-dir="left" aria-pressed="false">← Sola</button><button type="button" data-dir="right" aria-pressed="false">Sağa →</button></div>`}`;
+            const box = el.firstElementChild;
+            const st = { pts: [], dir: null };
+            let ghost = null;
+            const redraw = () => (box.innerHTML = line(lo, hi, st, ghost));
+            box.addEventListener("click", (e) => {
+              const h = e.target.closest(".hot");
+              if (!h) return;
+              const v = +h.dataset.v;
+              const same = st.pts.find((p) => p.v === v);
+              if (same) same.closed = !same.closed;
+              else if (!two) st.pts = [{ v, closed: true }];
+              else if (st.pts.length < 2) st.pts.push({ v, closed: true });
+              else {
+                // en yakın noktayı taşı
+                const d = st.pts.map((p) => Math.abs(p.v - v));
+                st.pts[d[0] <= d[1] ? 0 : 1].v = v;
+              }
+              redraw();
+            });
+            const seg = el.querySelector(".qk-seg");
+            const setDir = (d) => {
+              st.dir = d;
+              seg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.dir === d));
+              redraw();
+            };
+            if (seg) seg.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setDir(b.dataset.dir); });
+            redraw();
+            const key = (s) => s.pts.slice().sort((a, b) => a.v - b.v).map((p) => p.v + (p.closed ? "d" : "b")).join(",") + (two ? "" : s.dir);
+            return {
+              check: () => key(st) === key(goal),
+              reveal() { ghost = goal; redraw(); },
+              solve() {
+                st.pts = goal.pts.map((p) => ({ ...p }));
+                if (two) redraw(); else setDir(goal.dir);
+              },
+            };
+          },
+        };
+      }
+
+      QuizKit({
+        id: "araligi-goster",
+        title: "Aralığı Göster",
+        unit: "8. ünite · Eşitsizlikler",
+        glyph: "⊢",
+        intro: "Eşitsizliği çöz, sonra çözüm kümesini sayı doğrusunda kendin çiz: sınırı koy, dolu mu boş mu seç, yönü belirle.",
+        how: ["≤ ve ≥ için daire dolu, < ve > için boş olur.", "Negatif sayıyla çarpıp bölünce eşitsizlik yön değiştirir.", "Hazır olunca Kontrol et düğmesine bas."],
+        note: "../notlar/esitsizlikler.html",
+        time: 60,
+        round: 8,
+        make,
+      });
+      })();
+    </script>
+  </body>
+</html>

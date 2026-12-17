@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Özdeşlik Avcısı | Merakla Matematik</title>
+    <meta name="description" content="Tam kare, iki kare farkı ve ortak çarpan sorularıyla cebirsel ifadeler ve özdeşlikler oyunu." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <link rel="stylesheet" href="../assets/css/quiz-kit.css" />
+    <script src="../assets/js/game.js"></script>
+    <script src="../assets/js/quiz-svg.js"></script>
+    <script src="../assets/js/quiz-kit.js"></script>
+  </head>
+  <body class="qk-body">
+    <div id="app"></div>
+    <noscript><p style="padding:24px;color:#fff">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+    <script>
+      (function () {
+      const { int, pick, poly, n, options } = QR;
+      const sq = (v) => `${v}²`;
+      // (x ± a) biçimi
+      const bin = (a) => (a < 0 ? `(x − ${-a})` : `(x + ${a})`);
+
+      function areaModel(a, b) {
+        // (x + a)(x + b) dikdörtgeni
+        const W = 360, H = 240, x0 = 40, y0 = 30, X = 170, A = 22 * Math.min(a, 6) + 30, Y = 120, B = 18 * Math.min(b, 5) + 30;
+        const cell = (x, y, w, h, t, fill) =>
+          `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="#86e5bb" stroke-width="2"/><text class="sv-big" text-anchor="middle" x="${x + w / 2}" y="${y + h / 2 + 7}">${t}</text>`;
+        let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Alan modeli">`;
+        s += cell(x0, y0, X, Y, "?", "rgba(79,214,156,.18)");
+        s += cell(x0 + X, y0, A, Y, "?", "rgba(244,180,26,.16)");
+        s += cell(x0, y0 + Y, X, B, "?", "rgba(244,180,26,.16)");
+        s += cell(x0 + X, y0 + Y, A, B, "?", "rgba(239,68,68,.16)");
+        s += `<text class="sv-txt" text-anchor="middle" x="${x0 + X / 2}" y="${y0 - 8}">x</text>`;
+        s += `<text class="sv-txt" text-anchor="middle" x="${x0 + X + A / 2}" y="${y0 - 8}">${a}</text>`;
+        s += `<text class="sv-txt" text-anchor="end" x="${x0 - 8}" y="${y0 + Y / 2 + 5}">x</text>`;
+        s += `<text class="sv-txt" text-anchor="end" x="${x0 - 8}" y="${y0 + Y + B / 2 + 5}">${b}</text>`;
+        return s + "</svg>";
+      }
+
+      function make(level) {
+        const kinds = ["kare+", "kare-", "fark", "carpim", "ortak", "carpanla", "alan", "toplam"];
+        const kind = pick(level === 0 ? kinds.slice(0, 4) : level === 1 ? kinds.slice(0, 7) : kinds);
+        const a = int(2, level === 2 ? 9 : 6);
+        if (kind === "kare+") {
+          const c = poly([[1, "x²"], [2 * a, "x"], [a * a, ""]]);
+          const o = options(c, [poly([[1, "x²"], [a * a, ""]]), poly([[1, "x²"], [a, "x"], [a * a, ""]]), poly([[1, "x²"], [2 * a, "x"], [2 * a, ""]]), poly([[1, "x²"], [-2 * a, "x"], [a * a, ""]])]);
+          return { prompt: `<span class="big">${sq(bin(a))}</span> ifadesinin eşiti hangisidir?`, ...o, explain: `(a + b)² = a² + 2ab + b². Ortadaki terim 2 · x · ${a} = ${2 * a}x olur.` };
+        }
+        if (kind === "kare-") {
+          const c = poly([[1, "x²"], [-2 * a, "x"], [a * a, ""]]);
+          const o = options(c, [poly([[1, "x²"], [-(a * a), ""]]), poly([[1, "x²"], [2 * a, "x"], [a * a, ""]]), poly([[1, "x²"], [-2 * a, "x"], [-(a * a), ""]]), poly([[1, "x²"], [-a, "x"], [a * a, ""]])]);
+          return { prompt: `<span class="big">${sq(bin(-a))}</span> ifadesinin eşiti hangisidir?`, ...o, explain: `(a − b)² = a² − 2ab + b². Son terim (−${a})² = ${a * a}, yani artıdır.` };
+        }
+        if (kind === "fark") {
+          const c = poly([[1, "x²"], [-(a * a), ""]]);
+          const o = options(c, [poly([[1, "x²"], [a * a, ""]]), poly([[1, "x²"], [-2 * a, "x"], [a * a, ""]]), poly([[1, "x²"], [-2 * a, ""]]), poly([[1, "x²"], [-a, ""]])]);
+          return { prompt: `<span class="big">${bin(a)}${bin(-a)}</span> çarpımının sonucu hangisidir?`, ...o, explain: `İki kare farkı: (a + b)(a − b) = a² − b². Ortadaki terimler (+${a}x ve −${a}x) birbirini götürür.` };
+        }
+        if (kind === "carpim") {
+          let b;
+          do b = int(-6, 6); while (b === 0 || Math.abs(b) === a);
+          const c = poly([[1, "x²"], [a + b, "x"], [a * b, ""]]);
+          const o = options(c, [poly([[1, "x²"], [a * b, "x"], [a + b, ""]]), poly([[1, "x²"], [a + b, "x"], [-(a * b), ""]]), poly([[1, "x²"], [a * b, ""]]), poly([[1, "x²"], [a - b, "x"], [a * b, ""]])]);
+          return { prompt: `<span class="big">${bin(a)}${bin(b)}</span> çarpımının sonucu hangisidir?`, ...o, explain: `Her terim diğer parantezdeki her terimle çarpılır: x² + (${a} ${b < 0 ? "−" : "+"} ${Math.abs(b)})x + ${a} · (${n(b)}) = ${c}.` };
+        }
+        if (kind === "ortak") {
+          const k = int(2, 5), m = int(2, 6);
+          const expr = poly([[k, "x²"], [k * m, "x"]]);
+          const c = `${k}x(x + ${m})`;
+          const o = options(c, [`${k}(x² + ${m})`, `x(${k}x + ${m})`, `${k}x(x + ${k * m})`, `${k * m}x(x + 1)`]);
+          return { prompt: `<span class="big">${expr}</span> ifadesinin çarpanlarına ayrılmış hali hangisidir?`, ...o, explain: `İki terimde de ortak olan ${k}x parantezine alınır: ${k}x · x = ${k}x², ${k}x · ${m} = ${k * m}x.` };
+        }
+        if (kind === "carpanla") {
+          const expr = poly([[1, "x²"], [-(a * a), ""]]);
+          const c = `${bin(a)}${bin(-a)}`;
+          const o = options(c, [sq(bin(-a)), sq(bin(a)), `${bin(a * a)}${bin(-1)}`, `x${bin(-a * a)}`]);
+          return { prompt: `<span class="big">${expr}</span> ifadesinin çarpanlarına ayrılmış hali hangisidir?`, ...o, explain: `${a * a} = ${a}² olduğu için iki kare farkıdır: x² − ${a}² = (x + ${a})(x − ${a}).` };
+        }
+        if (kind === "alan") {
+          const b = int(2, 5);
+          const c = poly([[1, "x²"], [a + b, "x"], [a * b, ""]]);
+          const o = options(c, [poly([[1, "x²"], [a * b, "x"], [a + b, ""]]), poly([[1, "x²"], [a * b, ""]]), poly([[2, "x"], [a + b, ""]]), poly([[1, "x²"], [a + b, "x"], [a + b, ""]])]);
+          return {
+            visual: areaModel(a, b),
+            prompt: `Kenarları <b>x + ${a}</b> ve <b>x + ${b}</b> olan dikdörtgenin alanını veren cebirsel ifade hangisidir?`,
+            ...o,
+            explain: `Dört parçanın alanları x², ${a}x, ${b}x ve ${a * b}. Toplamı x² + ${a + b}x + ${a * b}.`,
+          };
+        }
+        // toplam: a + b ve a·b verilince a² + b²
+        const s = int(4, 12), p = int(2, Math.floor((s * s) / 4));
+        const c = s * s - 2 * p;
+        const o = options(c, [s * s + 2 * p, s * s - p, s * s, 2 * s - p].filter((v) => v !== c));
+        return {
+          prompt: `a + b = ${s} ve a · b = ${p} ise <b>a² + b²</b> kaçtır?`,
+          ...o,
+          explain: `(a + b)² = a² + 2ab + b² olduğundan a² + b² = (a + b)² − 2ab = ${s * s} − ${2 * p} = ${c}.`,
+        };
+      }
+
+      QuizKit({
+        id: "ozdeslik-avcisi",
+        title: "Özdeşlik Avcısı",
+        unit: "6. ünite · Cebirsel İfadeler ve Özdeşlikler",
+        glyph: "🧩",
+        intro: "Parantezleri aç, ifadeleri çarpanlarına ayır. Tam kare, iki kare farkı ve ortak çarpan seni bekliyor.",
+        how: ["Her soruda ifadenin eşitini bul.", "İpucu: (a + b)² ≠ a² + b². Ortadaki 2ab terimini unutma.", "Hızlı cevap daha çok puan getirir."],
+        note: "../notlar/cebirsel-ifadeler.html",
+        make,
+      });
+      })();
+    </script>
+  </body>
+</html>

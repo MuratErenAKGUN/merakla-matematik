@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Dersler ve Notlar | Merakla Matematik</title>
-    <meta name="description" content="8. sınıf LGS matematik konu anlatım videoları ve ünite ders notları." />
+    <meta name="description" content="8. sınıf LGS matematiğinin 12 ünitesi için çözümlü ders notları ve konu anlatım videoları." />
     <meta name="theme-color" content="#0a4a34" />
     <link rel="canonical" href="https://muraterenakgun.github.io/merakla-matematik/ders-notlari.html" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
     <meta property="og:site_name" content="Merakla Matematik" />
     <meta property="og:title" content="Dersler ve Notlar | Merakla Matematik" />
-    <meta property="og:description" content="8. sınıf LGS matematik konu anlatım videoları ve ünite ders notları." />
+    <meta property="og:description" content="8. sınıf LGS matematiğinin 12 ünitesi için çözümlü ders notları ve konu anlatım videoları." />
     <meta property="og:url" content="https://muraterenakgun.github.io/merakla-matematik/ders-notlari.html" />
     <meta property="og:image" content="https://muraterenakgun.github.io/merakla-matematik/assets/img/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -120,32 +120,31 @@
     <a class="btn btn-primary mobile-cta" href="https://ig.me/m/meraklamatematik" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-instagram"/></svg> Özel ders için Instagram'dan yaz</a>
     <script src="assets/js/site.js" defer></script>
     <script>
-      // Her ünite için video (YouTube kimliği) ve PDF notu ekleyebilirsin.
-      // Boş bırakılanlar "Yakında" olarak görünür.
-      // Örnek: { baslik: "Çarpanlar ve Katlar", video: "B59lD62cbXU", pdf: "notlar/carpanlar.pdf" }
+      // Her ünite için video (YouTube kimliği) ekleyebilirsin. Boş bırakılan video "Yakında" olarak görünür.
+      // Örnek: { baslik: "Çarpanlar ve Katlar", video: "B59lD62cbXU", not: "notlar/carpanlar-ve-katlar.html" }
       const UNITELER = [
-        { baslik: "Çarpanlar ve Katlar", video: "", pdf: "" },
-        { baslik: "Üslü İfadeler", video: "", pdf: "" },
-        { baslik: "Kareköklü İfadeler", video: "", pdf: "" },
-        { baslik: "Veri Analizi", video: "", pdf: "" },
-        { baslik: "Basit Olayların Olasılığı", video: "", pdf: "" },
-        { baslik: "Cebirsel İfadeler", video: "", pdf: "" },
-        { baslik: "Doğrusal Denklemler", video: "", pdf: "" },
-        { baslik: "Eşitsizlikler", video: "", pdf: "" },
-        { baslik: "Üçgenler", video: "", pdf: "" },
-        { baslik: "Eşlik ve Benzerlik", video: "", pdf: "" },
-        { baslik: "Dönüşüm Geometrisi", video: "", pdf: "" },
-        { baslik: "Geometrik Cisimler", video: "", pdf: "" },
+        { baslik: "Çarpanlar ve Katlar", video: "", not: "notlar/carpanlar-ve-katlar.html" },
+        { baslik: "Üslü İfadeler", video: "", not: "notlar/uslu-ifadeler.html" },
+        { baslik: "Kareköklü İfadeler", video: "", not: "notlar/karekoklu-ifadeler.html" },
+        { baslik: "Veri Analizi", video: "", not: "notlar/veri-analizi.html" },
+        { baslik: "Basit Olayların Olasılığı", video: "", not: "notlar/olasilik.html" },
+        { baslik: "Cebirsel İfadeler ve Özdeşlikler", video: "", not: "notlar/cebirsel-ifadeler.html" },
+        { baslik: "Doğrusal Denklemler", video: "", not: "notlar/dogrusal-denklemler.html" },
+        { baslik: "Eşitsizlikler", video: "", not: "notlar/esitsizlikler.html" },
+        { baslik: "Üçgenler", video: "", not: "notlar/ucgenler.html" },
+        { baslik: "Eşlik ve Benzerlik", video: "", not: "notlar/eslik-ve-benzerlik.html" },
+        { baslik: "Dönüşüm Geometrisi", video: "", not: "notlar/donusum-geometrisi.html" },
+        { baslik: "Geometrik Cisimler", video: "", not: "notlar/geometrik-cisimler.html" },
       ];
       const ikon = (ad) => `<svg aria-hidden="true"><use href="assets/img/icons.svg#i-${ad}"/></svg>`;
       document.getElementById("unit-grid").innerHTML = UNITELER.map((u, i) => {
         const video = u.video
           ? `<a class="btn btn-dark btn-sm" href="https://www.youtube.com/watch?v=${u.video}" target="_blank" rel="noopener">${ikon("play")} Videoyu izle</a>`
           : `<span class="chip is-soon">Video · Yakında</span>`;
-        const pdf = u.pdf
-          ? `<a class="btn btn-primary btn-sm" href="${u.pdf}" target="_blank" rel="noopener">${ikon("book")} Notu aç</a>`
+        const not = u.not
+          ? `<a class="btn btn-primary btn-sm" href="${u.not}">${ikon("book")} Notu oku</a>`
           : `<span class="chip is-soon">Not · Yakında</span>`;
-        return `<div class="card unit-card"><span class="unit-no">${i + 1}. ünite</span><h3>${u.baslik}</h3><div class="unit-actions">${video}${pdf}</div></div>`;
+        return `<div class="card unit-card"><span class="unit-no">${i + 1}. ünite</span><h3>${u.baslik}</h3><div class="unit-actions">${not}${video}</div></div>`;
       }).join("");
     </script>
   </body>

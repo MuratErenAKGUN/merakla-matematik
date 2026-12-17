@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Görüntüyü Yerleştir | Merakla Matematik</title>
+    <meta name="description" content="Öteleme ve yansımada görüntüyü koordinat düzleminde işaretlediğin oyun." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <link rel="stylesheet" href="../assets/css/quiz-kit.css" />
+    <script src="../assets/js/game.js"></script>
+    <script src="../assets/js/quiz-svg.js"></script>
+    <script src="../assets/js/quiz-kit.js"></script>
+  </head>
+  <body class="qk-body">
+    <div id="app"></div>
+    <noscript><p style="padding:24px;color:#fff">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+    <script>
+      (function () {
+      const { int, pick, n: N } = QR;
+      const LIM = 6;
+      const inG = (p) => p.every((v) => Math.abs(v) <= LIM);
+      const NAMES = ["A", "B", "C"];
+      const T = {
+        sag: (k) => ({ f: ([x, y]) => [x + k, y], t: `${k} birim sağa ötele` }),
+        sol: (k) => ({ f: ([x, y]) => [x - k, y], t: `${k} birim sola ötele` }),
+        yukari: (k) => ({ f: ([x, y]) => [x, y + k], t: `${k} birim yukarı ötele` }),
+        asagi: (k) => ({ f: ([x, y]) => [x, y - k], t: `${k} birim aşağı ötele` }),
+        xEks: () => ({ f: ([x, y]) => [x, -y], t: "x eksenine göre yansıt" }),
+        yEks: () => ({ f: ([x, y]) => [-x, y], t: "y eksenine göre yansıt" }),
+      };
+      const P = ([x, y]) => `(${N(x)}, ${N(y)})`;
+
+      function randomMove(level) {
+        if (level === 0) {
+          const a = pick(["sag", "sol", "yukari", "asagi"]), b = pick(a === "sag" || a === "sol" ? ["yukari", "asagi"] : ["sag", "sol"]);
+          const m1 = T[a](int(1, 5)), m2 = T[b](int(1, 4));
+          return Math.random() < 0.5 ? [m1] : [{ f: (p) => m2.f(m1.f(p)), t: `${m1.t.replace(" ötele", "")}, ${m2.t}` }];
+        }
+        return [pick([T.xEks(), T.yEks(), T.xEks(), T.yEks(), T.sag(int(2, 4)), T.asagi(int(2, 4))])];
+      }
+
+      function make(level) {
+        let pts, moves, img;
+        const triangle = level >= 1 && Math.random() < 0.55;
+        for (let t = 0; t < 300; t++) {
+          if (triangle) {
+            const a = [int(-5, 4), int(-5, 4)];
+            pts = [a, [a[0] + int(2, 4), a[1] + int(-1, 1)], [a[0] + int(0, 2), a[1] + int(2, 3)]];
+          } else pts = [[int(-5, 5), int(-5, 5)]];
+          moves = level === 2 && !triangle ? [pick([T.xEks(), T.yEks()]), pick([T.sag(int(1, 3)), T.sol(int(1, 3)), T.yukari(int(1, 3)), T.asagi(int(1, 3))])] : randomMove(level);
+          img = pts.map((p) => moves.reduce((q, m) => m.f(q), p));
+          const flat = pts.flat().concat(img.flat());
+          if (!pts.every(inG) || !img.every(inG)) continue;
+          // görüntü asıl şekille çakışmasın
+          if (img.every((q, k) => q[0] === pts[k][0] && q[1] === pts[k][1])) continue;
+          if (pts.some(([x, y]) => x === 0 || y === 0)) continue;
+          if (flat.length) break;
+        }
+        const what = triangle ? "ABC üçgenini" : `A${P(pts[0])} noktasını`;
+        const how = moves.length === 2 ? `önce <b>${moves[0].t}</b>, sonra <b>${moves[1].t}</b>` : `<b>${moves[0].t}</b>`;
+        const prompt = `${what} ${how}. ${triangle ? "A′, B′ ve C′ noktalarını sırayla" : "A′ noktasını"} işaretle.`;
+        const explain = triangle
+          ? `Her köşeye aynı dönüşüm uygulanır: ${img.map((q, k) => `${NAMES[k]}′${P(q)}`).join(", ")}.`
+          : moves.length === 2
+          ? `${P(pts[0])} → ${P(moves[0].f(pts[0]))} → ${P(img[0])}.`
+          : moves[0].t.includes("yansıt")
+          ? `${moves[0].t.startsWith("x") ? "x eksenine göre yansımada y'nin işareti" : "y eksenine göre yansımada x'in işareti"} değişir: ${P(pts[0])} → ${P(img[0])}.`
+          : `${P(pts[0])} → ${P(img[0])}. Sağa-sola ötelemede x, yukarı-aşağı ötelemede y değişir.`;
+        return {
+          prompt,
+          answerText: img.map((q, k) => `${NAMES[k]}′${P(q)}`).join(", "),
+          explain,
+          mount(el) {
+            el.innerHTML = `<div style="width:100%;display:flex;justify-content:center"></div><div class="qk-tools"><span class="qk-log"></span><button type="button" class="qk-undo" style="padding:8px 14px;border-radius:12px;border:1px solid #2a6a51;background:#12402f;color:#fff;font-weight:800">Geri al</button></div>`;
+            const box = el.firstElementChild;
+            const log = el.querySelector(".qk-log");
+            let sel = [], ghost = false;
+            const redraw = () => {
+              box.innerHTML = QS.grid({ min: -LIM, max: LIM, size: 360 }, (g) => {
+                let s = triangle ? g.poly(pts, "#4fd69c", "rgba(79,214,156,.18)", NAMES) : g.point(...pts[0], "A", "#4fd69c");
+                if (ghost) s += triangle ? g.poly(img, "#fdf1d2", "none") : `<circle cx="${g.X(img[0][0])}" cy="${g.Y(img[0][1])}" r="9" fill="none" stroke="#fdf1d2" stroke-width="2.5" stroke-dasharray="4 3"/>`;
+                if (triangle && sel.length === 3) s += g.poly(sel, "#f4b41a", "rgba(244,180,26,.2)");
+                sel.forEach((p, k) => (s += g.point(p[0], p[1], NAMES[k] + "′")));
+                for (let x = -LIM; x <= LIM; x++)
+                  for (let y = -LIM; y <= LIM; y++)
+                    s += `<circle class="hot" data-x="${x}" data-y="${y}" cx="${g.X(x)}" cy="${g.Y(y)}" r="${g.step / 2}" fill="transparent"/>`;
+                return s;
+              });
+              const need = img.length - sel.length;
+              log.textContent = need > 0 ? `Sıradaki: ${NAMES[sel.length]}′` : "Hazır, Kontrol et'e bas.";
+            };
+            box.addEventListener("click", (e) => {
+              const h = e.target.closest(".hot");
+              if (!h) return;
+              const p = [+h.dataset.x, +h.dataset.y];
+              if (sel.length >= img.length) sel = img.length === 1 ? [] : sel.slice(0, -1);
+              sel.push(p);
+              redraw();
+            });
+            el.querySelector(".qk-undo").addEventListener("click", () => { sel.pop(); redraw(); });
+            redraw();
+            return {
+              check: () => sel.length === img.length && sel.every((p, k) => p[0] === img[k][0] && p[1] === img[k][1]),
+              reveal() { ghost = true; redraw(); },
+              solve() { sel = img.map((q) => q.slice()); redraw(); },
+            };
+          },
+        };
+      }
+
+      QuizKit({
+        id: "goruntuyu-yerlestir",
+        title: "Görüntüyü Yerleştir",
+        unit: "11. ünite · Dönüşüm Geometrisi",
+        glyph: "⇢",
+        intro: "Noktayı ya da üçgeni ötele, eksenlere göre yansıt. Görüntünün nereye düştüğünü koordinat düzleminde kendin işaretle.",
+        how: ["Görüntü noktalarına dokunarak işaretle, yanlış dokunuşu Geri al ile sil.", "x eksenine göre yansımada y, y eksenine göre yansımada x işaret değiştirir.", "Hazır olunca Kontrol et düğmesine bas."],
+        note: "../notlar/donusum-geometrisi.html",
+        time: 60,
+        round: 8,
+        make,
+      });
+      })();
+    </script>
+  </body>
+</html>

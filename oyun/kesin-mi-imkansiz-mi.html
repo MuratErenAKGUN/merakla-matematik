@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kesin mi, İmkânsız mı? | Merakla Matematik</title>
+    <meta name="description" content="Olayları imkânsız, olası ve kesin olarak ayırdığın hızlı sıralama oyunu." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <link rel="stylesheet" href="../assets/css/quiz-kit.css" />
+    <script src="../assets/js/game.js"></script>
+    <script src="../assets/js/quiz-svg.js"></script>
+    <script src="../assets/js/quiz-kit.js"></script>
+    <script src="../assets/js/arcade-kit.js"></script>
+  </head>
+  <body class="qk-body">
+    <div id="app"></div>
+    <noscript><p style="padding:24px;color:#fff">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+    <script>
+      (function () {
+      const { int, pick } = QR;
+      const asal = (n) => n > 1 && [...Array(n).keys()].slice(2).every((d) => n % d);
+      const preds = (lo, hi) => {
+        const k = int(lo + 1, hi - 1);
+        const big = int(hi, hi + 4), small = lo - 1;
+        return pick([
+          [`çift bir sayı`, (n) => n % 2 === 0],
+          [`tek bir sayı`, (n) => n % 2 === 1],
+          [`asal bir sayı`, asal],
+          [`${k} sayısından büyük bir sayı`, (n) => n > k],
+          [`${k} sayısından küçük bir sayı`, (n) => n < k],
+          [`${big} sayısından büyük bir sayı`, (n) => n > big],
+          [`${big} sayısından küçük bir sayı`, (n) => n < big],
+          [`${small} sayısından büyük bir sayı`, (n) => n > small],
+          [`${hi + int(1, 3)} sayısı`, (n) => n === -1],
+          [`bir tam sayı`, () => true],
+          [`${pick([2, 3, 5])} sayısının katı olan bir sayı`, null],
+        ]);
+      };
+      const COL = { kırmızı: "#ef5b4c", mavi: "#4c8ff0", sarı: "#f4b41a", yeşil: "#4fd69c" };
+      const ball = (c) => `<span style="display:inline-block;width:15px;height:15px;border-radius:50%;background:${COL[c]};border:2px solid #051710;vertical-align:-2px;margin:0 1px"></span>`;
+
+      function make(level) {
+        const kind = pick(level === 0 ? ["zar", "torba", "torba", "para"] : ["zar", "kart", "torba", "kart"]);
+        let ctx, text, good, total, sample;
+        if (kind === "para") {
+          ctx = "Bir madeni para atılıyor";
+          [text, good] = pick([["yazı ya da tura gelmesi", 2], ["yazı gelmesi", 1], ["tura gelmesi", 1], ["hem yazı hem tura gelmesi", 0]]);
+          total = 2;
+        } else if (kind === "torba") {
+          const renk = Object.keys(COL);
+          const used = level === 0 ? [pick(renk)] : QR.shuffle(renk).slice(0, int(1, 3));
+          const cnt = used.map(() => int(1, 5));
+          if (used.length === 1 && Math.random() < 0.3) {
+            used.push(pick(renk.filter((r) => !used.includes(r))));
+            cnt.push(int(1, 4));
+          }
+          total = cnt.reduce((a, b) => a + b, 0);
+          ctx = "Torbada " + used.map((r, i) => `${cnt[i]} ${r} ${ball(r)}`).join(", ") + " top var";
+          const r = Math.random() < 0.35 ? pick(renk.filter((x) => !used.includes(x))) : pick(used);
+          if (Math.random() < 0.25 && used.length > 1) {
+            const two = used.slice(0, 2);
+            text = `${two.join(" ya da ")} top çekilmesi`;
+            good = cnt[0] + cnt[1];
+          } else {
+            text = `${r} top çekilmesi`;
+            good = used.includes(r) ? cnt[used.indexOf(r)] : 0;
+          }
+        } else {
+          const hi = kind === "zar" ? 6 : pick([8, 10, 12]);
+          sample = [...Array(hi).keys()].map((i) => i + 1);
+          ctx = kind === "zar" ? "Bir zar atılıyor" : `Üzerinde 1, 2, …, ${hi} yazan ${hi} kart karıştırılıp bir kart çekiliyor`;
+          let p = preds(1, hi);
+          if (!p[1]) {
+            const m = +p[0].match(/\d+/)[0];
+            p = [p[0], (n) => n % m === 0];
+          }
+          text = (kind === "zar" ? "üst yüze " : "kartta ") + p[0] + (kind === "zar" ? " gelmesi" : " yazması");
+          good = sample.filter(p[1]).length;
+          total = hi;
+        }
+        const bin = good === 0 ? 0 : good === total ? 2 : 1;
+        const explain =
+          bin === 0
+            ? "Bu olayın gerçekleşmesi mümkün değil, olasılığı 0."
+            : bin === 2
+            ? "Her çıktıda bu olay gerçekleşir, olasılığı 1."
+            : `Uygun çıktı sayısı ${good}, tüm çıktı sayısı ${total}. Olasılık 0 ile 1 arasında.`;
+        return { html: `<small>${ctx}.</small>${text[0].toLocaleUpperCase("tr") + text.slice(1)}`, bin, explain };
+      }
+
+      SortKit({
+        id: "kesin-mi-imkansiz-mi",
+        title: "Kesin mi, İmkânsız mı?",
+        unit: "5. ünite · Basit Olayların Olasılığı",
+        glyph: "0–1",
+        intro: "Karşına gelen olayları hızla üç kutuya ayır: imkânsız, olası ya da kesin. 60 saniyen ve 3 canın var.",
+        how: ["Kutulara dokun ya da ←, ↓, → tuşlarını kullan.", "Arka arkaya doğrular seri bonusu getirir.", "Yanlışta kısa bir açıklama çıkar ve bir can gider."],
+        note: "../notlar/olasilik.html",
+        bins: [{ label: "İmkânsız", sub: "olasılık 0" }, { label: "Olası", sub: "0 ile 1 arası" }, { label: "Kesin", sub: "olasılık 1" }],
+        make,
+      });
+      })();
+    </script>
+  </body>
+</html>

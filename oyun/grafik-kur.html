@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grafik Kur | Merakla Matematik</title>
+    <meta name="description" content="Tablodaki verileri sütun grafiğine dökme ve ortalaması verilen eksik sütunu bulma oyunu." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <link rel="stylesheet" href="../assets/css/quiz-kit.css" />
+    <script src="../assets/js/game.js"></script>
+    <script src="../assets/js/quiz-svg.js"></script>
+    <script src="../assets/js/quiz-kit.js"></script>
+  </head>
+  <body class="qk-body">
+    <div id="app"></div>
+    <noscript><p style="padding:24px;color:#fff">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+    <script>
+      (function () {
+      const { int, pick, shuffle } = QR;
+      const SETS = [
+        { konu: "Kantinde satılan tost", etiket: ["Pzt", "Sal", "Çar", "Per", "Cum"] },
+        { konu: "Kütüphaneden alınan kitap", etiket: ["Pzt", "Sal", "Çar", "Per", "Cum"] },
+        { konu: "Sınıflardaki öğrenci sayısı", etiket: ["8-A", "8-B", "8-C", "8-D", "8-E"] },
+        { konu: "Fidanlıkta dikilen fidan", etiket: ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs"] },
+        { konu: "Maçlarda atılan gol", etiket: ["1. hf", "2. hf", "3. hf", "4. hf", "5. hf"] },
+      ];
+
+      function tableHtml(labels, vals) {
+        return `<table class="qk-table"><tr>${labels.map((l) => `<th>${l}</th>`).join("")}</tr><tr>${vals
+          .map((v) => `<td>${v === null ? "?" : v}</td>`)
+          .join("")}</tr></table>`;
+      }
+
+      // Sütun grafiği: vals kullanıcının değerleri, fixed[k] sütun değiştirilemez mi, ghost doğru değerler
+      function chart(labels, vals, step, yMax, fixed, ghost) {
+        const W = 440, H = 280, L = 44, B = 36, T = 18;
+        const n = labels.length;
+        const bw = (W - L - 16) / n;
+        const X = (k) => L + 8 + k * bw + bw / 2;
+        const Y = (v) => H - B - (v / yMax) * (H - B - T);
+        const ticks = yMax / step;
+        let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sütun grafiği">`;
+        for (let t = 0; t <= ticks; t++) {
+          const v = t * step;
+          s += `<line class="sv-grid" x1="${L}" y1="${Y(v)}" x2="${W - 8}" y2="${Y(v)}"/>`;
+          s += `<text class="sv-mut" text-anchor="end" x="${L - 6}" y="${Y(v) + 4}">${v}</text>`;
+        }
+        s += `<line class="sv-axis" x1="${L}" y1="${Y(0)}" x2="${W - 8}" y2="${Y(0)}"/><line class="sv-axis" x1="${L}" y1="${Y(0)}" x2="${L}" y2="${T - 4}"/>`;
+        labels.forEach((lb, k) => {
+          const cx = X(k), w = bw * 0.56;
+          s += `<text class="sv-mut" text-anchor="middle" x="${cx}" y="${H - B + 18}">${lb}</text>`;
+          if (vals[k] > 0)
+            s += `<rect x="${cx - w / 2}" y="${Y(vals[k])}" width="${w}" height="${Y(0) - Y(vals[k])}" rx="5" fill="${fixed[k] ? "#4fd69c" : "#f4b41a"}"/>`;
+          if (ghost && ghost[k] !== vals[k])
+            s += `<rect x="${cx - w / 2}" y="${Y(ghost[k])}" width="${w}" height="${Y(0) - Y(ghost[k])}" rx="5" fill="none" stroke="#fdf1d2" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+          if (!fixed[k])
+            for (let t = 0; t <= ticks; t++)
+              s += `<rect class="hot" data-k="${k}" data-v="${t * step}" x="${cx - bw / 2 + 2}" y="${Y(t * step) - (Y(0) - Y(step)) / 2}" width="${bw - 4}" height="${Y(0) - Y(step)}" fill="transparent"/>`;
+        });
+        return s + "</svg>";
+      }
+
+      function make(level) {
+        const set = pick(SETS);
+        const n = level === 0 ? 4 : 5;
+        const labels = set.etiket.slice(0, n);
+        const step = pick(level === 0 ? [1, 2] : [2, 5]);
+        const maxT = level === 0 ? 8 : 9;
+        let target, fixed, prompt, explain, answerText = "";
+        const kind = level === 0 ? "tablo" : level === 1 ? pick(["tablo", "toplam"]) : pick(["ortalama", "ortalama", "toplam"]);
+        for (;;) {
+          target = labels.map(() => int(1, maxT) * step);
+          if (new Set(target).size >= n - 1) break;
+        }
+        const yMax = (maxT + 1) * step;
+        if (kind === "tablo") {
+          fixed = labels.map(() => false);
+          prompt = `<b>${set.konu}</b> tablosuna göre sütunları doğru yüksekliğe getir.${tableHtml(labels, target)}`;
+          explain = "Her sütunun tepesi tablodaki sayıyla aynı çizgide olmalı.";
+        } else {
+          const k = int(0, n - 1);
+          fixed = labels.map((_, j) => j !== k);
+          const sum = target.reduce((a, b) => a + b, 0);
+          const known = target.map((v, j) => (j === k ? null : v));
+          const knownSum = sum - target[k];
+          if (kind === "toplam") {
+            prompt = `<b>${set.konu}</b> toplamı <b>${sum}</b>. ${labels[k]} sütununu doğru yüksekliğe getir.`;
+            explain = `Diğer sütunların toplamı ${knownSum}. ${sum} − ${knownSum} = ${target[k]}.`;
+          } else {
+            // ortalama tam sayı olacak şekilde düzelt
+            const r = sum % n;
+            if (r) {
+              const fix = n - r;
+              let ok = false;
+              for (let d of [fix, fix - n]) {
+                const v = target[k] + d;
+                if (v > 0 && v <= maxT * step && v % step === 0) {
+                  target[k] = v;
+                  ok = true;
+                  break;
+                }
+              }
+              if (!ok) return make(level);
+            }
+            const s2 = target.reduce((a, b) => a + b, 0);
+            const mean = s2 / n;
+            prompt = `<b>${set.konu}</b> verilerinin aritmetik ortalaması <b>${mean}</b> olsun. ${labels[k]} sütununu ayarla.`;
+            explain = `Ortalama ${mean} ise toplam ${mean} × ${n} = ${s2} olmalı. Diğerlerinin toplamı ${s2 - target[k]}, bu yüzden ${labels[k]} = ${target[k]}.`;
+            if (target[k] % step) return make(level);
+          }
+          answerText = `${labels[k]} = ${target[k]}`;
+        }
+        return {
+          prompt,
+          answerText,
+          explain,
+          mount(el) {
+            const vals = target.map((v, j) => (fixed[j] ? v : 0));
+            el.innerHTML = `<div class="gk-chart" style="width:100%;display:flex;justify-content:center"></div><p class="qk-hint">Sütunun üstünde istediğin çizgiye dokun ya da + ve − ile ayarla.</p><div></div>`;
+            const box = el.querySelector(".gk-chart");
+            let ghost = null;
+            const draw = () => (box.innerHTML = chart(labels, vals, step, yMax, fixed, ghost));
+            const st = QS.steppers(
+              el.lastElementChild,
+              labels.map((l, j) => ({ key: "k" + j, label: l, min: 0, max: yMax, step, val: vals[j] })).filter((d, j) => !fixed[j]),
+              (v) => {
+                labels.forEach((_, j) => {
+                  if (!fixed[j]) vals[j] = v["k" + j];
+                });
+                draw();
+              }
+            );
+            box.addEventListener("click", (e) => {
+              const h = e.target.closest(".hot");
+              if (!h) return;
+              const k = +h.dataset.k;
+              vals[k] = +h.dataset.v;
+              st.set("k" + k, vals[k]);
+              draw();
+            });
+            draw();
+            return {
+              check: () => vals.every((v, j) => v === target[j]),
+              reveal() {
+                ghost = target;
+                draw();
+              },
+              solve() {
+                target.forEach((v, j) => {
+                  vals[j] = v;
+                  if (!fixed[j]) st.set("k" + j, v);
+                });
+                draw();
+              },
+            };
+          },
+        };
+      }
+
+      QuizKit({
+        id: "grafik-kur",
+        title: "Grafik Kur",
+        unit: "4. ünite · Veri Analizi",
+        glyph: "▥",
+        intro: "Tablodaki verileri sütun grafiğine sen dök. Toplamı ya da ortalaması verilen grafikte eksik sütunu bul ve doğru yüksekliğe getir.",
+        how: ["Sütunun üstünde bir çizgiye dokununca sütun o yüksekliğe çıkar.", "Hazır olunca Kontrol et düğmesine bas.", "Ortalama = toplam ÷ veri sayısı."],
+        note: "../notlar/veri-analizi.html",
+        time: 60,
+        round: 8,
+        make,
+      });
+      })();
+    </script>
+  </body>
+</html>

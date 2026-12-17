@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Özdeşlik Eşleştir | Merakla Matematik</title>
+    <meta name="description" content="Özdeşlikleri ve çarpanlara ayırmayı kart eşleştirerek çalıştığın hafıza oyunu." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <link rel="stylesheet" href="../assets/css/quiz-kit.css" />
+    <script src="../assets/js/game.js"></script>
+    <script src="../assets/js/quiz-svg.js"></script>
+    <script src="../assets/js/quiz-kit.js"></script>
+    <script src="../assets/js/arcade-kit.js"></script>
+  </head>
+  <body class="qk-body">
+    <div id="app"></div>
+    <noscript><p style="padding:24px;color:#fff">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+    <script>
+      (function () {
+      const { int, pick, poly, shuffle } = QR;
+      const bin = (a, b) => poly([[a, "x"], [b, ""]]);
+
+      function pairs(level) {
+        const out = [], seen = new Set();
+        const add = (a, b) => {
+          if (seen.has(a) || seen.has(b)) return;
+          seen.add(a); seen.add(b);
+          out.push([a, b]);
+        };
+        for (let t = 0; out.length < 6 && t < 500; t++) {
+          const kind = level === 0 ? pick(["kare", "kare", "fark"]) : level === 1 ? pick(["kare", "fark", "ortak", "kare2"]) : pick(["tersKare", "tersFark", "tersOrtak"]);
+          if (kind === "kare" || kind === "kare2") {
+            const a = kind === "kare2" ? pick([2, 3]) : 1, b = int(1, 7) * pick([1, -1]);
+            add(`(${bin(a, b)})²`, poly([[a * a, "x²"], [2 * a * b, "x"], [b * b, ""]]));
+          } else if (kind === "fark") {
+            const b = int(1, 9);
+            add(`(${bin(1, -b)})(${bin(1, b)})`, poly([[1, "x²"], [-b * b, ""]]));
+          } else if (kind === "ortak") {
+            const k = int(2, 6), p = int(1, 4), q = int(1, 5) * pick([1, -1]);
+            if (QR.gcd(p, q) !== 1) continue;
+            add(`${k}(${bin(p, q)})`, poly([[k * p, "x"], [k * q, ""]]));
+          } else if (kind === "tersKare") {
+            const b = int(2, 8) * pick([1, -1]);
+            add(poly([[1, "x²"], [2 * b, "x"], [b * b, ""]]), `(${bin(1, b)})²`);
+          } else if (kind === "tersFark") {
+            const a = pick([1, 2, 3]), b = int(1, 7);
+            if (QR.gcd(a, b) !== 1) continue;
+            add(poly([[a * a, "x²"], [-b * b, ""]]), `(${bin(a, -b)})(${bin(a, b)})`);
+          } else {
+            const k = int(2, 5);
+            const q = int(1, 6) * pick([1, -1]);
+            add(poly([[k, "x²"], [k * q, "x"]]), `${k}x(${bin(1, q)})`);
+          }
+        }
+        return out;
+      }
+
+      MatchKit({
+        id: "ozdeslik-eslestir",
+        title: "Özdeşlik Eşleştir",
+        unit: "6. ünite · Cebirsel İfadeler ve Özdeşlikler",
+        glyph: "(a+b)²",
+        intro: "Hafıza oyunu: kartları ikişer aç. Çarpım biçimindeki ifadeyi açılmış haliyle eşleştir. Son tahtada çarpanlara ayırma var.",
+        how: ["Yeşil kart ile ona özdeş olan sarı kartı bul.", "3 tahta var, her tahtada 6 eşleşme.", "Kartların yerini aklında tut, az hatalı deneme bonus getirir."],
+        note: "../notlar/cebirsel-ifadeler.html",
+        tags: ["İfade", "Özdeşi"],
+        pairs,
+      });
+      })();
+    </script>
+  </body>
+</html>
