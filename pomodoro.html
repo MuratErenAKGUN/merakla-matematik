@@ -1,230 +1,227 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" class="no-js">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pomodoro | Merakla Matematik</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pomodoro Sayacı | Merakla Matematik</title>
+    <meta name="description" content="Ders çalışırken odaklanman için ücretsiz pomodoro sayacı: 25 dakika çalışma, 5 dakika mola." />
+    <meta name="theme-color" content="#0a4a34" />
+    <link rel="canonical" href="https://muraterenakgun.github.io/merakla-matematik/pomodoro.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:site_name" content="Merakla Matematik" />
+    <meta property="og:title" content="Pomodoro Sayacı | Merakla Matematik" />
+    <meta property="og:description" content="Ders çalışırken odaklanman için ücretsiz pomodoro sayacı: 25 dakika çalışma, 5 dakika mola." />
+    <meta property="og:url" content="https://muraterenakgun.github.io/merakla-matematik/pomodoro.html" />
+    <meta property="og:image" content="https://muraterenakgun.github.io/merakla-matematik/assets/img/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&amp;family=Inter:wght@400;500;600;700&amp;display=swap"
     />
-    <style>
-      @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600;700&display=swap");
-      :root {
-        --dark-green: #0a4a34;
-        --mustard-yellow: #f4b41a;
-        --off-white: #ffffff;
-      }
-      body {
-        font-family: "Inter", sans-serif;
-        scroll-behavior: smooth;
-        background-color: var(--off-white);
-        overflow-x: hidden;
-      }
-      h1,
-      h2,
-      h3,
-      .playfair {
-        font-family: "Playfair Display", serif;
-      }
-
-      /* ANA SAYFADAKİ YEŞİL HOVER EFEKTİ */
-      .nav-link {
-        position: relative;
-        transition: color 0.3s ease;
-        cursor: pointer;
-        font-size: 15px !important;
-        white-space: nowrap;
-        color: var(--dark-green); /* Yazı rengi yeşil */
-      }
-
-      .nav-link::after {
-        content: "";
-        position: absolute;
-        width: 0;
-        height: 3px;
-        bottom: -5px;
-        left: 0;
-        background-color: var(--dark-green); /* Alt çizgi yeşil */
-        transition: width 0.3s ease;
-      }
-
-      .nav-link:hover::after {
-        width: 100%;
-      }
-
-      .pomodoro-btn {
-        @apply px-10 py-3 rounded-2xl font-bold transition-all duration-300 border-2 text-sm uppercase tracking-widest;
-      }
-      .pomodoro-active {
-        @apply bg-[#f4b41a] text-[#0a4a34] border-[#f4b41a] shadow-lg scale-105;
-      }
-      .pomodoro-inactive {
-        @apply border-[#0a4a34]/10 text-[#0a4a34]/60 hover:border-[#f4b41a];
-      }
-
-      .reveal-up {
-        opacity: 0;
-        transform: translateY(50px);
-        transition: all 1s ease-out;
-      }
-      .reveal-visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    </style>
+    <link rel="stylesheet" href="assets/css/site.css" />
   </head>
-  <body class="text-gray-900">
-    <nav
-      class="fixed top-0 w-full bg-white/95 backdrop-blur-md border-b-2 border-[#0a4a34]/10 z-50"
-    >
-      <div class="max-w-7xl mx-auto px-4">
-        <div class="flex items-center h-32 lg:h-40">
-          <a href="index.html" class="flex-shrink-0">
-            <img
-              src="MERAKLA%20MATEMATIK.jpg"
-              alt="Logo"
-              class="h-28 lg:h-36 w-auto object-contain transition-transform hover:scale-105"
-            />
-          </a>
-          <div class="flex-1 flex justify-center">
-            <div
-              class="hidden lg:flex gap-10 items-center text-[#0a4a34] font-bold uppercase tracking-wider"
-            >
-              <a href="ben-kimim.html" class="nav-link">Ben Kimim</a>
-              <a href="oyunlar.html" class="nav-link">Oyunlarımız</a>
-              <a href="cikmis-sorular.html" class="nav-link">Çıkmış Sorular</a>
-              <a href="ders-notlari.html" class="nav-link">Dersler & Notlar</a>
-              <a href="pomodoro.html" class="nav-link flex items-center gap-2">
-                <i class="fas fa-stopwatch text-[#f4b41a]"></i> Pomodoro
-              </a>
+  <body>
+    <a class="skip-link" href="#icerik">İçeriğe geç</a>
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="index.html" aria-label="Merakla Matematik ana sayfa">
+          <img src="assets/img/logo.webp" alt="" width="65" height="50" />
+          <span class="brand-text"><strong>Merakla Matematik</strong><span>Murat Eren Akgün</span></span>
+        </a>
+        <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menüyü aç">
+          <svg aria-hidden="true"><use href="assets/img/icons.svg#i-menu"/></svg>
+        </button>
+        <nav class="main-nav" id="main-nav" aria-label="Ana menü">
+          <a href="index.html">Ana Sayfa</a>
+          <a href="ben-kimim.html">Ben Kimim</a>
+          <a href="oyunlar.html">Oyunlar</a>
+          <a href="cikmis-sorular.html">Çıkmış Sorular</a>
+          <a href="ders-notlari.html">Dersler & Notlar</a>
+          <a href="pomodoro.html" aria-current="page">Pomodoro</a>
+          <a class="btn btn-primary btn-sm" href="https://ig.me/m/meraklamatematik" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-message"/></svg> Özel ders</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="icerik">
+      <section class="page-hero" style="text-align:center;padding-bottom:24px">
+        <div class="container" data-reveal>
+          <span class="eyebrow">Odaklan</span>
+          <h1>Pomodoro</h1>
+          <p class="lead" style="margin:0 auto">25 dakika odaklan, 5 dakika dinlen. Dört turdan sonra uzun bir mola ver.</p>
+        </div>
+      </section>
+      <section class="section" style="padding-top:16px">
+        <div class="container">
+          <div class="pomo" data-reveal>
+            <div class="segmented" role="group" aria-label="Süre türü">
+              <button type="button" data-mode="calisma" aria-pressed="true">Çalışma</button>
+              <button type="button" data-mode="kisa" aria-pressed="false">Kısa mola</button>
+              <button type="button" data-mode="uzun" aria-pressed="false">Uzun mola</button>
+            </div>
+            <div class="ring-wrap">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-bg" cx="60" cy="60" r="54" fill="none" stroke-width="8" />
+                <circle class="ring-fg" id="ring" cx="60" cy="60" r="54" fill="none" stroke-width="8" stroke-linecap="round" />
+              </svg>
+              <div class="ring-label">
+                <div class="ring-time" id="time" aria-live="polite">25:00</div>
+                <div class="ring-mode" id="mode-label">Çalışma</div>
+              </div>
+            </div>
+            <div class="pomo-controls">
+              <button class="round-btn secondary" type="button" id="reset" aria-label="Sıfırla"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-reset"/></svg></button>
+              <button class="round-btn primary" type="button" id="toggle" aria-label="Başlat"><svg aria-hidden="true"><use id="toggle-icon" href="assets/img/icons.svg#i-play"/></svg></button>
+              <button class="round-btn secondary" type="button" id="skip" aria-label="Sonrakine geç"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-skip"/></svg></button>
+            </div>
+            <div class="pomo-stats">
+              <div>Bugün tamamlanan odak turu: <strong id="count">0</strong></div>
+              <div class="pomo-dots" id="dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
             </div>
           </div>
-          <div class="hidden lg:block lg:w-[150px]"></div>
         </div>
-      </div>
-    </nav>
-
-    <main class="max-w-7xl mx-auto pt-64 pb-32 px-4 flex flex-col items-center">
-      <div class="text-center mb-12">
-        <h2
-          class="text-5xl lg:text-6xl font-bold text-[#0a4a34] playfair italic mb-4"
-        >
-          Odaklanma Zamanı
-        </h2>
-        <p class="text-gray-500 italic text-lg">
-          Zihnini hazırla ve sadece hedefine odaklan.
-        </p>
-      </div>
-
-      <div
-        class="bg-white p-12 md:p-16 rounded-[60px] shadow-2xl text-center w-full max-w-xl border-b-8 border-[#0a4a34] reveal-up"
-        id="pomo-card"
-      >
-        <div class="flex justify-center gap-4 mb-12">
-          <button
-            onclick="setMode('work')"
-            id="work-btn"
-            class="pomodoro-btn pomodoro-active"
-          >
-            Çalışma
-          </button>
-          <button
-            onclick="setMode('break')"
-            id="break-btn"
-            class="pomodoro-btn pomodoro-inactive"
-          >
-            Mola
-          </button>
-        </div>
-        <div
-          class="text-9xl font-bold text-[#0a4a34] mb-12 tracking-tighter leading-none"
-          id="timer-display"
-        >
-          25:00
-        </div>
-        <div class="flex justify-center gap-8">
-          <button
-            onclick="toggleTimer()"
-            id="start-btn"
-            class="w-24 h-24 bg-[#0a4a34] text-white rounded-full text-2xl flex items-center justify-center shadow-xl hover:scale-110 transition-all"
-          >
-            <i class="fas fa-play"></i>
-          </button>
-          <button
-            onclick="resetTimer()"
-            class="w-24 h-24 border-2 border-[#0a4a34] text-[#0a4a34] rounded-full text-2xl flex items-center justify-center hover:bg-gray-50 transition-all"
-          >
-            <i class="fas fa-redo-alt"></i>
-          </button>
-        </div>
-      </div>
-
-      <div class="mt-20">
-        <a
-          href="index.html"
-          class="px-10 py-4 border-2 border-[#0a4a34] text-[#0a4a34] rounded-full font-bold hover:bg-[#0a4a34] hover:text-white transition-all shadow-md"
-          >Ana Sayfaya Dön</a
-        >
-      </div>
+      </section>
     </main>
 
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">
+              <img src="assets/img/logo.webp" alt="" width="68" height="52" loading="lazy" />
+              <strong>Merakla Matematik</strong>
+            </div>
+            <p>İlim bir gıda gibidir, sindirilmesi gerekir. LGS ve TYT matematiği için birebir özel ders, oyunlar ve notlar.</p>
+            <div class="socials">
+              <a href="https://www.instagram.com/meraklamatematik/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-instagram"/></svg></a>
+              <a href="https://www.youtube.com/@MeraklaMatematik" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-youtube"/></svg></a>
+            </div>
+          </div>
+          <div>
+            <h4>Site</h4>
+            <ul>
+              <li><a href="ben-kimim.html">Ben Kimim</a></li>
+              <li><a href="oyunlar.html">Oyunlar</a></li>
+              <li><a href="cikmis-sorular.html">Çıkmış Sorular</a></li>
+              <li><a href="ders-notlari.html">Dersler &amp; Notlar</a></li>
+              <li><a href="pomodoro.html">Pomodoro</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Özel ders</h4>
+            <ul>
+              <li><a href="https://ig.me/m/meraklamatematik" target="_blank" rel="noopener">Instagram'dan mesaj gönder</a></li>
+              <li><a href="https://www.youtube.com/@MeraklaMatematik" target="_blank" rel="noopener">YouTube kanalı</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span data-year>2026</span> Merakla Matematik · Murat Eren Akgün</span>
+          <span>Gebze Teknik Üniversitesi Matematik Bölümü</span>
+        </div>
+      </div>
+    </footer>
+    <script src="assets/js/site.js" defer></script>
     <script>
-      let timeLeft = 25 * 60,
-        timerId = null,
-        currentMode = "work";
-      function updateDisplay() {
-        const m = Math.floor(timeLeft / 60),
-          s = timeLeft % 60;
-        document.getElementById("timer-display").textContent =
-          `${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}`;
+      const SURELER = { calisma: 25 * 60, kisa: 5 * 60, uzun: 15 * 60 };
+      const ADLAR = { calisma: "Çalışma", kisa: "Kısa mola", uzun: "Uzun mola" };
+      const ring = document.getElementById("ring");
+      const CEVRE = 2 * Math.PI * 54;
+      ring.style.strokeDasharray = CEVRE;
+
+      const bugun = new Date().toISOString().slice(0, 10);
+      let kayit = JSON.parse(localStorage.getItem("mm-pomodoro") || "{}");
+      if (kayit.gun !== bugun) kayit = { gun: bugun, tur: 0 };
+
+      let mod = "calisma";
+      let toplam = SURELER[mod];
+      let bitis = null; // çalışırken bitiş zamanı (ms)
+      let kalan = toplam;
+      let zamanlayici = null;
+
+      const $ = (id) => document.getElementById(id);
+      const bicim = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+
+      function ciz() {
+        $("time").textContent = bicim(kalan);
+        $("mode-label").textContent = ADLAR[mod];
+        ring.style.strokeDashoffset = CEVRE * (1 - kalan / toplam);
+        ring.style.stroke = mod === "calisma" ? "var(--gold-500)" : "var(--green-500)";
+        document.title = (bitis ? bicim(kalan) + " · " : "") + "Pomodoro | Merakla Matematik";
+        $("count").textContent = kayit.tur;
+        [...$("dots").children].forEach((d, i) => d.classList.toggle("on", i < kayit.tur % 4 || (kayit.tur > 0 && kayit.tur % 4 === 0)));
+        document.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mod)));
+        $("toggle-icon").setAttribute("href", "assets/img/icons.svg#i-" + (bitis ? "pause" : "play"));
+        $("toggle").setAttribute("aria-label", bitis ? "Duraklat" : "Başlat");
       }
-      function setMode(mode) {
-        clearInterval(timerId);
-        timerId = null;
-        currentMode = mode;
-        timeLeft = mode === "work" ? 25 * 60 : 5 * 60;
-        document.getElementById("start-btn").innerHTML =
-          '<i class="fas fa-play"></i>';
-        document.getElementById("work-btn").className =
-          mode === "work"
-            ? "pomodoro-btn pomodoro-active"
-            : "pomodoro-btn pomodoro-inactive";
-        document.getElementById("break-btn").className =
-          mode === "break"
-            ? "pomodoro-btn pomodoro-active"
-            : "pomodoro-btn pomodoro-inactive";
-        updateDisplay();
+
+      function modSec(yeni) {
+        durdur();
+        mod = yeni;
+        toplam = kalan = SURELER[mod];
+        ciz();
       }
-      function toggleTimer() {
-        if (timerId) {
-          clearInterval(timerId);
-          timerId = null;
-          document.getElementById("start-btn").innerHTML =
-            '<i class="fas fa-play"></i>';
-        } else {
-          timerId = setInterval(() => {
-            if (timeLeft > 0) {
-              timeLeft--;
-              updateDisplay();
-            } else {
-              clearInterval(timerId);
-              alert("Süre bitti!");
-            }
-          }, 1000);
-          document.getElementById("start-btn").innerHTML =
-            '<i class="fas fa-pause"></i>';
+
+      function baslat() {
+        bitis = Date.now() + kalan * 1000;
+        zamanlayici = setInterval(tik, 250);
+        ciz();
+      }
+      function durdur() {
+        clearInterval(zamanlayici);
+        zamanlayici = null;
+        bitis = null;
+        ciz();
+      }
+      function tik() {
+        kalan = Math.max(0, Math.round((bitis - Date.now()) / 1000));
+        if (kalan <= 0) return bitti();
+        ciz();
+      }
+      function zil() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          [0, 0.35, 0.7].forEach((t) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.frequency.value = 880; o.type = "sine";
+            g.gain.setValueAtTime(0.0001, ctx.currentTime + t);
+            g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + t + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + t + 0.3);
+            o.connect(g).connect(ctx.destination);
+            o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.32);
+          });
+        } catch (e) {}
+      }
+      function sonraki() {
+        if (mod === "calisma") return kayit.tur % 4 === 0 && kayit.tur > 0 ? "uzun" : "kisa";
+        return "calisma";
+      }
+      function bitti() {
+        durdur();
+        zil();
+        if (mod === "calisma") {
+          kayit.tur++;
+          localStorage.setItem("mm-pomodoro", JSON.stringify(kayit));
         }
+        modSec(sonraki());
       }
-      function resetTimer() {
-        setMode(currentMode);
-      }
-      window.addEventListener("DOMContentLoaded", () => {
-        setTimeout(() => {
-          document.getElementById("pomo-card").classList.add("reveal-visible");
-        }, 200);
+
+      $("toggle").addEventListener("click", () => (bitis ? durdur() : baslat()));
+      $("reset").addEventListener("click", () => modSec(mod));
+      $("skip").addEventListener("click", () => modSec(mod === "calisma" ? (kayit.tur % 4 === 3 ? "uzun" : "kisa") : "calisma"));
+      document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => modSec(b.dataset.mode)));
+      document.addEventListener("keydown", (e) => {
+        if (e.code === "Space" && !e.target.closest("button, a, input")) {
+          e.preventDefault();
+          $("toggle").click();
+        }
       });
+      ciz();
     </script>
   </body>
 </html>
