@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grafik Dedektifi | Merakla Matematik</title>
+    <meta name="description" content="Sütun, çizgi ve daire grafiklerini okuyup ortalama, toplam ve merkez açı soruları çözdüğün veri analizi oyunu." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <link rel="stylesheet" href="../assets/css/quiz-kit.css" />
+    <script src="../assets/js/game.js"></script>
+    <script src="../assets/js/quiz-svg.js"></script>
+    <script src="../assets/js/quiz-kit.js"></script>
+  </head>
+  <body class="qk-body">
+    <div id="app"></div>
+    <noscript><p style="padding:24px;color:#fff">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+    <script>
+      (function () {
+      const { int, pick, shuffle, options } = QR;
+      const SETS = [
+        { konu: "Bir haftada okunan sayfa sayısı", birim: "sayfa", etiket: ["Pzt", "Sal", "Çar", "Per", "Cum"] },
+        { konu: "Kantinde satılan tost sayısı", birim: "tost", etiket: ["Pzt", "Sal", "Çar", "Per", "Cum"] },
+        { konu: "Sınıflardaki öğrenci sayısı", birim: "öğrenci", etiket: ["8-A", "8-B", "8-C", "8-D"] },
+        { konu: "Bir kitapçıda satılan kitap sayısı", birim: "kitap", etiket: ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs"] },
+        { konu: "Bir günde ölçülen sıcaklık (°C)", birim: "°C", etiket: ["08.00", "10.00", "12.00", "14.00", "16.00"] },
+      ];
+
+      // Sütun ya da çizgi grafiği
+      function chart(type, labels, vals, step, title) {
+        const W = 440, H = 260, L = 46, B = 40, T = 30;
+        const top = Math.max(...vals) + step;
+        const ticks = Math.ceil(top / step);
+        const yMax = ticks * step;
+        const X = (k) => L + 20 + k * ((W - L - 30) / labels.length);
+        const bw = (W - L - 30) / labels.length;
+        const Y = (v) => H - B - (v / yMax) * (H - B - T);
+        let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}">`;
+        s += `<text class="sv-mut" x="${L}" y="16">${title}</text>`;
+        for (let t = 0; t <= ticks; t++) {
+          const v = t * step;
+          s += `<line class="sv-grid" x1="${L}" y1="${Y(v)}" x2="${W - 8}" y2="${Y(v)}"/>`;
+          s += `<text class="sv-mut" text-anchor="end" x="${L - 6}" y="${Y(v) + 4}">${v}</text>`;
+        }
+        s += `<line class="sv-axis" x1="${L}" y1="${Y(0)}" x2="${W - 8}" y2="${Y(0)}"/><line class="sv-axis" x1="${L}" y1="${Y(0)}" x2="${L}" y2="${T - 6}"/>`;
+        labels.forEach((lb, k) => {
+          const cx = X(k) + bw * 0.3;
+          s += `<text class="sv-mut" text-anchor="middle" x="${cx}" y="${H - B + 18}">${lb}</text>`;
+          if (type === "bar")
+            s += `<rect x="${cx - bw * 0.28}" y="${Y(vals[k])}" width="${bw * 0.56}" height="${Y(0) - Y(vals[k])}" rx="6" fill="${k % 2 ? "#f4b41a" : "#4fd69c"}"/>`;
+        });
+        if (type === "line") {
+          const pts = vals.map((v, k) => [X(k) + bw * 0.3, Y(v)]);
+          s += `<polyline points="${pts.map((p) => p.join(",")).join(" ")}" fill="none" stroke="#f4b41a" stroke-width="3" stroke-linejoin="round"/>`;
+          pts.forEach((p) => (s += `<circle cx="${p[0]}" cy="${p[1]}" r="5.5" fill="#4fd69c" stroke="#051710" stroke-width="2"/>`));
+        }
+        return s + "</svg>";
+      }
+
+      // Daire grafiği: açılar verilir
+      function pie(labels, angles) {
+        const W = 420, H = 250, cx = 130, cy = 125, r = 100;
+        const colors = ["#4fd69c", "#f4b41a", "#86e5bb", "#d99a06", "#1f7d5a"];
+        let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daire grafiği">`;
+        let a0 = -90;
+        angles.forEach((a, k) => {
+          const a1 = a0 + a;
+          const p = (d) => [cx + r * Math.cos((d * Math.PI) / 180), cy + r * Math.sin((d * Math.PI) / 180)];
+          const [x0, y0] = p(a0), [x1, y1] = p(a1);
+          s += `<path d="M${cx},${cy} L${x0},${y0} A${r},${r} 0 ${a > 180 ? 1 : 0} 1 ${x1},${y1} Z" fill="${colors[k]}" stroke="#051710" stroke-width="2"/>`;
+          const [mx, my] = [cx + r * 0.62 * Math.cos(((a0 + a / 2) * Math.PI) / 180), cy + r * 0.62 * Math.sin(((a0 + a / 2) * Math.PI) / 180)];
+          s += `<text text-anchor="middle" x="${mx}" y="${my + 5}" style="font:900 14px Nunito,sans-serif;fill:#051710">${a}°</text>`;
+          s += `<rect x="262" y="${40 + k * 34}" width="18" height="18" rx="5" fill="${colors[k]}"/><text class="sv-txt" x="290" y="${54 + k * 34}">${labels[k]}</text>`;
+          a0 = a1;
+        });
+        return s + "</svg>";
+      }
+
+      function table(head, rows) {
+        const W = 420, rh = 34, H = rh * (rows.length + 1) + 8;
+        let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tablo">`;
+        s += `<rect x="40" y="4" width="${W - 80}" height="${rh}" rx="8" fill="#136246"/>`;
+        s += `<text class="sv-txt" x="70" y="26">${head[0]}</text><text class="sv-txt" text-anchor="end" x="${W - 70}" y="26">${head[1]}</text>`;
+        rows.forEach(([a, b], k) => {
+          const y = 4 + rh * (k + 1);
+          s += `<rect x="40" y="${y}" width="${W - 80}" height="${rh}" fill="${k % 2 ? "#0f3327" : "#0c2e22"}"/>`;
+          s += `<text class="sv-txt" x="70" y="${y + 22}">${a}</text><text class="sv-big" text-anchor="end" x="${W - 70}" y="${y + 23}">${b}</text>`;
+        });
+        return s + "</svg>";
+      }
+
+      const near = (v, step) => [v + step, v - step, v + 2 * step, v - 2 * step, v + 1, v - 1].filter((x) => x >= 0);
+
+      function make(level) {
+        const kind = pick(["oku", "fark", "ortalama", "toplam", "aci", "kisi"].slice(0, level === 0 ? 4 : 6));
+        if (kind === "aci" || kind === "kisi") {
+          const total = pick([36, 60, 72, 90, 120, 180]);
+          const labels = shuffle(["Futbol", "Basketbol", "Voleybol", "Yüzme", "Tenis"]).slice(0, 4);
+          // Toplamı total olan 4 pozitif değer
+          let vals;
+          do {
+            const cut = shuffle(Array.from({ length: total - 1 }, (_, k) => k + 1)).slice(0, 3).sort((a, b) => a - b);
+            vals = [cut[0], cut[1] - cut[0], cut[2] - cut[1], total - cut[2]];
+          } while (vals.some((v) => (v * 360) % total !== 0 || v < total / 12));
+          const k = int(0, 3);
+          const ang = (vals[k] * 360) / total;
+          if (kind === "aci") {
+            const o = options(ang, [ang + 10, ang - 10, vals[k] * 2, ang + 20, ang / 2].filter((x) => x > 0 && Number.isInteger(x)));
+            return {
+              visual: table(["Spor dalı", "Öğrenci"], labels.map((l, i) => [l, vals[i]])),
+              prompt: `${total} öğrencinin en sevdiği spor tabloda. Bu veri daire grafiğinde gösterilirse <b>${labels[k]}</b> diliminin merkez açısı kaç derece olur?`,
+              ...o,
+              choices: o.choices.map((c) => c + "°"),
+              explain: `Toplam ${total} öğrenci 360° demek. ${labels[k]}: ${vals[k]} ÷ ${total} × 360° = ${ang}°.`,
+            };
+          }
+          const angles = vals.map((v) => (v * 360) / total);
+          const o = options(vals[k], [angles[k], vals[k] + 2, vals[k] - 2, vals[k] * 2].filter((x) => x > 0));
+          return {
+            visual: pie(labels, angles),
+            prompt: `Daire grafiği ${total} öğrencinin en sevdiği sporu gösteriyor. <b>${labels[k]}</b> dalını kaç öğrenci seçmiştir?`,
+            ...o,
+            explain: `${angles[k]}° ÷ 360° = ${vals[k]} ÷ ${total}. Yani ${total} × ${angles[k]} ÷ 360 = ${vals[k]} öğrenci.`,
+          };
+        }
+        const set = pick(SETS);
+        const n = set.etiket.length;
+        const step = pick([2, 5, 10]);
+        let vals;
+        do {
+          vals = Array.from({ length: n }, () => step * int(1, 8));
+        } while (
+          new Set(vals).size < n - 1 ||
+          (kind === "ortalama" && vals.reduce((a, b) => a + b, 0) % n !== 0)
+        );
+        const type = pick(["bar", "line"]);
+        const vis = chart(type, set.etiket, vals, step, set.konu);
+        const sum = vals.reduce((a, b) => a + b, 0);
+        const gname = type === "bar" ? "Sütun grafiği" : "Çizgi grafiği";
+        if (kind === "oku") {
+          const k = int(0, n - 1);
+          const o = options(vals[k], near(vals[k], step));
+          return { visual: vis, prompt: `${gname}ne göre <b>${set.etiket[k]}</b> değeri kaçtır?`, ...o, explain: `${set.etiket[k]} sütununun ya da noktasının hizası ${vals[k]} çizgisine denk geliyor.` };
+        }
+        if (kind === "fark") {
+          const mx = Math.max(...vals), mn = Math.min(...vals), d = mx - mn;
+          const o = options(d, [mx, mn, d + step, d - step, mx + mn].filter((x) => x > 0));
+          return { visual: vis, prompt: `${gname}ndeki en büyük değer ile en küçük değer arasındaki fark (açıklık) kaçtır?`, ...o, explain: `En büyük ${mx}, en küçük ${mn}. Açıklık = ${mx} − ${mn} = ${d}.` };
+        }
+        if (kind === "ortalama") {
+          const m = sum / n;
+          const o = options(m, [m + step, m - step, sum, m + 1, m - 1].filter((x) => x > 0));
+          return { visual: vis, prompt: `${gname}ndeki değerlerin aritmetik ortalaması kaçtır?`, ...o, explain: `Toplam ${vals.join(" + ")} = ${sum}. ${sum} ÷ ${n} = ${m}.` };
+        }
+        const o = options(sum, [sum + step, sum - step, sum + 2 * step, sum / n].filter((x) => x > 0 && Number.isInteger(x)));
+        return { visual: vis, prompt: `${gname}ndeki değerlerin toplamı kaçtır?`, ...o, explain: `${vals.join(" + ")} = ${sum}.` };
+      }
+
+      QuizKit({
+        id: "grafik-dedektifi",
+        title: "Grafik Dedektifi",
+        unit: "4. ünite · Veri Analizi",
+        glyph: "📊",
+        intro: "Sütun, çizgi ve daire grafiklerini oku; değeri, farkı, ortalamayı ve merkez açısını bul.",
+        how: ["Her turda 10 soru var.", "Ne kadar hızlı cevaplarsan o kadar çok puan alırsın.", "Klavyede 1–4 tuşlarıyla da seçebilirsin."],
+        note: "../notlar/veri-analizi.html",
+        make,
+      });
+      })();
+    </script>
+  </body>
+</html>

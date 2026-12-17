@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Açınım Eşleştir | Merakla Matematik</title>
+    <meta name="description" content="Geometrik cisimleri açınım, hacim ve eleman sayılarıyla eşleştirdiğin hafıza oyunu." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <link rel="stylesheet" href="../assets/css/quiz-kit.css" />
+    <script src="../assets/js/game.js"></script>
+    <script src="../assets/js/quiz-svg.js"></script>
+    <script src="../assets/js/quiz-kit.js"></script>
+    <script src="../assets/js/arcade-kit.js"></script>
+  </head>
+  <body class="qk-body">
+    <div id="app"></div>
+    <noscript><p style="padding:24px;color:#fff">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+    <script>
+      (function () {
+      const { int, pick, shuffle } = QR;
+      const G = "#4fd69c", S = 'stroke="#051710" stroke-width="2"';
+      const svg = (w, h, body) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Açınım">${body}</svg>`;
+      const rect = (x, y, w, h, f = G) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${S}/>`;
+      const poly = (pts, f = G) => `<polygon points="${pts.map((p) => p.join(",")).join(" ")}" fill="${f}" ${S}/>`;
+
+      const NETS = {
+        "Küp": () => svg(130, 100, [[25, 0], [0, 25], [25, 25], [50, 25], [75, 25], [25, 50]].map(([x, y]) => rect(x + 15, y + 12, 25, 25)).join("")),
+        "Dikdörtgenler prizması": () =>
+          svg(140, 110, rect(30, 8, 40, 16) + rect(6, 24, 24, 36) + rect(30, 24, 40, 36) + rect(70, 24, 24, 36) + rect(94, 24, 40, 36) + rect(30, 60, 40, 16)),
+        "Üçgen prizma": () =>
+          svg(140, 110, rect(12, 30, 36, 44) + rect(48, 30, 36, 44) + rect(84, 30, 36, 44) + poly([[48, 30], [84, 30], [66, 2]], "#f4b41a") + poly([[48, 74], [84, 74], [66, 102]], "#f4b41a")),
+        "Kare piramit": () =>
+          svg(130, 110, rect(45, 35, 40, 40) + poly([[45, 35], [85, 35], [65, 5]]) + poly([[45, 75], [85, 75], [65, 105]]) + poly([[45, 35], [45, 75], [15, 55]]) + poly([[85, 35], [85, 75], [115, 55]])),
+        "Silindir": () =>
+          svg(140, 110, rect(20, 30, 100, 50) + `<circle cx="45" cy="16" r="14" fill="#f4b41a" ${S}/><circle cx="45" cy="94" r="14" fill="#f4b41a" ${S}/>`),
+        "Koni": () =>
+          svg(130, 110, `<path d="M65 6 L20 72 A55 55 0 0 0 110 72 Z" fill="${G}" ${S}/><circle cx="65" cy="92" r="15" fill="#f4b41a" ${S}/>`),
+      };
+      const COUNTS = [
+        ["Küp", 6, 12, 8],
+        ["Üçgen prizma", 5, 9, 6],
+        ["Kare piramit", 5, 8, 5],
+        ["Beşgen prizma", 7, 15, 10],
+        ["Üçgen piramit", 4, 6, 4],
+        ["Altıgen prizma", 8, 18, 12],
+        ["Beşgen piramit", 6, 10, 6],
+      ];
+
+      function pairs(level) {
+        if (level === 0) return Object.keys(NETS).map((k) => [k, NETS[k]()]);
+        if (level === 1) {
+          // hacimler (π = 3), hepsi farklı olacak
+          const out = [], seen = new Set();
+          for (let t = 0; out.length < 6 && t < 400; t++) {
+            const kind = pick(["küp", "prizma", "silindir"]);
+            let a, v;
+            if (kind === "küp") { const e = int(2, 6); v = e ** 3; a = `Ayrıtı <b>${e}</b> cm olan küp`; }
+            else if (kind === "prizma") { const x = int(2, 6), y = int(2, 6), z = int(2, 8); v = x * y * z; a = `<b>${x} × ${y} × ${z}</b> cm prizma`; }
+            else { const r = int(1, 4), h = int(2, 8); v = 3 * r * r * h; a = `Silindir<br>r = <b>${r}</b>, h = <b>${h}</b> cm`; }
+            if (seen.has(v)) continue;
+            seen.add(v);
+            out.push([a, `Hacim <b>${v}</b> cm³`]);
+          }
+          return out;
+        }
+        return shuffle(COUNTS).slice(0, 6).map(([n, y, a, k]) => [n, `${y} yüz<br>${a} ayrıt<br>${k} köşe`]);
+      }
+
+      MatchKit({
+        id: "acinim-eslestir",
+        title: "Açınım Eşleştir",
+        unit: "12. ünite · Geometrik Cisimler",
+        glyph: "⬒",
+        intro: "Hafıza oyunu: kartları ikişer aç. Önce cisimleri açınımlarıyla, sonra cisimleri hacimleriyle, en son da yüz, ayrıt ve köşe sayılarıyla eşleştir.",
+        how: ["Yeşil kart ile ona ait sarı kartı bul.", "Silindirde π = 3 al: hacim = 3 · r² · h.", "3 tahta var, az hatalı deneme bonus getirir."],
+        note: "../notlar/geometrik-cisimler.html",
+        tags: ["Cisim", "Eşi"],
+        pairs,
+      });
+      })();
+    </script>
+  </body>
+</html>

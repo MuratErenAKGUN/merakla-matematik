@@ -925,6 +925,26 @@ a.chip:hover {
   font-size: 1.7rem;
   margin: 0;
 }
+.unit-title {
+  flex-wrap: wrap;
+}
+.unit-title .unit-note {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--green-600);
+  text-decoration: none;
+}
+.unit-title .unit-note svg {
+  width: 18px;
+  height: 18px;
+}
+.unit-title .unit-note:hover {
+  text-decoration: underline;
+}
 .unit-title span {
   font-weight: 700;
   color: var(--gold-600);
@@ -1266,4 +1286,366 @@ a.chip:hover {
 .no-js [data-reveal] {
   opacity: 1;
   transform: none;
+}
+
+/* ------------------------------------------------------------------ Ders notları */
+.note-hero {
+  padding: 64px 0 36px;
+  background: linear-gradient(180deg, var(--green-50), var(--cream));
+  border-bottom: 1px solid var(--line);
+}
+.note-hero h1 {
+  max-width: 820px;
+}
+.note-hero .note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+.note-crumb {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.note-crumb a {
+  color: var(--green-600);
+  font-weight: 600;
+}
+.note-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+  padding: 48px 0 96px;
+}
+.note-toc {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  font-size: 0.92rem;
+}
+.note-toc strong {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.note-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid var(--line);
+}
+.note-toc a {
+  display: block;
+  padding: 6px 0 6px 14px;
+  margin-left: -2px;
+  border-left: 2px solid transparent;
+  color: var(--ink);
+  text-decoration: none;
+}
+.note-toc a:hover {
+  border-left-color: var(--gold-500);
+  color: var(--green-600);
+}
+.note-article {
+  max-width: 760px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+.note-article h2 {
+  font-size: clamp(1.45rem, 2.4vw, 1.8rem);
+  margin: 56px 0 16px;
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+.note-article h2:first-child {
+  margin-top: 0;
+}
+.note-article h3 {
+  font-size: 1.15rem;
+  margin: 28px 0 10px;
+}
+.note-article p,
+.note-article li {
+  color: #24382f;
+}
+.note-article ul,
+.note-article ol {
+  padding-left: 22px;
+}
+.note-article li + li {
+  margin-top: 6px;
+}
+.note-article .m {
+  font-family: "Cambria Math", "STIX Two Math", Georgia, serif;
+  font-size: 1.08em;
+  white-space: nowrap;
+}
+.nf {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  text-align: center;
+  line-height: 1.1;
+  font-size: 0.9em;
+  margin: 0 2px;
+}
+.nf > span:first-child {
+  border-bottom: 1.5px solid currentColor;
+  padding: 0 3px 1px;
+}
+.nf > span:last-child {
+  padding: 1px 3px 0;
+}
+.note-rule {
+  background: var(--paper);
+  border: 1px solid var(--green-100);
+  border-left: 4px solid var(--green-600);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  margin: 18px 0;
+  box-shadow: var(--shadow-sm);
+}
+.note-rule strong:first-child {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green-600);
+  margin-bottom: 6px;
+}
+.note-rule p {
+  margin: 0;
+}
+.note-rule p + p {
+  margin-top: 6px;
+}
+.note-ex {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  margin: 20px 0;
+  overflow: hidden;
+}
+.note-ex-q {
+  margin: 0;
+  padding: 16px 20px;
+  background: var(--gold-100);
+  color: #4a3806 !important;
+}
+.note-ex-q span,
+.note-ex-a > span {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-right: 10px;
+  color: var(--gold-600);
+}
+.note-ex-a {
+  padding: 16px 20px;
+}
+.note-ex-a > span {
+  color: var(--green-600);
+  display: block;
+  margin-bottom: 4px;
+}
+.note-ex-a p {
+  margin: 0;
+}
+.note-ex-a p + p {
+  margin-top: 4px;
+}
+.note-warn {
+  list-style: none;
+  padding: 0 !important;
+}
+.note-warn li {
+  position: relative;
+  padding: 12px 16px 12px 44px;
+  background: #fdf3ef;
+  border: 1px solid #f5d5ca;
+  border-radius: var(--radius-sm);
+}
+.note-warn li::before {
+  content: "!";
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--danger);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.8rem;
+  line-height: 20px;
+  text-align: center;
+}
+.note-try {
+  counter-reset: t;
+  list-style: none;
+  padding: 0 !important;
+}
+.note-try > li {
+  counter-increment: t;
+  position: relative;
+  padding: 14px 18px 14px 56px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+.note-try > li::before {
+  content: counter(t);
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--green-700);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 26px;
+  text-align: center;
+}
+.note-try p {
+  margin: 0;
+}
+.note-try details {
+  margin-top: 8px;
+}
+.note-try summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--green-600);
+  font-size: 0.92rem;
+}
+.note-try details p {
+  margin-top: 6px;
+  color: var(--green-700);
+}
+.note-answers {
+  display: none;
+}
+.note-games {
+  margin-top: 56px;
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  background: var(--green-700);
+  color: #fff;
+}
+.note-games h2 {
+  color: #fff;
+  margin: 0 0 6px !important;
+}
+.note-games p {
+  color: rgba(255, 255, 255, 0.78) !important;
+  margin: 0 0 18px;
+}
+.note-games .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.note-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+.note-pager a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 700;
+  min-width: 200px;
+}
+.note-pager a span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.note-pager a:last-child {
+  text-align: right;
+  margin-left: auto;
+}
+.note-pager a:hover {
+  border-color: var(--green-500);
+}
+@media (max-width: 900px) {
+  .note-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 32px;
+  }
+  .note-toc {
+    position: static;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+}
+@media print {
+  .site-header,
+  .site-footer,
+  .mobile-cta,
+  .skip-link,
+  .note-toc,
+  .note-actions,
+  .note-games,
+  .note-pager,
+  .note-try details {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .note-hero {
+    background: none;
+    padding: 0 0 12px;
+  }
+  .note-layout {
+    display: block;
+    padding: 12px 0 0;
+  }
+  .note-article {
+    max-width: none;
+    font-size: 11.5pt;
+  }
+  .note-article h2 {
+    margin-top: 22px;
+    break-after: avoid;
+  }
+  .note-rule,
+  .note-ex,
+  .note-try > li,
+  .note-warn li {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+  .note-answers {
+    display: block;
+    margin-top: 20px;
+    font-size: 10.5pt;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+.games-wrap > .unit-block:first-child .unit-title .unit-note {
+  color: var(--gold-400);
 }

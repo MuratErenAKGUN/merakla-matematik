@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Üçgen Atölyesi | Merakla Matematik</title>
+    <meta name="description" content="İç ve dış açı, Pisagor bağıntısı ve üçgen eşitsizliği sorularıyla üçgenler oyunu." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <link rel="stylesheet" href="../assets/css/quiz-kit.css" />
+    <script src="../assets/js/game.js"></script>
+    <script src="../assets/js/quiz-svg.js"></script>
+    <script src="../assets/js/quiz-kit.js"></script>
+  </head>
+  <body class="qk-body">
+    <div id="app"></div>
+    <noscript><p style="padding:24px;color:#fff">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+    <script>
+      (function () {
+      const { int, pick, shuffle, options } = QR;
+      const TRIPLES = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [6, 8, 10], [9, 12, 15], [12, 16, 20], [9, 40, 41], [20, 21, 29]];
+      const deg = (r) => (r * 180) / Math.PI;
+
+      function make(level) {
+        const kinds = ["aci", "dis", "pisagor", "olusur", "kac", "uzun", "pisagorKenar"];
+        const kind = pick(level === 0 ? ["aci", "dis", "pisagor", "olusur"] : kinds);
+        if (kind === "aci") {
+          const A = int(30, 90), B = int(25, Math.min(120, 155 - A)), C = 180 - A - B;
+          const o = options(C, [C + 10, C - 10, 180 - A, 360 - A - B, A + B].filter((v) => v > 0 && v !== C));
+          return {
+            visual: QS.triangle(A, B, { angA: A + "°", angB: B + "°", angC: "?" }),
+            prompt: "Şekildeki üçgende C açısı kaç derecedir?",
+            ...o,
+            explain: `Üçgenin iç açıları toplamı 180°. 180° − ${A}° − ${B}° = ${C}°.`,
+          };
+        }
+        if (kind === "dis") {
+          const A = int(35, 80), B = int(40, 100), C = 180 - A - B;
+          if (C < 25) return make(level);
+          const ext = A + C;
+          const o = options(ext, [B, 180 - A, 180 - C, ext + 10, 360 - ext].filter((v) => v !== ext));
+          return {
+            visual: QS.triangle(A, B, { angA: A + "°", angC: C + "°", ext: "x" }, { ext: true }),
+            prompt: "Şekilde B köşesindeki dış açı x kaç derecedir?",
+            ...o,
+            explain: `Bir dış açı, kendisine komşu olmayan iki iç açının toplamına eşittir: x = ${A}° + ${C}° = ${ext}°.`,
+          };
+        }
+        if (kind === "pisagor" || kind === "pisagorKenar") {
+          const [p, q, h] = pick(TRIPLES);
+          const k = level === 2 ? pick([1, 2]) : 1;
+          const b = p * k, c = q * k, a = h * k; // b = AC, c = AB, a = BC (hipotenüs)
+          const angB = deg(Math.atan(b / c));
+          const findHyp = kind === "pisagor";
+          const L = findHyp ? { a: "?", b, c } : { a, b: "?", c };
+          const ans = findHyp ? a : b;
+          const o = options(ans, [ans + 1, ans - 1, ans + 2, findHyp ? b + c : a + c, findHyp ? a + 2 : a - c].filter((v) => v > 0 && v !== ans));
+          return {
+            visual: QS.triangle(90, angB, L, { right: "A" }),
+            prompt: `Şekildeki dik üçgende ${findHyp ? "hipotenüs (BC)" : "AC kenarı"} kaç birimdir?`,
+            ...o,
+            explain: findHyp
+              ? `Pisagor bağıntısı: BC² = AB² + AC² = ${c * c} + ${b * b} = ${a * a}. BC = √${a * a} = ${a}.`
+              : `Pisagor bağıntısı: AC² = BC² − AB² = ${a * a} − ${c * c} = ${b * b}. AC = √${b * b} = ${b}.`,
+          };
+        }
+        if (kind === "olusur") {
+          let good;
+          do {
+            const x = int(3, 12), y = int(3, 12);
+            const z = int(Math.abs(x - y) + 1, x + y - 1);
+            good = [x, y, z];
+          } while (new Set(good).size < 2);
+          const bad = [];
+          while (bad.length < 3) {
+            const x = int(2, 10), y = int(2, 10), z = x + y + int(0, 4);
+            const t = shuffle([x, y, z]).join(", ");
+            if (!bad.includes(t)) bad.push(t);
+          }
+          const right = good.join(", ");
+          const o = options(right, bad);
+          return {
+            prompt: "Kenar uzunlukları aşağıdakilerden hangisi olan bir üçgen <b>çizilebilir</b>?",
+            ...o,
+            explain: `Üçgen eşitsizliği: her kenar, diğer iki kenarın toplamından küçük, farkından büyük olmalı. ${right} bu koşulu sağlar. Diğerlerinde bir kenar, diğer ikisinin toplamına eşit ya da daha büyük.`,
+          };
+        }
+        if (kind === "kac") {
+          const x = int(3, 12), y = int(3, 12);
+          const lo = Math.abs(x - y), hi = x + y, cnt = hi - lo - 1;
+          const o = options(cnt, [cnt + 1, cnt + 2, cnt - 1, hi, hi - lo].filter((v) => v > 0 && v !== cnt));
+          return {
+            prompt: `Bir üçgenin iki kenarı ${x} cm ve ${y} cm'dir. Üçüncü kenarın uzunluğu <b>tam sayı</b> ise kaç farklı değer alabilir?`,
+            ...o,
+            explain: `${lo} < üçüncü kenar < ${hi}. ${lo + 1} ile ${hi - 1} arasındaki (ikisi de dahil) ${cnt} tam sayı olabilir.`,
+          };
+        }
+        // uzun: en uzun kenar en büyük açının karşısındadır
+        let A, B, C;
+        do { A = int(30, 100); B = int(30, 100); C = 180 - A - B; } while (C < 25 || new Set([A, B, C]).size < 3 || Math.max(A, B, C) - Math.min(A, B, C) < 20);
+        const mx = Math.max(A, B, C);
+        const side = mx === A ? "BC" : mx === B ? "AC" : "AB";
+        const shortest = Math.min(A, B, C) === A ? "BC" : Math.min(A, B, C) === B ? "AC" : "AB";
+        const askLong = Math.random() < 0.6;
+        const ans = askLong ? side : shortest;
+        const o = options(ans, ["AB", "AC", "BC", "Hepsi eşit"].filter((v) => v !== ans));
+        return {
+          visual: QS.triangle(A, B, { angA: A + "°", angB: B + "°", angC: C + "°" }),
+          prompt: `Açıları verilen ABC üçgeninde <b>en ${askLong ? "uzun" : "kısa"}</b> kenar hangisidir?`,
+          ...o,
+          explain: `En ${askLong ? "büyük" : "küçük"} açının karşısında en ${askLong ? "uzun" : "kısa"} kenar bulunur. ${askLong ? mx : Math.min(A, B, C)}° açının karşısındaki kenar ${ans}.`,
+        };
+      }
+
+      QuizKit({
+        id: "ucgen-atolyesi",
+        title: "Üçgen Atölyesi",
+        unit: "9. ünite · Üçgenler",
+        glyph: "📐",
+        intro: "Açıları hesapla, Pisagor bağıntısını kullan, hangi kenarlarla üçgen kurulabileceğine karar ver.",
+        how: ["İç açılar toplamı 180°, dış açı komşu olmayan iki iç açının toplamı.", "Dik üçgende hipotenüs² = dik kenarların kareleri toplamı.", "Hızlı cevap daha çok puan getirir."],
+        note: "../notlar/ucgenler.html",
+        make,
+      });
+      })();
+    </script>
+  </body>
+</html>

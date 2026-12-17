@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Doğruyu Çiz | Merakla Matematik</title>
+    <meta name="description" content="Denklemi verilen doğruyu koordinat düzleminde çizdiğin oyun." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <link rel="stylesheet" href="../assets/css/quiz-kit.css" />
+    <script src="../assets/js/game.js"></script>
+    <script src="../assets/js/quiz-svg.js"></script>
+    <script src="../assets/js/quiz-kit.js"></script>
+  </head>
+  <body class="qk-body">
+    <div id="app"></div>
+    <noscript><p style="padding:24px;color:#fff">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+    <script>
+      (function () {
+      const { int, pick, frac, gcd, n: N } = QR;
+      const LIM = 6;
+      const inG = (x, y) => Math.abs(x) <= LIM && Math.abs(y) <= LIM;
+
+      // Doğru: A·x + B·y = C (tam sayılar, sadeleştirilmiş)
+      function lineFrom(p, q) {
+        let A = q[1] - p[1], B = p[0] - q[0];
+        let C = A * p[0] + B * p[1];
+        const g = gcd(gcd(A, B), C) || 1;
+        A /= g; B /= g; C /= g;
+        if (B < 0 || (B === 0 && A < 0)) { A = -A; B = -B; C = -C; }
+        return { A, B, C };
+      }
+      const on = (L, x, y) => L.A * x + L.B * y === L.C;
+      function latticeOn(L) {
+        const pts = [];
+        for (let x = -LIM; x <= LIM; x++) for (let y = -LIM; y <= LIM; y++) if (on(L, x, y)) pts.push([x, y]);
+        return pts;
+      }
+
+      // y = mx + n biçiminde yaz (m = a/b)
+      function coef(a, b, v) {
+        if (a === 0) return "";
+        const g = gcd(a, b);
+        a /= g; b /= g;
+        if (b < 0) { a = -a; b = -b; }
+        const sign = a < 0 ? "−" : "";
+        const abs = Math.abs(a);
+        if (b === 1) return sign + (abs === 1 ? "" : abs) + v;
+        return `${sign}${frac(abs, b)}${v}`;
+      }
+      function slopeForm(L) {
+        if (L.B === 0) return `x = ${L.C % L.A === 0 ? N(L.C / L.A) : frac(L.C, L.A)}`;
+        // y = (−A/B) x + C/B
+        const mx = coef(-L.A, L.B, "x");
+        let s = "y = " + (mx || "");
+        if (L.C !== 0 || !mx) {
+          const c = L.C / L.B;
+          const cs = Number.isInteger(c) ? String(Math.abs(c)) : frac(Math.abs(L.C), Math.abs(L.B));
+          if (!mx) s += (c < 0 ? "−" : "") + cs;
+          else s += (c < 0 ? " − " : " + ") + cs;
+        }
+        return s;
+      }
+      function stdForm(L) {
+        return `${QR.poly([[L.A, "x"], [L.B, "y"]])} = ${N(L.C)}`;
+      }
+
+      function draw(pts, L, ghost) {
+        return QS.grid({ min: -LIM, max: LIM, size: 360, labelEvery: 2 }, (g) => {
+          let s = "";
+          const seg = (A, B, C, color, dash) => {
+            // grid kenarlarına kadar uzat
+            let x1, y1, x2, y2;
+            if (B === 0) { x1 = x2 = C / A; y1 = -LIM; y2 = LIM; }
+            else {
+              const f = (x) => (C - A * x) / B;
+              const ys = [-LIM, LIM];
+              const cand = [];
+              [-LIM, LIM].forEach((x) => { const y = f(x); if (Math.abs(y) <= LIM + 1e-9) cand.push([x, y]); });
+              if (A !== 0) ys.forEach((y) => { const x = (C - B * y) / A; if (Math.abs(x) <= LIM + 1e-9) cand.push([x, y]); });
+              cand.sort((a, b) => a[0] - b[0]);
+              [x1, y1] = cand[0]; [x2, y2] = cand[cand.length - 1];
+            }
+            return `<line x1="${g.X(x1)}" y1="${g.Y(y1)}" x2="${g.X(x2)}" y2="${g.Y(y2)}" stroke="${color}" stroke-width="3" stroke-linecap="round" ${dash ? 'stroke-dasharray="8 6"' : ""}/>`;
+          };
+          if (ghost) s += seg(ghost.A, ghost.B, ghost.C, "#4fd69c", true);
+          if (pts.length === 2) {
+            const l = lineFrom(pts[0], pts[1]);
+            s += seg(l.A, l.B, l.C, "#f4b41a");
+          }
+          pts.forEach(([x, y], k) => (s += g.point(x, y, k ? "B" : "A")));
+          for (let x = -LIM; x <= LIM; x++)
+            for (let y = -LIM; y <= LIM; y++)
+              s += `<circle class="hot" data-x="${x}" data-y="${y}" cx="${g.X(x)}" cy="${g.Y(y)}" r="${g.step / 2}" fill="transparent"/>`;
+          return s;
+        });
+      }
+
+      function make(level) {
+        let L, prompt, explain;
+        const kind = level === 0 ? pick(["egim", "egim", "yatay", "dikey"]) : level === 1 ? pick(["nokta", "egim", "kesen"]) : pick(["standart", "nokta", "kesen", "iki"]);
+        for (let t = 0; t < 200; t++) {
+          if (kind === "yatay") { const c = int(-4, 4); L = { A: 0, B: 1, C: c }; }
+          else if (kind === "dikey") { const c = int(-4, 4); L = { A: 1, B: 0, C: c }; }
+          else {
+            const p = [int(-4, 4), int(-4, 4)];
+            const dirs = level === 0 ? [[1, 1], [1, -1], [1, 2], [1, -2], [1, 3], [1, -3]] : [[1, 2], [1, -2], [2, 1], [2, -1], [3, 1], [3, -2], [2, 3], [1, -1], [3, 2], [2, -3]];
+            const [dx, dy] = pick(dirs);
+            const q = [p[0] + dx, p[1] + dy];
+            if (!inG(...q)) continue;
+            L = lineFrom(p, q);
+            if (kind === "egim" && level === 0 && L.C % L.B !== 0) continue;
+          }
+          if (latticeOn(L).length >= 3) break;
+        }
+        if (kind === "yatay" || kind === "dikey" || kind === "egim") {
+          prompt = `<b>${slopeForm(L)}</b> doğrusunu çiz.`;
+          explain =
+            kind === "yatay"
+              ? `y = ${N(L.C)} doğrusu x eksenine paralel; üzerindeki her noktanın y değeri ${N(L.C)}.`
+              : kind === "dikey"
+              ? `x = ${N(L.C)} doğrusu y eksenine paralel; üzerindeki her noktanın x değeri ${N(L.C)}.`
+              : `x = 0 için y'yi bul, sonra eğim kadar ilerle. Örneğin ${latticeOn(L).slice(0, 2).map(([x, y]) => `(${N(x)}, ${N(y)})`).join(" ve ")} doğrunun üzerinde.`;
+        } else if (kind === "nokta") {
+          const pts = latticeOn(L);
+          const [x, y] = pick(pts);
+          let a = -L.A, b = L.B;
+          const g = gcd(a, b) || 1;
+          a /= g; b /= g;
+          const mText = b === 1 ? N(a) : (a < 0 ? "−" : "") + frac(Math.abs(a), b);
+          prompt = `Eğimi <b>${mText}</b> olan ve <b>(${N(x)}, ${N(y)})</b> noktasından geçen doğruyu çiz.`;
+          explain = `Önce (${N(x)}, ${N(y)}) noktasını işaretle. Eğim ${mText} olduğu için x ${b} artınca y ${N(a)} değişir. Doğru: ${slopeForm(L)}.`;
+        } else if (kind === "kesen") {
+          // eksenleri tam sayı noktalarda kesen
+          const a = pick([-4, -3, -2, 2, 3, 4]), b = pick([-4, -3, -2, 2, 3, 4]);
+          L = lineFrom([a, 0], [0, b]);
+          prompt = `x eksenini <b>${N(a)}</b> noktasında, y eksenini <b>${N(b)}</b> noktasında kesen doğruyu çiz.`;
+          explain = `Doğru (${N(a)}, 0) ve (0, ${N(b)}) noktalarından geçer. Denklemi ${slopeForm(L)}.`;
+        } else if (kind === "standart") {
+          prompt = `<b>${stdForm(L)}</b> doğrusunu çiz.`;
+          const [x0] = latticeOn(L);
+          explain = `x ya da y yerine değer vererek doğrunun noktalarını bul. Örneğin (${N(x0[0])}, ${N(x0[1])}) bu denklemi sağlar. Eğim-kesen biçimi: ${slopeForm(L)}.`;
+        } else {
+          const ps = latticeOn(L);
+          const P1 = ps[0], P2 = ps[ps.length - 1];
+          prompt = `<b>(${N(P1[0])}, ${N(P1[1])})</b> ve <b>(${N(P2[0])}, ${N(P2[1])})</b> noktalarından geçen doğrunun <b>y eksenini kestiği noktaya</b> ve bir noktasına dokunarak doğruyu çiz.`;
+          if (L.B === 0) return make(level);
+          if ((L.C % L.B) !== 0 || Math.abs(L.C / L.B) > LIM) return make(level);
+          const pn = (v) => (v < 0 ? `(${N(v)})` : N(v));
+          explain = `Eğim = (${N(P2[1])} − ${pn(P1[1])}) ÷ (${N(P2[0])} − ${pn(P1[0])}). Doğru: ${slopeForm(L)}, y eksenini (0, ${N(L.C / L.B)}) noktasında keser.`;
+        }
+        const yInt = L.B !== 0 && L.C % L.B === 0 ? [0, L.C / L.B] : null;
+        const needYInt = kind === "iki";
+        return {
+          prompt,
+          answerText: slopeForm(L),
+          explain,
+          mount(el) {
+            el.innerHTML = `<div style="width:100%;display:flex;justify-content:center"></div><p class="qk-hint">Doğrunun geçtiği iki noktaya dokun. Üçüncü dokunuş yeniden başlatır.</p>`;
+            const box = el.firstElementChild;
+            let pts = [], ghost = null;
+            const redraw = () => (box.innerHTML = draw(pts, L, ghost));
+            box.addEventListener("click", (e) => {
+              const h = e.target.closest(".hot");
+              if (!h) return;
+              const p = [+h.dataset.x, +h.dataset.y];
+              if (pts.length >= 2) pts = [];
+              if (pts.length === 1 && pts[0][0] === p[0] && pts[0][1] === p[1]) pts = [];
+              else pts.push(p);
+              redraw();
+            });
+            redraw();
+            return {
+              check: () =>
+                pts.length === 2 &&
+                pts.every(([x, y]) => on(L, x, y)) &&
+                (!needYInt || pts.some(([x, y]) => x === 0 && y === yInt[1])),
+              reveal() {
+                ghost = L;
+                redraw();
+              },
+              solve() {
+                const ps = latticeOn(L);
+                pts = needYInt ? [yInt, ps.find(([x]) => x !== 0)] : [ps[0], ps[ps.length - 1]];
+                redraw();
+              },
+            };
+          },
+        };
+      }
+
+      QuizKit({
+        id: "dogruyu-ciz",
+        title: "Doğruyu Çiz",
+        unit: "7. ünite · Doğrusal Denklemler",
+        glyph: "⟋",
+        intro: "Denklemi okuyup doğruyu koordinat düzlemine kendin çiz. Eğimi, eksenleri kestiği noktaları ve bir noktasını kullan.",
+        how: ["Doğrunun geçtiği iki noktaya dokun, doğru kendiliğinden uzar.", "Kontrol et ile cevabını gönder.", "Yanlışta doğru çizgi yeşil kesikli olarak gösterilir."],
+        note: "../notlar/dogrusal-denklemler.html",
+        time: 60,
+        round: 8,
+        make,
+      });
+      })();
+    </script>
+  </body>
+</html>

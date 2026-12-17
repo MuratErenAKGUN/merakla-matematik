@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Torba Çekilişi | Merakla Matematik</title>
+    <meta name="description" content="Torbadan top çekme ve zar atma sorularıyla basit olayların olasılığını öğreten oyun." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <link rel="stylesheet" href="../assets/css/quiz-kit.css" />
+    <script src="../assets/js/game.js"></script>
+    <script src="../assets/js/quiz-svg.js"></script>
+    <script src="../assets/js/quiz-kit.js"></script>
+  </head>
+  <body class="qk-body">
+    <div id="app"></div>
+    <noscript><p style="padding:24px;color:#fff">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+    <script>
+      (function () {
+      const { int, pick, shuffle, frac, options } = QR;
+      const COLORS = [
+        { ad: "kırmızı", c: "#ef4444" },
+        { ad: "mavi", c: "#3b82f6" },
+        { ad: "yeşil", c: "#22c55e" },
+        { ad: "sarı", c: "#f4b41a" },
+      ];
+
+      function bag(counts) {
+        const balls = [];
+        counts.forEach((n, k) => {
+          for (let i = 0; i < n; i++) balls.push(COLORS[k].c);
+        });
+        const mixed = shuffle(balls);
+        const cols = 6, r = 15, gap = 36;
+        const rows = Math.ceil(mixed.length / cols);
+        const W = 300, H = 70 + rows * gap + 30;
+        let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Torbadaki toplar">`;
+        s += `<path d="M40 50 Q40 30 70 32 L230 32 Q260 30 260 50 L270 ${H - 30} Q272 ${H - 6} 246 ${H - 6} L54 ${H - 6} Q28 ${H - 6} 30 ${H - 30} Z" fill="#0f3327" stroke="#86e5bb" stroke-width="3"/>`;
+        s += `<path d="M90 32 Q150 6 210 32" fill="none" stroke="#d99a06" stroke-width="5" stroke-linecap="round"/>`;
+        mixed.forEach((c, k) => {
+          const row = Math.floor(k / cols), col = k % cols;
+          const inRow = Math.min(cols, mixed.length - row * cols);
+          const x0 = W / 2 - ((inRow - 1) * gap) / 2;
+          s += `<circle cx="${x0 + col * gap}" cy="${72 + row * gap}" r="${r}" fill="${c}" stroke="#051710" stroke-width="2"/>`;
+          s += `<circle cx="${x0 + col * gap - 5}" cy="${67 + row * gap}" r="4" fill="rgba(255,255,255,.45)"/>`;
+        });
+        return s + "</svg>";
+      }
+
+      function die() {
+        const s = `<svg viewBox="0 0 120 120" role="img" aria-label="Zar" style="max-width:120px"><rect x="10" y="10" width="100" height="100" rx="22" fill="#fdf1d2" stroke="#d99a06" stroke-width="4"/>${[
+          [35, 35], [85, 35], [35, 60], [85, 60], [35, 85], [85, 85],
+        ].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="#0a4a34"/>`).join("")}</svg>`;
+        return s;
+      }
+
+      const summary = (counts, used) => used.map((k) => `${counts[k]} ${COLORS[k].ad}`).join(", ");
+
+      function make(level) {
+        const kinds = ["renk", "degil", "enCok", "zar", "imkansiz", "ekle"];
+        const kind = pick(level === 0 ? kinds.slice(0, 4) : kinds);
+        if (kind === "zar") {
+          const EV = [
+            ["asal sayı", [2, 3, 5]],
+            ["çift sayı", [2, 4, 6]],
+            ["tek sayı", [1, 3, 5]],
+            ["4'ten büyük bir sayı", [5, 6]],
+            ["3'ün katı olan bir sayı", [3, 6]],
+            ["2'den küçük bir sayı", [1]],
+            ["7'den küçük bir sayı", [1, 2, 3, 4, 5, 6]],
+            ["6'dan büyük bir sayı", []],
+            ["6'nın böleni olan bir sayı", [1, 2, 3, 6]],
+          ];
+          const [ad, set] = pick(EV);
+          const p = set.length;
+          const o = options(frac(p, 6), [frac(6 - p, 6), frac(p + 1, 6), frac(1, 6), frac(1, 2), frac(1, 3), "1", "0"]);
+          let ex = set.length ? `Uygun çıktılar: ${set.join(", ")}. ${p} uygun çıktı ÷ 6 olası çıktı = ${frac(p, 6)}.` : "Zarda 6'dan büyük sayı yoktur. Bu imkânsız bir olaydır, olasılığı 0'dır.";
+          if (p === 6) ex = "Zarın her yüzü 7'den küçüktür. Bu kesin bir olaydır, olasılığı 1'dir.";
+          return { visual: die(), prompt: `Bir zar atılıyor. Üst yüze <b>${ad}</b> gelme olasılığı kaçtır?`, ...o, explain: ex };
+        }
+        const nColors = level === 0 ? 2 : pick([2, 3, 3, 4]);
+        const used = shuffle([0, 1, 2, 3]).slice(0, nColors).sort();
+        let counts;
+        do {
+          counts = [0, 0, 0, 0];
+          used.forEach((k) => (counts[k] = int(1, level === 2 ? 7 : 5)));
+        } while (kind === "enCok" && counts.filter((c) => c === Math.max(...counts)).length > 1);
+        const total = counts.reduce((a, b) => a + b, 0);
+        const vis = bag(counts);
+        const k = pick(used);
+        const head = `Torbada ${summary(counts, used)} top var. Rastgele bir top çekiliyor.`;
+        if (kind === "renk") {
+          const c = counts[k];
+          const o = options(frac(c, total), [frac(c, total - c), frac(total - c, total), frac(1, nColors), frac(c + 1, total), frac(c, total + 1), frac(1, total)]);
+          return { visual: vis, prompt: `${head} Çekilen topun <b>${COLORS[k].ad}</b> olma olasılığı kaçtır?`, ...o, explain: `İstenen çıktı sayısı ${c}, tüm çıktılar ${total}. Olasılık = ${c} ÷ ${total} = ${frac(c, total)}.` };
+        }
+        if (kind === "degil") {
+          const c = total - counts[k];
+          const o = options(frac(c, total), [frac(counts[k], total), frac(c, counts[k]), frac(1, nColors), frac(c - 1, total), frac(c + 1, total), frac(1, total)]);
+          return {
+            visual: vis,
+            prompt: `${head} Çekilen topun <b>${COLORS[k].ad} olmama</b> olasılığı kaçtır?`,
+            ...o,
+            explain: `${COLORS[k].ad[0].toLocaleUpperCase("tr") + COLORS[k].ad.slice(1)} olmayan ${c} top var. ${c} ÷ ${total} = ${frac(c, total)}. Kısaca: 1 − ${frac(counts[k], total)}.`,
+          };
+        }
+        if (kind === "enCok") {
+          const mx = counts.indexOf(Math.max(...counts));
+          const names = used.map((u) => COLORS[u].ad);
+          const o = options(COLORS[mx].ad, names.filter((x) => x !== COLORS[mx].ad).concat(["Hepsi eşit olasılıklı"]));
+          return { visual: vis, prompt: `${head} Hangi renk topun çekilme olasılığı en fazladır?`, ...o, explain: `En çok top ${COLORS[mx].ad} renkte (${counts[mx]} tane). Sayısı fazla olanın olasılığı da fazladır.` };
+        }
+        if (kind === "imkansiz") {
+          const o = options("0", ["1", frac(1, total), frac(1, 2)]);
+          return { visual: vis, prompt: `${head} Çekilen topun <b>mor</b> olma olasılığı kaçtır?`, ...o, explain: "Torbada mor top yok. Bu imkânsız bir olaydır ve olasılığı 0'dır." };
+        }
+        // ekle: k renginden kaç top eklenirse olasılık 1/2 olur
+        const c = counts[k], others = total - c;
+        if (others <= c) {
+          const need = c - others;
+          const o2 = options(need, [need + 1, need - 1, need + 2, c, others, total].filter((x) => x > 0));
+          if (need === 0) return make(level);
+          return {
+            visual: vis,
+            prompt: `${head} Torbaya kaç tane <b>${COLORS[k].ad} olmayan</b> top eklenirse ${COLORS[k].ad} top çekme olasılığı ${frac(1, 2)} olur?`,
+            ...o2,
+            explain: `${COLORS[k].ad[0].toLocaleUpperCase("tr") + COLORS[k].ad.slice(1)} top sayısı (${c}) diğerlerinin sayısına eşit olmalı. ${c} − ${others} = ${need} top eklenmeli.`,
+          };
+        }
+        const need = others - c;
+        const o = options(need, [need + 1, need - 1, need + 2, others, total].filter((x) => x > 0));
+        return {
+          visual: vis,
+          prompt: `${head} Torbaya kaç tane <b>${COLORS[k].ad}</b> top eklenirse ${COLORS[k].ad} top çekme olasılığı ${frac(1, 2)} olur?`,
+          ...o,
+          explain: `Olasılığın ${frac(1, 2)} olması için ${COLORS[k].ad} toplar diğerleri (${others}) kadar olmalı. ${others} − ${c} = ${need} top eklenmeli.`,
+        };
+      }
+
+      QuizKit({
+        id: "torba-cekilisi",
+        title: "Torba Çekilişi",
+        unit: "5. ünite · Basit Olayların Olasılığı",
+        glyph: "🎲",
+        intro: "Torbadaki toplara ve zara bak, olayın olasılığını bul. Kesin, imkânsız ve eşit olasılıklı olayları ayırt et.",
+        how: ["Olasılık = istenen çıktı sayısı ÷ tüm çıktıların sayısı.", "Kesirler en sade haliyle verilir.", "Hızlı cevap daha çok puan getirir."],
+        note: "../notlar/olasilik.html",
+        make,
+      });
+      })();
+    </script>
+  </body>
+</html>

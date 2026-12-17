@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Şekli Taşı | Merakla Matematik</title>
+    <meta name="description" content="Şekli öteleme ve yansımayla hedefe taşıdığın dönüşüm bulmacası." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <link rel="stylesheet" href="../assets/css/quiz-kit.css" />
+    <script src="../assets/js/game.js"></script>
+    <script src="../assets/js/quiz-svg.js"></script>
+    <script src="../assets/js/quiz-kit.js"></script>
+  </head>
+  <body class="qk-body">
+    <div id="app"></div>
+    <noscript><p style="padding:24px;color:#fff">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+    <script>
+      (function () {
+      const { int, pick, n: N } = QR;
+      const LIM = 6;
+      // Simetrisi olmayan şekiller (köşe listeleri, sol alt köşe 0,0)
+      const SHAPES = [
+        [[0, 0], [3, 0], [3, 1], [1, 1], [1, 2], [0, 2]], // L
+        [[0, 0], [2, 0], [0, 3]], // dik üçgen
+        [[0, 0], [3, 0], [1, 2]], // çeşitkenar üçgen
+        [[0, 0], [2, 0], [3, 2], [0, 2]], // yamuk
+        [[0, 0], [1, 0], [1, 1], [3, 1], [3, 2], [0, 2]], // ters L
+      ];
+      const mv = {
+        L: (s) => s.map(([x, y]) => [x - 1, y]),
+        R: (s) => s.map(([x, y]) => [x + 1, y]),
+        U: (s) => s.map(([x, y]) => [x, y + 1]),
+        D: (s) => s.map(([x, y]) => [x, y - 1]),
+        X: (s) => s.map(([x, y]) => [x, -y]),
+        Y: (s) => s.map(([x, y]) => [-x, y]),
+      };
+      const LOG = { L: "←", R: "→", U: "↑", D: "↓", X: "x yansıt", Y: "y yansıt" };
+      const key = (s) => s.map((p) => p.join(",")).sort().join(" ");
+      const inside = (s) => s.every(([x, y]) => Math.abs(x) <= LIM && Math.abs(y) <= LIM);
+
+      function make(level) {
+        let start, target, plan, best;
+        for (let t = 0; t < 500; t++) {
+          const base = pick(SHAPES);
+          const ox = int(-6, 3), oy = int(-6, 3);
+          start = base.map(([x, y]) => [x + ox, y + oy]);
+          if (!inside(start)) continue;
+          const refl = level === 0 ? "" : level === 1 ? pick(["X", "Y"]) : pick(["X", "Y", "XY", "X", "Y"]);
+          const dx = level === 1 ? int(-2, 2) : int(-4, 4), dy = level === 1 ? int(-2, 2) : int(-4, 4);
+          let s = start;
+          for (const r of refl) s = mv[r](s);
+          s = s.map(([x, y]) => [x + dx, y + dy]);
+          if (!inside(s) || key(s) === key(start)) continue;
+          // yansıma gerekiyorsa şekil kendisiyle çakışan bir ötelemeyle elde edilemesin
+          target = s;
+          best = refl.length + Math.abs(dx) + Math.abs(dy);
+          if (best < 2) continue;
+          const parts = [];
+          for (const r of refl) parts.push(r === "X" ? "x eksenine göre yansıt" : "y eksenine göre yansıt");
+          if (dx) parts.push(`${Math.abs(dx)} birim ${dx > 0 ? "sağa" : "sola"}`);
+          if (dy) parts.push(`${Math.abs(dy)} birim ${dy > 0 ? "yukarı" : "aşağı"}`);
+          plan = parts.join(", ") + (dx || dy ? " ötele" : "");
+          break;
+        }
+        return {
+          prompt:
+            level === 0
+              ? "Yeşil şekli ötele ve kesikli çizgili hedefin üstüne tam oturt."
+              : "Yeşil şekli ötele ya da eksenlere göre yansıt, kesikli çizgili hedefin üstüne tam oturt.",
+          answerText: plan,
+          explain: `En kısa yol ${best} hamle: ${plan}.`,
+          mount(el, api) {
+            el.innerHTML = `<div style="width:100%;display:flex;justify-content:center"></div>
+              <div class="qk-tools">
+                <div class="qk-pad" role="group" aria-label="Ötele">
+                  <span></span><button type="button" data-m="U" aria-label="Yukarı">↑</button><span></span>
+                  <button type="button" data-m="L" aria-label="Sola">←</button><button type="button" data-m="Z" aria-label="Geri al" style="font-size:15px">↺</button><button type="button" data-m="R" aria-label="Sağa">→</button>
+                  <span></span><button type="button" data-m="D" aria-label="Aşağı">↓</button><span></span>
+                </div>
+                ${level === 0 ? "" : `<div class="qk-seg" role="group" aria-label="Yansıt" style="flex-direction:column"><button type="button" data-m="X">x eksenine göre yansıt</button><button type="button" data-m="Y">y eksenine göre yansıt</button></div>`}
+              </div>
+              <p class="qk-log" aria-live="polite"></p>`;
+            const box = el.firstElementChild, log = el.querySelector(".qk-log");
+            let cur = start, hist = [], ghost = false, warn = "";
+            const redraw = () => {
+              box.innerHTML = QS.grid({ min: -LIM, max: LIM, size: 360 }, (g) => {
+                let s = g.poly(target, "#fdf1d2", "rgba(253,241,210,.06)").replace('stroke-width="2.5"', 'stroke-width="2.5" stroke-dasharray="7 5"');
+                if (ghost) s += `<text class="sv-txt" x="${g.X(-LIM)}" y="${g.Y(LIM) + 4}" style="fill:#4fd69c">${plan}</text>`;
+                s += g.poly(cur, key(cur) === key(target) ? "#f4b41a" : "#4fd69c", key(cur) === key(target) ? "rgba(244,180,26,.3)" : "rgba(79,214,156,.22)");
+                return s;
+              });
+              log.textContent = warn || (hist.length ? `Hamleler (${hist.length}): ${hist.map((h) => LOG[h]).join(" ")}` : "Henüz hamle yok.");
+              warn = "";
+            };
+            el.addEventListener("click", (e) => {
+              const b = e.target.closest("button[data-m]");
+              if (!b) return;
+              const m = b.dataset.m;
+              if (m === "Z") {
+                if (!hist.length) return;
+                hist.pop();
+                cur = hist.reduce((s, h) => mv[h](s), start);
+              } else {
+                const n = mv[m](cur);
+                if (!inside(n)) { warn = "Şekil düzlemin dışına çıkamaz."; return redraw(); }
+                cur = n;
+                hist.push(m);
+              }
+              redraw();
+              if (key(cur) === key(target)) setTimeout(() => api.submit(), 350);
+            });
+            redraw();
+            return {
+              check: () => key(cur) === key(target),
+              reveal() { ghost = true; redraw(); },
+              solve() { cur = target; redraw(); },
+            };
+          },
+        };
+      }
+
+      QuizKit({
+        id: "sekli-tasi",
+        title: "Şekli Taşı",
+        unit: "11. ünite · Dönüşüm Geometrisi",
+        glyph: "⇄",
+        intro: "Bir bulmaca: yeşil şekli ok tuşlarıyla birer birim ötele, gerekirse x ya da y eksenine göre yansıt ve kesikli hedefe tam oturt.",
+        how: ["Her ok şekli 1 birim kaydırır, ↺ son hamleyi geri alır.", "Şekil hedefe oturunca cevap kendiliğinden gönderilir.", "Ne kadar hızlı çözersen o kadar çok puan alırsın."],
+        note: "../notlar/donusum-geometrisi.html",
+        time: 75,
+        round: 8,
+        make,
+      });
+      })();
+    </script>
+  </body>
+</html>

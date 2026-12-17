@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terazi Dengesi | Merakla Matematik</title>
+    <meta name="description" content="Teraziyle denklem çözme, eğim ve doğru denklemi sorularıyla doğrusal denklemler oyunu." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <link rel="stylesheet" href="../assets/css/quiz-kit.css" />
+    <script src="../assets/js/game.js"></script>
+    <script src="../assets/js/quiz-svg.js"></script>
+    <script src="../assets/js/quiz-kit.js"></script>
+  </head>
+  <body class="qk-body">
+    <div id="app"></div>
+    <noscript><p style="padding:24px;color:#fff">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+    <script>
+      (function () {
+      const { int, pick, poly, n, frac, options } = QR;
+
+      function scale(left, right) {
+        const W = 420, H = 210;
+        let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Dengedeki terazi">`;
+        s += `<path d="M190 190 h40 l-12 -120 h-16 z" fill="#0f3327" stroke="#86e5bb" stroke-width="2"/>`;
+        s += `<rect x="60" y="64" width="300" height="8" rx="4" fill="#d99a06"/><circle cx="210" cy="68" r="9" fill="#f4b41a"/>`;
+        const pan = (cx, t) =>
+          `<line x1="${cx}" y1="72" x2="${cx - 50}" y2="128" stroke="#86e5bb" stroke-width="2"/><line x1="${cx}" y1="72" x2="${cx + 50}" y2="128" stroke="#86e5bb" stroke-width="2"/>` +
+          `<path d="M${cx - 66} 128 h132 q-10 30 -66 30 q-56 0 -66 -30z" fill="#0a261c" stroke="#86e5bb" stroke-width="2"/>` +
+          `<text class="sv-big" text-anchor="middle" x="${cx}" y="120">${t}</text>`;
+        s += pan(105, left) + pan(315, right);
+        return s + "</svg>";
+      }
+      const lin = (a, b) => poly([[a, "x"], [b, ""]]);
+      const par = (v) => (v < 0 ? `(${n(v)})` : String(v));
+
+      function make(level) {
+        const kinds = ["basit", "denge", "parantez", "nokta", "egim", "dogru"];
+        const kind = pick(level === 0 ? ["basit", "basit", "denge", "nokta"] : level === 1 ? kinds.slice(1) : kinds.slice(1));
+        if (kind === "basit") {
+          const a = int(2, 6), x = int(1, 9), b = int(1, 15), d = a * x + b;
+          const o = options(x, [x + 1, x - 1, d - b, Math.round(d / a), d + b].filter((v) => v > 0 && v !== x));
+          return { visual: scale(lin(a, b), String(d)), prompt: `Terazi dengede. <b>${lin(a, b)} = ${d}</b> ise x kaçtır?`, ...o, explain: `İki taraftan ${b} çıkar: ${a}x = ${d - b}. İki tarafı ${a} sayısına böl: x = ${x}.` };
+        }
+        if (kind === "denge") {
+          const x = int(level === 2 ? -5 : 1, 8);
+          let a, c;
+          do { a = int(2, 7); c = int(1, 6); } while (a === c);
+          const b = int(0, 12), d = a * x + b - c * x;
+          if (level < 2 && d < 0) return make(level);
+          const L = lin(a, b), Rt = lin(c, d);
+          const o = options(x, [x + 1, x - 1, -x, x + 2].filter((v) => v !== x));
+          return {
+            visual: scale(L, Rt),
+            prompt: `Terazi dengede. <b>${L} = ${Rt}</b> denkleminin çözümü nedir?`,
+            ...o,
+            explain: `Bilinmeyenleri bir tarafa topla: ${a}x − ${c}x = ${par(d)} − ${b} ⇒ ${poly([[a - c, "x"]])} = ${n(d - b)} ⇒ x = ${n(x)}.`,
+          };
+        }
+        if (kind === "parantez") {
+          const x = int(-4, 8), a = int(2, 5), b = int(1, 6);
+          let c;
+          do c = int(1, 6); while (c === a);
+          const d = a * (x + b) - c * x;
+          const Rt = lin(c, d);
+          const o = options(x, [x + 1, x - 1, -x, x + b].filter((v) => v !== x));
+          return {
+            prompt: `<span class="big">${a}(x + ${b}) = ${Rt}</span> denkleminin çözümü nedir?`,
+            ...o,
+            explain: `Parantezi aç: ${a}x + ${a * b} = ${Rt}. Sonra ${a}x − ${c}x = ${par(d)} − ${a * b} ⇒ ${poly([[a - c, "x"]])} = ${n(d - a * b)} ⇒ x = ${n(x)}.`,
+          };
+        }
+        if (kind === "nokta") {
+          const m = pick([-3, -2, -1, 1, 2, 3]), k = int(-4, 4);
+          const eq = `y = ${poly([[m, "x"], [k, ""]])}`;
+          const x0 = int(-3, 3), right = `(${n(x0)}, ${n(m * x0 + k)})`;
+          const wrong = [];
+          for (let t = 0; wrong.length < 6 && t < 40; t++) {
+            const xx = int(-3, 3), yy = m * xx + k + pick([-2, -1, 1, 2]);
+            wrong.push(`(${n(xx)}, ${n(yy)})`);
+          }
+          wrong.push(`(${n(m * x0 + k)}, ${n(x0)})`);
+          const o = options(right, wrong.filter((w) => w !== right));
+          return { prompt: `Hangi nokta <b>${eq}</b> doğrusunun üzerindedir?`, ...o, explain: `x = ${n(x0)} yazınca y = ${n(m)} · ${par(x0)} + ${par(k)} = ${n(m * x0 + k)} bulunur. Nokta ${right}.` };
+        }
+        if (kind === "egim") {
+          let x1, y1, x2, y2;
+          do { x1 = int(-5, 2); y1 = int(-5, 5); x2 = int(x1 + 1, 5); y2 = int(-5, 5); } while (y1 === y2);
+          const dy = y2 - y1, dx = x2 - x1;
+          const vis = QS.grid({ min: -6, max: 6 }, (g) => g.point(x1, y1, "A") + g.point(x2, y2, "B"));
+          const o = options(frac(dy, dx), [frac(dx, dy), frac(-dy, dx), frac(dy + 1, dx), frac(-dx, dy), frac(dy, dx + 1)]);
+          return {
+            visual: vis,
+            prompt: `A(${n(x1)}, ${n(y1)}) ve B(${n(x2)}, ${n(y2)}) noktalarından geçen doğrunun eğimi kaçtır?`,
+            ...o,
+            explain: `Eğim = dikey değişim ÷ yatay değişim = (${n(y2)} − (${n(y1)})) ÷ (${n(x2)} − (${n(x1)})) = ${n(dy)} ÷ ${dx} = ${frac(dy, dx)}.`,
+          };
+        }
+        // dogru: grafikteki doğrunun denklemi
+        const m = pick([-2, -1, 1, 2, 3, -3]), k = int(-3, 3);
+        const vis = QS.grid({ min: -6, max: 6 }, (g) => g.line(m, k) + g.point(0, k) + g.point(1, m + k));
+        const eq = (mm, kk) => `y = ${poly([[mm, "x"], [kk, ""]])}`;
+        const o = options(eq(m, k), [eq(-m, k), eq(m, -k), eq(k || 1, m), eq(m + 1, k), eq(-m, -k)]);
+        return {
+          visual: vis,
+          prompt: "Grafikteki doğrunun denklemi hangisidir?",
+          ...o,
+          explain: `Doğru y eksenini (0, ${n(k)}) noktasında kesiyor. x 1 artınca y ${n(m)} değişiyor, eğim ${n(m)}. Denklem ${eq(m, k)}.`,
+        };
+      }
+
+      QuizKit({
+        id: "terazi-dengesi",
+        title: "Terazi Dengesi",
+        unit: "7. ünite · Doğrusal Denklemler",
+        glyph: "⚖️",
+        intro: "Teraziyi dengede tutarak denklemi çöz, doğrunun eğimini ve denklemini bul.",
+        how: ["Denklemin iki tarafına aynı işlemi yaparsan denge bozulmaz.", "Eğim = dikey değişim ÷ yatay değişim.", "Hızlı cevap daha çok puan getirir."],
+        note: "../notlar/dogrusal-denklemler.html",
+        make,
+      });
+      })();
+    </script>
+  </body>
+</html>

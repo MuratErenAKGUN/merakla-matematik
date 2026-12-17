@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Denklem Eşleştir | Merakla Matematik</title>
+    <meta name="description" content="Birinci dereceden denklemleri çözümleriyle eşleştirdiğin hafıza oyunu." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <link rel="stylesheet" href="../assets/css/quiz-kit.css" />
+    <script src="../assets/js/game.js"></script>
+    <script src="../assets/js/quiz-svg.js"></script>
+    <script src="../assets/js/quiz-kit.js"></script>
+    <script src="../assets/js/arcade-kit.js"></script>
+  </head>
+  <body class="qk-body">
+    <div id="app"></div>
+    <noscript><p style="padding:24px;color:#fff">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+    <script>
+      (function () {
+      const { int, pick, poly, n: N } = QR;
+
+      function eq(level, x) {
+        if (level === 0) {
+          const a = pick([2, 3, 4, 5]), b = int(-9, 9);
+          return `${poly([[a, "x"], [b, ""]])} = ${N(a * x + b)}`;
+        }
+        if (level === 1) {
+          // iki tarafta x
+          let a = int(2, 6), c = int(1, 5);
+          if (a === c) a++;
+          const b = int(-8, 8);
+          const d = (a - c) * x + b;
+          return `${poly([[a, "x"], [b, ""]])} = ${poly([[c, "x"], [d, ""]])}`;
+        }
+        // parantezli ya da kesirli
+        if (Math.random() < 0.5) {
+          const k = pick([2, 3, 4]), b = int(-5, 5);
+          if (b === 0) return null;
+          return `${k}(${poly([[1, "x"], [b, ""]])}) = ${N(k * (x + b))}`;
+        }
+        const m = pick([2, 3, 4]), b = int(-4, 6);
+        if (b === 0) return null;
+        const rhs = x + b;
+        if (rhs % m) return null;
+        return `<span class="qk-frac"><span>${poly([[1, "x"], [b, ""]])}</span><span>${m}</span></span> = ${N(rhs / m)}`;
+      }
+
+      function pairs(level) {
+        const xs = QR.shuffle([-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7, 8].filter((v) => level > 0 || v > 0));
+        const out = [];
+        for (const x of xs) {
+          if (out.length === 6) break;
+          let e = null;
+          for (let t = 0; t < 20 && !e; t++) e = eq(level, x);
+          if (e) out.push([e, `x = <b>${N(x)}</b>`]);
+        }
+        return out;
+      }
+
+      MatchKit({
+        id: "denklem-eslestir",
+        title: "Denklem Eşleştir",
+        unit: "7. ünite · Doğrusal Denklemler",
+        glyph: "x=?",
+        intro: "Hafıza oyunu: kartları ikişer aç. Her denklemi kendi çözümüyle eşleştir. Tahtalar ilerledikçe denklemler zorlaşır.",
+        how: ["Yeşil denklem kartı ile onun çözümü olan sarı kartı bul.", "Emin değilsen çözümü denklemde yerine koyarak dene.", "3 tahta var, az hatalı deneme bonus getirir."],
+        note: "../notlar/dogrusal-denklemler.html",
+        tags: ["Denklem", "Çözüm"],
+        pairs,
+      });
+      })();
+    </script>
+  </body>
+</html>

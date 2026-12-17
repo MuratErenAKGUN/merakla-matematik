@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Benzerini Çiz | Merakla Matematik</title>
+    <meta name="description" content="Benzerlik oranını kullanarak kareli zeminde benzer şekil çizdiğin oyun." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <link rel="stylesheet" href="../assets/css/quiz-kit.css" />
+    <script src="../assets/js/game.js"></script>
+    <script src="../assets/js/quiz-svg.js"></script>
+    <script src="../assets/js/quiz-kit.js"></script>
+  </head>
+  <body class="qk-body">
+    <div id="app"></div>
+    <noscript><p style="padding:24px;color:#fff">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+    <script>
+      (function () {
+      const { int, pick, frac } = QR;
+      const U = 15; // bir kare kaç piksel
+
+      function scene(A, B, tri, ghost) {
+        const gap = 2;
+        const cols = A[0] + gap + 14 + 2, rows = 13;
+        const W = cols * U + 20, H = rows * U + 20;
+        const ox = 10, base = H - 10 - U;
+        let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kareli zemin">`;
+        for (let i = 0; i <= cols; i++) s += `<line class="sv-grid" x1="${ox + i * U}" y1="10" x2="${ox + i * U}" y2="${H - 10}"/>`;
+        for (let j = 0; j <= rows; j++) s += `<line class="sv-grid" x1="${ox}" y1="${10 + j * U}" x2="${W - 10}" y2="${10 + j * U}"/>`;
+        const shape = (x0, [w, h], color, fill, dash, label) => {
+          const x = ox + x0 * U, y = base - h * U + U;
+          const pts = tri ? `${x},${y + h * U} ${x + w * U},${y + h * U} ${x},${y}` : `${x},${y} ${x + w * U},${y} ${x + w * U},${y + h * U} ${x},${y + h * U}`;
+          let t = `<polygon points="${pts}" fill="${fill}" stroke="${color}" stroke-width="3" stroke-linejoin="round" ${dash ? 'stroke-dasharray="7 5"' : ""}/>`;
+          if (label) {
+            t += `<text class="sv-txt" text-anchor="middle" x="${x + (w * U) / 2}" y="${y + h * U + 0 - (h * U) - 6}">${label}</text>`;
+          }
+          return t;
+        };
+        const xB = A[0] + gap + 1;
+        s += shape(1, A, "#4fd69c", "rgba(79,214,156,.18)", false, "A");
+        if (ghost) s += shape(xB, ghost, "#fdf1d2", "none", true);
+        if (B[0] > 0 && B[1] > 0) s += shape(xB, B, "#f4b41a", "rgba(244,180,26,.2)", false, "B");
+        return s + "</svg>";
+      }
+
+      function make(level) {
+        const tri = level === 2 && Math.random() < 0.6;
+        const word = tri ? "dik üçgen" : "dikdörtgen";
+        const sideW = tri ? "yatay dik kenar" : "genişlik";
+        const sideH = tri ? "dikey dik kenar" : "yükseklik";
+        const sideWp = tri ? "yatay dik kenarı" : "genişliği";
+        const sideHp = tri ? "dikey dik kenarı" : "yüksekliği";
+        let A, k, prompt, explain, target, cond;
+        for (;;) {
+          A = [int(2, 5), int(1, 5)];
+          if (A[0] === A[1] && !tri) continue;
+          if (tri && A[0] === A[1]) continue;
+          break;
+        }
+        const kind = level === 0 ? "oran" : level === 1 ? pick(["oran", "kenar", "kucuk"]) : pick(["kenar", "kucuk", "oran"]);
+        if (kind === "oran") {
+          k = pick([2, 3].filter((m) => A[0] * m <= 14 && A[1] * m <= 12));
+          if (!k) return make(level);
+          target = [A[0] * k, A[1] * k];
+          prompt = `A ${word}ine benzer bir B ${word}i çiz. Benzerlik oranı <b>B : A = ${k}</b> olsun.`;
+          explain = `Her kenar ${k} katına çıkar: ${A[0]} × ${k} = ${target[0]}, ${A[1]} × ${k} = ${target[1]}.`;
+        } else if (kind === "kucuk") {
+          const ok = [2, 3].filter((m) => A[0] % m === 0 && A[1] % m === 0);
+          if (!ok.length) {
+            // A'yı büyüt ki küçültülebilsin
+            const m = 2;
+            A = [A[0] * m, A[1] * m];
+            if (A[0] > 10 || A[1] > 10) return make(level);
+          }
+          const m = pick([2, 3].filter((m) => A[0] % m === 0 && A[1] % m === 0));
+          target = [A[0] / m, A[1] / m];
+          prompt = `A ${word}ine benzer bir B ${word}i çiz. Benzerlik oranı <b>B : A = ${frac(1, m)}</b> olsun.`;
+          explain = `Her kenar ${m === 2 ? "2'ye" : "3'e"} bölünür: ${A[0]} ÷ ${m} = ${target[0]}, ${A[1]} ÷ ${m} = ${target[1]}.`;
+        } else {
+          // B'nin bir kenarı verilir
+          const opts = [];
+          for (let t = 2; t <= 14; t++) {
+            const kk = t / A[0];
+            const hh = A[1] * kk;
+            if (t !== A[0] && Number.isInteger(hh) && hh <= 12 && hh >= 1) opts.push([t, hh]);
+          }
+          if (!opts.length) return make(level);
+          target = pick(opts);
+          prompt = `A ${word}ine benzer bir B ${word}i çiz. B'nin <b>${sideWp} ${target[0]}</b> birim olsun.`;
+          explain = `Oran ${target[0]} : ${A[0]} = ${frac(target[0], A[0])}. Diğer kenar ${A[1]} × ${frac(target[0], A[0])} = ${target[1]} birim olur.`;
+        }
+        if (target[0] > 14 || target[1] > 12 || target[0] < 1 || target[1] < 1) return make(level);
+        return {
+          prompt,
+          answerText: `${sideW} ${target[0]}, ${sideH} ${target[1]}`,
+          explain,
+          mount(el) {
+            el.innerHTML = `<div style="width:100%;display:flex;justify-content:center"></div><p class="qk-hint">A'nın ${sideWp} ${A[0]}, ${sideHp} ${A[1]} birim. Her kare 1 birim.</p><div></div>`;
+            const box = el.firstElementChild;
+            let ghost = null;
+            const st = QS.steppers(
+              el.lastElementChild,
+              [
+                { key: "w", label: sideW[0].toLocaleUpperCase("tr") + sideW.slice(1), min: 1, max: 14, val: 1 },
+                { key: "h", label: sideH[0].toLocaleUpperCase("tr") + sideH.slice(1), min: 1, max: 12, val: 1 },
+              ],
+              () => draw()
+            );
+            const draw = () => (box.innerHTML = scene(A, [st.vals.w, st.vals.h], tri, ghost));
+            draw();
+            return {
+              check: () => st.vals.w === target[0] && st.vals.h === target[1],
+              reveal() { ghost = target; draw(); },
+              solve() { st.set("w", target[0]); st.set("h", target[1]); draw(); },
+            };
+          },
+        };
+      }
+
+      QuizKit({
+        id: "benzerini-ciz",
+        title: "Benzerini Çiz",
+        unit: "10. ünite · Eşlik ve Benzerlik",
+        glyph: "⧉",
+        intro: "Kareli zemindeki şekle benzeyen yeni bir şekil çiz. Benzerlik oranını ya da bir kenarını kullanıp diğer kenarı kendin bul.",
+        how: ["Benzer şekillerde karşılıklı kenarların oranı aynıdır.", "B'nin kenarlarını + ve − ile ayarla.", "Hazır olunca Kontrol et düğmesine bas."],
+        note: "../notlar/eslik-ve-benzerlik.html",
+        time: 60,
+        round: 8,
+        make,
+      });
+      })();
+    </script>
+  </body>
+</html>
