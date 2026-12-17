@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kök Tahmin Ustası | Merakla Matematik</title>
+    <meta name="description" content="Kök Tahmin Ustası: LGS matematik için eğitici oyun. Merakla Matematik." />
+    <meta name="theme-color" content="#051710" />
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/js/tw-brand.js"></script>
+    <link rel="stylesheet" href="../assets/css/game.css" />
+    <script src="../assets/js/game.js"></script>
+    <style>
+
+
+      body {
+        font-family: "Nunito", system-ui, sans-serif;
+        background-color: #051710;
+        color: white;
+        margin: 0;
+        overflow: hidden;
+        height: 100vh;
+      }
+
+      .orbitron {
+        font-family: "Nunito", system-ui, sans-serif;
+      }
+
+      canvas {
+        display: block;
+        background: radial-gradient(circle at center, #0a4a34 0%, #051710 100%);
+      }
+
+      .ui-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      .glass-card {
+        background: rgba(15, 51, 39, 0.7);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 1rem;
+        pointer-events: auto;
+      }
+
+      #start-screen,
+      #game-over {
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 23, 16, 0.9);
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+      }
+
+      .btn-restart {
+        background: #4fd69c;
+        color: #051710;
+        padding: 1rem 2rem;
+        border-radius: 0.5rem;
+        font-weight: bold;
+        margin-top: 2rem;
+        transition: transform 0.2s;
+        pointer-events: auto;
+      }
+
+      .btn-restart:hover {
+        transform: scale(1.1);
+      }
+      #start-screen { display: flex; text-align: center; padding: 24px; }
+      #game-over { text-align: center; padding: 24px; }
+      #feedback { transition: opacity 0.3s; }
+      canvas { touch-action: none; }
+    </style>
+  </head>
+  <body>
+    <div class="ui-overlay p-6 flex flex-col gap-4">
+      <div class="flex justify-between items-start">
+        <div class="flex gap-4">
+          <div class="glass-card px-4 py-2">
+            <span
+              class="text-[10px] uppercase tracking-widest text-slate-400 block"
+              >Puan</span
+            >
+            <span id="score" class="orbitron text-xl font-bold text-yellow-400"
+              >0</span
+            >
+          </div>
+          <div class="glass-card px-4 py-2">
+            <span
+              class="text-[10px] uppercase tracking-widest text-slate-400 block"
+              >Can</span
+            >
+            <span id="lives" class="orbitron text-xl font-bold text-red-400"
+              >3</span
+            >
+          </div>
+        </div>
+        <div class="glass-card p-4 text-center min-w-[150px]">
+          <span
+            class="text-[10px] uppercase tracking-widest text-slate-400 block mb-1"
+            >HEDEF KÖK</span
+          >
+          <div
+            id="root-display"
+            class="orbitron text-3xl font-bold text-cyan-400"
+          >
+            &radic;54
+          </div>
+        </div>
+      </div>
+      <div
+        class="text-[10px] uppercase tracking-widest text-slate-500 text-right orbitron"
+      >
+        <span class="mm-hint-keys">WASD/OK: Hareket | BOŞLUK ya da tıklama: Ateş</span>
+        <span class="mm-hint-touch">Dokun: o yöne git ve ateş et</span>
+      </div>
+      <div id="feedback" class="self-center glass-card px-4 py-2 text-sm font-bold opacity-0"></div>
+    </div>
+
+    <div id="start-screen">
+      <h1 class="orbitron text-4xl md:text-6xl font-black text-cyan-400 mb-4">KÖK TAHMİN USTASI</h1>
+      <p class="text-slate-300 max-w-md leading-relaxed">
+        Sağ üstteki köklü sayıya <b class="text-white">en yakın tam sayıyı</b> taşıyan meteoru vur.
+        Yanlış meteoru vurursan ya da doğru meteoru kaçırırsan bir can gider.
+      </p>
+      <p class="text-slate-500 text-sm mt-4">
+        <span class="mm-hint-keys">WASD ya da ok tuşlarıyla hareket et, boşluk tuşuyla ya da tıklayarak ateş et.</span>
+        <span class="mm-hint-touch">Ekrana dokun: gemi o yöne döner, ilerler ve ateş eder.</span>
+      </p>
+      <button onclick="restartGame()" class="btn-restart orbitron">BAŞLA</button>
+      <a class="mm-back-link" href="../oyunlar.html">← Tüm oyunlar</a>
+    </div>
+
+    <div id="game-over">
+      <h2 class="orbitron text-5xl font-bold text-red-500 mb-4">
+        GÖREV BAŞARISIZ
+      </h2>
+      <p class="text-slate-400">Matematiksel meteorlar savunmayı aştı.</p>
+      <div class="text-3xl orbitron mt-4">
+        PUAN: <span id="final-score">0</span>
+      </div>
+      <button onclick="restartGame()" class="btn-restart orbitron">
+        YENİDEN BAŞLAT
+      </button>
+      <a class="mm-back-link" href="../oyunlar.html">← Tüm oyunlar</a>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <script>
+      const canvas = document.getElementById("gameCanvas");
+      const ctx = canvas.getContext("2d");
+      const scoreEl = document.getElementById("score");
+      const livesEl = document.getElementById("lives");
+      const rootDisplayEl = document.getElementById("root-display");
+      const gameOverEl = document.getElementById("game-over");
+      const finalScoreEl = document.getElementById("final-score");
+
+      let width, height;
+      let score = 0;
+      let lives = 3;
+      let gameActive = false;
+      let currentRoot = 0;
+      let closestInt = 0;
+      let fireCooldown = 0;
+      const pointer = { down: false, x: 0, y: 0 };
+
+      const ship = {
+        x: 0,
+        y: 0,
+        w: 40,
+        h: 50,
+        vx: 0,
+        vy: 0,
+        angle: 0,
+        acceleration: 0.4,
+        friction: 0.96,
+        maxSpeed: 8,
+      };
+
+      const keys = {};
+      const projectiles = [];
+      const asteroids = [];
+      const particles = [];
+      const stars = [];
+
+      // Ses Sistemi
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      function playSound(freq, type, duration, vol = 0.1) {
+        try {
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {}
+      }
+
+      let feedbackTimer = 0;
+      function feedback(msg, good) {
+        const el = document.getElementById("feedback");
+        el.innerText = msg;
+        el.style.color = good ? "#4fd69c" : "#fca5a5";
+        el.style.opacity = "1";
+        clearTimeout(feedbackTimer);
+        feedbackTimer = setTimeout(() => (el.style.opacity = "0"), 2200);
+      }
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        if (ship.x === 0) {
+          ship.x = width / 2;
+          ship.y = height / 2;
+        }
+      }
+
+      function initStars() {
+        stars.length = 0;
+        for (let i = 0; i < 200; i++) {
+          stars.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            size: Math.random() * 2,
+            speed: Math.random() * 0.5 + 0.1,
+          });
+        }
+      }
+
+      const fmt = (v) => v.toFixed(2).replace(".", ",");
+
+      function generateTarget() {
+        do {
+          currentRoot = Math.floor(Math.random() * 120) + 2;
+        } while (Math.sqrt(currentRoot) % 1 === 0);
+
+        const rootVal = Math.sqrt(currentRoot);
+        const lower = Math.floor(rootVal);
+        const upper = lower + 1;
+        closestInt = rootVal - lower < upper - rootVal ? lower : upper;
+
+        rootDisplayEl.innerText = `√${currentRoot}`;
+        spawnWave();
+      }
+
+      function spawnWave() {
+        asteroids.length = 0;
+        // Çeldiriciler doğru cevabın yakınındaki tam sayılardır (öteki komşu dahil)
+        const near = [closestInt - 2, closestInt - 1, closestInt + 1, closestInt + 2].filter((n) => n >= 1);
+        const options = [closestInt];
+        while (options.length < 4 && near.length) {
+          options.push(near.splice(Math.floor(Math.random() * near.length), 1)[0]);
+        }
+        while (options.length < 4) options.push(closestInt + options.length + 1);
+        options.sort(() => Math.random() - 0.5);
+
+        const pad = 60;
+        options.forEach((val) => {
+          const side = Math.floor(Math.random() * 4);
+          let ax, ay;
+          if (side === 0) { ax = Math.random() * width; ay = -50; }
+          else if (side === 1) { ax = Math.random() * width; ay = height + 50; }
+          else if (side === 2) { ax = -50; ay = Math.random() * height; }
+          else { ax = width + 50; ay = Math.random() * height; }
+          // Ekranın içindeki rastgele bir noktaya doğru uçar, böylece her meteor ekrandan geçer
+          const tx = pad + Math.random() * (width - pad * 2);
+          const ty = pad + Math.random() * (height - pad * 2);
+          const speed = 1.1 + Math.min(1.6, score / 150);
+          const d = Math.hypot(tx - ax, ty - ay) || 1;
+          const shape = [];
+          for (let j = 0; j < 10; j++) shape.push(0.82 + Math.random() * 0.18);
+          asteroids.push({
+            x: ax,
+            y: ay,
+            vx: ((tx - ax) / d) * speed,
+            vy: ((ty - ay) / d) * speed,
+            val,
+            radius: 35 + Math.random() * 15,
+            rot: 0,
+            rotSpeed: (Math.random() - 0.5) * 0.04,
+            shape,
+          });
+        });
+      }
+
+      function createExplosion(x, y, color) {
+        for (let i = 0; i < 20; i++) {
+          particles.push({
+            x,
+            y,
+            vx: (Math.random() - 0.5) * 8,
+            vy: (Math.random() - 0.5) * 8,
+            life: 1.0,
+            color: color,
+            size: Math.random() * 3 + 1,
+          });
+        }
+      }
+
+      function fire() {
+        if (projectiles.length >= 5 || fireCooldown > 0) return;
+        fireCooldown = 10;
+        projectiles.push({
+          x: ship.x + Math.sin(ship.angle) * 20,
+          y: ship.y - Math.cos(ship.angle) * 20,
+          vx: Math.sin(ship.angle) * 12 + ship.vx * 0.5,
+          vy: -Math.cos(ship.angle) * 12 + ship.vy * 0.5,
+          life: 60,
+        });
+        playSound(550, "triangle", 0.1, 0.05);
+      }
+
+      function loseLife(msg) {
+        lives--;
+        livesEl.innerText = lives;
+        feedback(msg, false);
+        if (lives <= 0) endGame();
+      }
+
+      function explain() {
+        return `√${currentRoot} ≈ ${fmt(Math.sqrt(currentRoot))}, en yakın tam sayı ${closestInt}.`;
+      }
+
+      function update() {
+        if (!gameActive) return;
+        if (fireCooldown > 0) fireCooldown--;
+
+        stars.forEach((s) => {
+          s.y += s.speed;
+          if (s.y > height) s.y = 0;
+        });
+
+        if (keys["KeyW"] || keys["ArrowUp"]) ship.vy -= ship.acceleration;
+        if (keys["KeyS"] || keys["ArrowDown"]) ship.vy += ship.acceleration;
+        if (keys["KeyA"] || keys["ArrowLeft"]) ship.vx -= ship.acceleration;
+        if (keys["KeyD"] || keys["ArrowRight"]) ship.vx += ship.acceleration;
+
+        // Dokunarak ya da fareyle basılı tutunca gemi o noktaya doğru ilerler
+        if (pointer.down) {
+          const dx = pointer.x - ship.x;
+          const dy = pointer.y - ship.y;
+          const d = Math.hypot(dx, dy);
+          if (d > 40) {
+            ship.vx += (dx / d) * ship.acceleration;
+            ship.vy += (dy / d) * ship.acceleration;
+          }
+          ship.angle = Math.atan2(dy, dx) + Math.PI / 2;
+        }
+
+        ship.vx *= ship.friction;
+        ship.vy *= ship.friction;
+
+        const currentSpeed = Math.hypot(ship.vx, ship.vy);
+        if (currentSpeed > ship.maxSpeed) {
+          ship.vx = (ship.vx / currentSpeed) * ship.maxSpeed;
+          ship.vy = (ship.vy / currentSpeed) * ship.maxSpeed;
+        }
+
+        ship.x += ship.vx;
+        ship.y += ship.vy;
+
+        if (!pointer.down && currentSpeed > 0.5) {
+          ship.angle = Math.atan2(ship.vy, ship.vx) + Math.PI / 2;
+        }
+
+        if (ship.x < 25) { ship.x = 25; ship.vx *= -0.5; }
+        if (ship.x > width - 25) { ship.x = width - 25; ship.vx *= -0.5; }
+        if (ship.y < 25) { ship.y = 25; ship.vy *= -0.5; }
+        if (ship.y > height - 25) { ship.y = height - 25; ship.vy *= -0.5; }
+
+        if (keys["Space"]) {
+          fire();
+          keys["Space"] = false;
+        }
+
+        for (let i = projectiles.length - 1; i >= 0; i--) {
+          const p = projectiles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life--;
+          if (p.life < 0 || p.x < 0 || p.x > width || p.y < 0 || p.y > height) {
+            projectiles.splice(i, 1);
+          }
+        }
+
+        // Meteorlar: çarpışmalar önce toplanır, dizi döngü bitince değiştirilir
+        let newWave = false;
+        for (let i = asteroids.length - 1; i >= 0 && !newWave; i--) {
+          const a = asteroids[i];
+          a.x += a.vx;
+          a.y += a.vy;
+          a.rot += a.rotSpeed;
+
+          if (a.x < -250 || a.x > width + 250 || a.y < -250 || a.y > height + 250) {
+            asteroids.splice(i, 1);
+            if (a.val === closestInt) {
+              loseLife("Doğru meteoru kaçırdın. " + explain());
+              newWave = true;
+            }
+            continue;
+          }
+
+          let hit = -1;
+          for (let pi = projectiles.length - 1; pi >= 0; pi--) {
+            const proj = projectiles[pi];
+            if (Math.hypot(proj.x - a.x, proj.y - a.y) < a.radius) {
+              hit = pi;
+              break;
+            }
+          }
+          if (hit >= 0) {
+            projectiles.splice(hit, 1);
+            asteroids.splice(i, 1);
+            if (a.val === closestInt) {
+              score += 10;
+              scoreEl.innerText = score;
+              createExplosion(a.x, a.y, "#4fd69c");
+              playSound(880, "sine", 0.2);
+              feedback("Doğru! " + explain(), true);
+              newWave = true;
+            } else {
+              createExplosion(a.x, a.y, "#ef4444");
+              playSound(150, "sawtooth", 0.3);
+              loseLife(`${a.val} değil. ` + explain());
+            }
+            continue;
+          }
+
+          if (Math.hypot(ship.x - a.x, ship.y - a.y) < a.radius + 15) {
+            asteroids.splice(i, 1);
+            createExplosion(ship.x, ship.y, "#f4b41a");
+            playSound(100, "square", 0.4);
+            loseLife("Meteora çarptın!");
+            if (a.val === closestInt) newWave = true;
+          }
+        }
+        if (!gameActive) return;
+        if (newWave || asteroids.length === 0) generateTarget();
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life -= 0.03;
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        ctx.fillStyle = "white";
+        stars.forEach((s) => {
+          ctx.globalAlpha = s.size / 2;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+
+        asteroids.forEach((a) => {
+          ctx.save();
+          ctx.translate(a.x, a.y);
+          ctx.rotate(a.rot);
+          ctx.fillStyle = "#0f3327";
+          ctx.strokeStyle = "#1a4635";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          const segments = a.shape.length;
+          for (let j = 0; j < segments; j++) {
+            const angle = ((Math.PI * 2) / segments) * j;
+            const r = a.radius * a.shape[j];
+            const x = Math.cos(angle) * r;
+            const y = Math.sin(angle) * r;
+            if (j === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = "white";
+          ctx.font = "900 24px Nunito, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(a.val, a.x, a.y);
+        });
+
+        ctx.fillStyle = "#4fd69c";
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = "#4fd69c";
+        projectiles.forEach((p) => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.shadowBlur = 0;
+
+        particles.forEach((p) => {
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+
+        ctx.save();
+        ctx.translate(ship.x, ship.y);
+        ctx.rotate(ship.angle);
+
+        const currentSpeed = Math.hypot(ship.vx, ship.vy);
+        if (currentSpeed > 1) {
+          ctx.fillStyle = "#f4b41a";
+          ctx.shadowBlur = 15;
+          ctx.shadowColor = "#f4b41a";
+          ctx.beginPath();
+          ctx.moveTo(-10, 20);
+          ctx.lineTo(0, 40 + Math.random() * 15);
+          ctx.lineTo(10, 20);
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+
+        ctx.fillStyle = "#f3f8f5";
+        ctx.beginPath();
+        ctx.moveTo(0, -25);
+        ctx.lineTo(20, 20);
+        ctx.lineTo(-20, 20);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#c6dbd0";
+        ctx.fillRect(-22, 10, 10, 8);
+        ctx.fillRect(12, 10, 10, 8);
+
+        ctx.fillStyle = "#86e5bb";
+        ctx.beginPath();
+        ctx.ellipse(0, -5, 8, 12, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      const loop = window.MM ? MM.loop(update, draw) : null;
+      function legacyFrame() {
+        update();
+        draw();
+        if (gameActive) requestAnimationFrame(legacyFrame);
+      }
+
+      function endGame() {
+        gameActive = false;
+        if (loop) loop.stop();
+        if (window.MM) MM.setPlaying(false);
+        pointer.down = false;
+        gameOverEl.style.display = "flex";
+        finalScoreEl.innerText = score;
+      }
+
+      function restartGame() {
+        score = 0;
+        lives = 3;
+        gameActive = true;
+        scoreEl.innerText = score;
+        livesEl.innerText = lives;
+        document.getElementById("start-screen").style.display = "none";
+        gameOverEl.style.display = "none";
+        asteroids.length = 0;
+        projectiles.length = 0;
+        particles.length = 0;
+        ship.x = width / 2;
+        ship.y = height / 2;
+        ship.vx = 0;
+        ship.vy = 0;
+        ship.angle = 0;
+        if (window.MM) MM.setPlaying(true);
+        generateTarget();
+        if (loop) loop.start();
+        else legacyFrame();
+      }
+
+      window.addEventListener("keydown", (e) => {
+        keys[e.code] = true;
+        if (gameActive && ["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code))
+          e.preventDefault();
+      });
+      window.addEventListener("keyup", (e) => (keys[e.code] = false));
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (!gameActive) return;
+        e.preventDefault();
+        pointer.down = true;
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        ship.angle = Math.atan2(pointer.y - ship.y, pointer.x - ship.x) + Math.PI / 2;
+        fire();
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+      });
+      ["pointerup", "pointercancel", "pointerleave"].forEach((t) =>
+        canvas.addEventListener(t, () => (pointer.down = false)),
+      );
+
+      resize();
+      initStars();
+      draw();
+
+      window.addEventListener("resize", () => {
+        resize();
+        initStars();
+        if (!gameActive) draw();
+      });
+    </script>
+  </body>
+</html>

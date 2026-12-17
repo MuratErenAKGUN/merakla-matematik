@@ -1,0 +1,139 @@
+/* Merakla Matematik · oyunların ortak görünümü */
+:root {
+  --mm-bg: #051710;
+  --mm-panel: #0a261c;
+  --mm-line: #1a4635;
+  --mm-mint: #4fd69c;
+  --mm-gold: #f4b41a;
+  --mm-text: #f3f8f5;
+}
+html,
+body {
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  background-color: var(--mm-bg);
+  color: var(--mm-text);
+}
+.orbitron {
+  font-family: "Nunito", sans-serif !important;
+  font-weight: 900 !important;
+  letter-spacing: 0 !important;
+}
+
+/* Oyunlara dön düğmesi */
+.mm-home {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 16px 0 12px;
+  border-radius: 999px;
+  background: rgba(10, 38, 28, 0.82);
+  border: 1px solid rgba(244, 180, 26, 0.35);
+  color: #fdf1d2;
+  font: 800 14px/1 "Nunito", sans-serif;
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.6);
+  transition: background 0.2s, transform 0.15s;
+}
+.mm-home:hover {
+  background: rgba(15, 51, 39, 0.95);
+  transform: translateY(-1px);
+}
+.mm-home svg {
+  width: 18px;
+  height: 18px;
+}
+.mm-home img {
+  width: 26px;
+  height: auto;
+}
+.mm-playing .mm-home {
+  opacity: 0.55;
+}
+.mm-playing .mm-home:hover {
+  opacity: 1;
+}
+
+/* Başlangıç/bitiş ekranlarındaki ikincil bağlantı */
+.mm-back-link {
+  display: inline-block;
+  margin-top: 22px;
+  color: #c6dbd0;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(198, 219, 208, 0.4);
+}
+.mm-back-link:hover {
+  color: #fff;
+}
+
+/* Dokunmatik kontroller */
+.mm-pad {
+  position: fixed;
+  bottom: 16px;
+  z-index: 55;
+  display: none;
+  gap: 12px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+.mm-pad.left {
+  left: 16px;
+  bottom: 68px;
+}
+.mm-pad.right {
+  right: 16px;
+}
+.mm-pad button {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 2px solid rgba(244, 180, 26, 0.5);
+  background: rgba(10, 38, 28, 0.75);
+  color: #fdf1d2;
+  font: 900 26px/1 "Nunito", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.mm-pad button.is-down {
+  background: rgba(244, 180, 26, 0.9);
+  color: #051710;
+}
+.mm-touch .mm-pad {
+  display: flex;
+}
+.mm-hint-touch {
+  display: none;
+}
+.mm-touch .mm-hint-touch {
+  display: inline;
+}
+.mm-touch .mm-hint-keys {
+  display: none;
+}
+
+/* Ortak sonuç kartı */
+.mm-result {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  font-size: 40px;
+  margin: 8px 0 4px;
+}
+.mm-result .off {
+  filter: grayscale(1);
+  opacity: 0.25;
+}

@@ -1,340 +1,219 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" class="no-js">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Merakla Matematik | İlim Sindirilir</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Merakla Matematik | LGS ve TYT Matematik Özel Ders</title>
+    <meta name="description" content="Murat Eren Akgün ile LGS ve TYT matematik özel dersi. Eğitici matematik oyunları, çıkmış sorular, ders notları ve pomodoro sayacı." />
+    <meta name="theme-color" content="#0a4a34" />
+    <link rel="canonical" href="https://muraterenakgun.github.io/merakla-matematik/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:site_name" content="Merakla Matematik" />
+    <meta property="og:title" content="Merakla Matematik | LGS ve TYT Matematik Özel Ders" />
+    <meta property="og:description" content="Murat Eren Akgün ile LGS ve TYT matematik özel dersi. Eğitici matematik oyunları, çıkmış sorular, ders notları ve pomodoro sayacı." />
+    <meta property="og:url" content="https://muraterenakgun.github.io/merakla-matematik/" />
+    <meta property="og:image" content="https://muraterenakgun.github.io/merakla-matematik/assets/img/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&amp;family=Inter:wght@400;500;600;700&amp;display=swap"
     />
-    <style>
-      @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600;700&display=swap");
-      :root {
-        --dark-green: #0a4a34;
-        --mustard-yellow: #f4b41a;
-        --off-white: #ffffff;
-      }
-      body {
-        font-family: "Inter", sans-serif;
-        scroll-behavior: smooth;
-        background-color: var(--off-white);
-        overflow-x: hidden;
-      }
-      h1,
-      h2,
-      h3,
-      .playfair {
-        font-family: "Playfair Display", serif;
-      }
-
-      /* Üst Menü Yeşil Çizgi Efekti */
-      .nav-link {
-        position: relative;
-        transition: color 0.3s ease;
-        cursor: pointer;
-        font-size: 15px;
-        white-space: nowrap;
-      }
-      .nav-link::after {
-        content: "";
-        position: absolute;
-        width: 0;
-        height: 3px;
-        left: 0;
-        bottom: -5px;
-        background-color: var(--dark-green);
-        transition: all 0.3s ease;
-      }
-      .nav-link:hover::after {
-        width: 100%;
-      }
-
-      /* Matematik Sembollü Hero Arka Planı */
-      .hero-bg {
-        background: linear-gradient(135deg, #0a4a34 0%, #064e3b 100%);
-        position: relative;
-        overflow: hidden;
-      }
-      .math-pattern {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        opacity: 0.1;
-        pointer-events: none;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-around;
-        align-items: center;
-        font-size: 4rem;
-        color: white;
-        font-family: serif;
-      }
-
-      .section-card {
-        transition: all 0.4s ease;
-        border: 1px solid rgba(10, 74, 52, 0.1);
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: flex-start;
-      }
-      .section-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 20px 30px -10px rgba(10, 74, 52, 0.15);
-        border-color: var(--mustard-yellow);
-      }
-
-      /* Video Wrapper */
-      .video-wrapper {
-        position: relative;
-        padding-bottom: 56.25%;
-        height: 0;
-        overflow: hidden;
-        border-radius: 2rem;
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
-      }
-      .video-wrapper iframe {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-      }
-
-      /* Sosyal Medya Butonları */
-      .floating-social {
-        position: fixed;
-        right: 25px;
-        bottom: 25px;
-        display: flex;
-        flex-direction: column;
-        gap: 15px;
-        z-index: 100;
-      }
-      .social-circle {
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        transition: all 0.3s ease;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-      }
-      .social-circle:hover {
-        transform: scale(1.15);
-      }
-      .insta-color {
-        background: linear-gradient(
-          45deg,
-          #f09433,
-          #e6683c,
-          #dc2743,
-          #cc2366,
-          #bc1888
-        );
-      }
-      .yt-color {
-        background: #ff0000;
-      }
-    </style>
+    <link rel="stylesheet" href="assets/css/site.css" />
   </head>
-  <body class="text-gray-900">
-    <div class="floating-social">
-      <a
-        href="https://www.youtube.com/@MeraklaMatematik"
-        target="_blank"
-        class="social-circle yt-color"
-        title="YouTube"
-      >
-        <i class="fab fa-youtube text-xl"></i>
-      </a>
-      <a
-        href="https://www.instagram.com/meraklamatematik/"
-        target="_blank"
-        class="social-circle insta-color"
-        title="Instagram"
-      >
-        <i class="fab fa-instagram text-xl"></i>
-      </a>
-    </div>
+  <body>
+    <a class="skip-link" href="#icerik">İçeriğe geç</a>
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="index.html" aria-label="Merakla Matematik ana sayfa">
+          <img src="assets/img/logo.webp" alt="" width="65" height="50" />
+          <span class="brand-text"><strong>Merakla Matematik</strong><span>Murat Eren Akgün</span></span>
+        </a>
+        <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menüyü aç">
+          <svg aria-hidden="true"><use href="assets/img/icons.svg#i-menu"/></svg>
+        </button>
+        <nav class="main-nav" id="main-nav" aria-label="Ana menü">
+          <a href="index.html" aria-current="page">Ana Sayfa</a>
+          <a href="ben-kimim.html">Ben Kimim</a>
+          <a href="oyunlar.html">Oyunlar</a>
+          <a href="cikmis-sorular.html">Çıkmış Sorular</a>
+          <a href="ders-notlari.html">Dersler & Notlar</a>
+          <a href="pomodoro.html">Pomodoro</a>
+          <a class="btn btn-primary btn-sm" href="https://ig.me/m/meraklamatematik" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-message"/></svg> Özel ders</a>
+        </nav>
+      </div>
+    </header>
 
-    <nav
-      class="fixed top-0 w-full bg-white border-b border-gray-100 shadow-sm z-50"
-    >
-      <div class="max-w-7xl mx-auto px-4">
-        <div class="flex items-center h-32 lg:h-40">
-          <div class="flex-shrink-0 cursor-pointer">
-            <a href="merakla.html">
-              <img
-                src="MERAKLA%20MATEMATIK.jpg"
-                alt="Logo"
-                class="h-28 lg:h-36 w-auto object-contain transition-transform hover:scale-105"
-              />
-            </a>
+    <main id="icerik">
+      <section class="hero">
+        <div class="math-deco" aria-hidden="true">
+          <span style="left:4%;top:8%">∑</span><span style="left:46%;top:2%">π</span>
+          <span style="left:88%;top:60%">√</span><span style="left:30%;top:78%">∞</span>
+        </div>
+        <div class="container hero-grid">
+          <div data-reveal>
+            <span class="eyebrow">Birebir özel ders · LGS · TYT</span>
+            <h1>Matematiği ezberleme, <em>anlayarak</em> öğren.</h1>
+            <p class="lead">Ben Murat Eren Akgün. 2022'den beri matematik özel dersi veriyorum. Konuları sindirerek öğrenmen için sana özel bir plan hazırlıyor, oyunlar ve notlarla pekiştiriyoruz.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://ig.me/m/meraklamatematik" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-instagram"/></svg> Özel ders için yaz</a>
+              <a class="btn btn-ghost" href="oyunlar.html"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-game"/></svg> Oyunları dene</a>
+            </div>
+            <ul class="hero-facts">
+              <li><svg aria-hidden="true"><use href="assets/img/icons.svg#i-cap"/></svg> GTÜ Matematik Bölümü</li>
+              <li><svg aria-hidden="true"><use href="assets/img/icons.svg#i-check"/></svg> Kişiye özel ders planı</li>
+              <li><svg aria-hidden="true"><use href="assets/img/icons.svg#i-game"/></svg> 9 eğitici matematik oyunu</li>
+            </ul>
           </div>
-          <div class="flex-1 flex justify-center">
-            <div class="hidden lg:flex gap-10 items-center">
-              <a
-                href="ben-kimim.html"
-                class="nav-link text-[#0a4a34] font-bold uppercase tracking-wider"
-                >Ben Kimim</a
-              >
-              <a
-                href="oyunlar.html"
-                class="nav-link text-[#0a4a34] font-bold uppercase tracking-wider"
-                >Oyunlarımız</a
-              >
-              <a
-                href="cikmis-sorular.html"
-                class="nav-link text-[#0a4a34] font-bold uppercase tracking-wider"
-                >Çıkmış Sorular</a
-              >
-              <a
-                href="ders-notlari.html"
-                class="nav-link text-[#0a4a34] font-bold uppercase tracking-wider"
-                >Dersler & Notlar</a
-              >
-              <a
-                href="pomodoro.html"
-                class="nav-link text-[#0a4a34] font-bold uppercase tracking-wider flex items-center gap-2"
-              >
-                <i class="fas fa-stopwatch text-[#f4b41a]"></i> Pomodoro
-              </a>
+          <div class="hero-visual" data-reveal>
+            <div class="portrait">
+              <img src="assets/img/murat-eren-akgun.webp" alt="Murat Eren Akgün" width="900" height="1125" fetchpriority="high" />
+            </div>
+            <div class="badge-card"><span class="dot"></span> Yeni öğrenci kabul ediyorum</div>
+            <div class="quote-card">
+              <p>“İlim bir gıda gibidir, <span>sindirilmesi gerekir.</span>”</p>
             </div>
           </div>
         </div>
-      </div>
-    </nav>
-
-    <main>
-      <section class="hero-bg pt-64 pb-48 px-4 text-center text-white">
-        <div class="math-pattern">
-          <span>&sum;</span> <span>&pi;</span> <span>&radic;x</span>
-          <span>&infin;</span> <span>&Delta;</span> <span>&int;</span>
-          <span>&Omega;</span> <span>&ne;</span> <span>&approx;</span>
-          <span>&theta;</span>
-        </div>
-        <h1
-          class="text-5xl md:text-7xl font-bold playfair italic relative z-10"
-        >
-          İlim bir gıda gibidir, <br />
-          <span class="text-[#f4b41a]">sindirilmesi gerekir.</span>
-        </h1>
       </section>
 
-      <section class="max-w-5xl mx-auto px-4 -mt-24 relative z-30">
-        <div class="video-wrapper">
-          <iframe
-            src="https://www.youtube.com/embed/ByzjZKzkg2A"
-            title="Merakla Matematik Tanıtım"
-            frameborder="0"
-            allow="
-              accelerometer;
-              autoplay;
-              clipboard-write;
-              encrypted-media;
-              gyroscope;
-              picture-in-picture;
-            "
-            allowfullscreen
-          >
-          </iframe>
+      <section class="section" style="padding-top:24px">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">Sitede neler var</span>
+            <h2>Dersin dışında da yanındayım</h2>
+            <p>Özel derslerde öğrendiklerini pekiştirmen için ücretsiz araçlar hazırladım.</p>
+          </div>
+          <div class="grid grid-4">
+            <a class="card" href="oyunlar.html" data-reveal>
+              <div class="icon-tile"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-game"/></svg></div>
+              <h3>Oyunlar</h3>
+              <p>Çarpanlar, üslü ve kareköklü ifadeler için hız ve mantık oyunları.</p>
+              <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+            </a>
+            <a class="card" href="cikmis-sorular.html" data-reveal>
+              <div class="icon-tile gold"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-file"/></svg></div>
+              <h3>Çıkmış Sorular</h3>
+              <p>LGS ve YKS sınavlarının geçmiş yıllara ait kitapçıkları.</p>
+              <span class="card-link">Arşive git <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+            </a>
+            <a class="card" href="ders-notlari.html" data-reveal>
+              <div class="icon-tile"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-book"/></svg></div>
+              <h3>Dersler &amp; Notlar</h3>
+              <p>Konu anlatım videoları ve ünite ünite ders notları.</p>
+              <span class="card-link">İncele <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+            </a>
+            <a class="card" href="pomodoro.html" data-reveal>
+              <div class="icon-tile gold"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-timer"/></svg></div>
+              <h3>Pomodoro</h3>
+              <p>25 dakika odak, 5 dakika mola. Çalışma süreni verimli kullan.</p>
+              <span class="card-link">Başlat <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+            </a>
+          </div>
         </div>
       </section>
 
-      <div
-        class="max-w-7xl mx-auto px-4 py-20 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6"
-      >
-        <a
-          href="ben-kimim.html"
-          class="section-card bg-white p-8 rounded-3xl text-center shadow-lg"
-        >
-          <div
-            class="w-14 h-14 bg-green-50 text-[#0a4a34] rounded-2xl flex items-center justify-center mb-4 border-b-4 border-[#f4b41a]"
-          >
-            <i class="fas fa-user-graduate text-2xl"></i>
+      <section class="section" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+        <div class="container">
+          <div class="section-head center" data-reveal>
+            <span class="eyebrow">Özel ders</span>
+            <h2>Nasıl başlıyoruz?</h2>
+            <p>Üç adımda sana uygun bir çalışma düzeni kuruyoruz.</p>
           </div>
-          <h3 class="font-bold text-[#0a4a34] mb-2">Ben Kimim?</h3>
-          <p class="text-gray-500 text-[11px] leading-relaxed">
-            Eğitim yolculuğum, vizyonum ve Merakla Matematik'in hikayesi.
-          </p>
-        </a>
+          <div class="grid grid-3 steps">
+            <div class="card step" data-reveal>
+              <h3>Instagram'dan yaz</h3>
+              <p>Sınıfını, hedeflediğin sınavı ve zorlandığın konuları bir mesajla anlat.</p>
+            </div>
+            <div class="card step" data-reveal>
+              <h3>Seviyeni birlikte görelim</h3>
+              <p>Nerede olduğunu ve nereye gitmek istediğini konuşup eksikleri belirleyelim.</p>
+            </div>
+            <div class="card step" data-reveal>
+              <h3>Sana özel planla çalışalım</h3>
+              <p>Birebir derslerle ilerleyelim, aradaki günlerde oyun ve notlarla pekiştir.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        <a
-          href="oyunlar.html"
-          class="section-card bg-white p-8 rounded-3xl text-center shadow-lg"
-        >
-          <div
-            class="w-14 h-14 bg-green-50 text-[#0a4a34] rounded-2xl flex items-center justify-center mb-4 border-b-4 border-[#f4b41a]"
-          >
-            <i class="fas fa-brain text-2xl"></i>
+      <section class="section">
+        <div class="container">
+          <div class="section-head center" data-reveal>
+            <span class="eyebrow">Tanıtım</span>
+            <h2>Merakla Matematik'i tanı</h2>
           </div>
-          <h3 class="font-bold text-[#0a4a34] mb-2">Oyunlar</h3>
-          <p class="text-gray-500 text-[11px] leading-relaxed">
-            Matematiği eğlenerek keşfedin. Mantık ve hız odaklı interaktif
-            içerikler.
-          </p>
-        </a>
+          <div class="video-frame" data-reveal style="max-width:960px;margin:0 auto">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/ByzjZKzkg2A?rel=0"
+              title="Merakla Matematik tanıtım videosu"
+              loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </section>
 
-        <a
-          href="cikmis-sorular.html"
-          class="section-card bg-white p-8 rounded-3xl text-center shadow-lg"
-        >
-          <div
-            class="w-14 h-14 bg-green-50 text-[#0a4a34] rounded-2xl flex items-center justify-center mb-4 border-b-4 border-[#f4b41a]"
-          >
-            <i class="fas fa-pen-nib text-2xl"></i>
+      <section class="section band" data-hide-mobile-cta>
+        <div class="band-pattern"></div>
+        <div class="container cta-box">
+          <div>
+            <span class="eyebrow">Özel ders</span>
+            <h2>Birlikte çalışmaya başlayalım</h2>
+            <p>Instagram'dan bana sınıfını ve hedefini yaz. Sana uygun ders planını birlikte konuşalım.</p>
           </div>
-          <h3 class="font-bold text-[#0a4a34] mb-2">Çıkmış Sorular</h3>
-          <p class="text-gray-500 text-[11px] leading-relaxed">
-            LGS ve YKS maratonunda karşımıza çıkan sorular
-          </p>
-        </a>
-
-        <a
-          href="ders-notlari.html"
-          class="section-card bg-white p-8 rounded-3xl text-center shadow-lg"
-        >
-          <div
-            class="w-14 h-14 bg-green-50 text-[#0a4a34] rounded-2xl flex items-center justify-center mb-4 border-b-4 border-[#f4b41a]"
-          >
-            <i class="fas fa-book text-2xl"></i>
+          <div>
+            <a class="btn btn-primary" href="https://ig.me/m/meraklamatematik" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-instagram"/></svg> Instagram'dan yaz</a>
           </div>
-          <h3 class="font-bold text-[#0a4a34] mb-2">Dersler</h3>
-          <p class="text-gray-500 text-[11px] leading-relaxed">
-            Konu anlatımları, özel ders notları ve ilmi sindirmenizi sağlayacak
-            dökümanlar.
-          </p>
-        </a>
-
-        <a
-          href="pomodoro.html"
-          class="section-card bg-white p-8 rounded-3xl text-center shadow-lg"
-        >
-          <div
-            class="w-14 h-14 bg-amber-50 text-[#f4b41a] rounded-2xl flex items-center justify-center mb-4 border-b-4 border-[#0a4a34]"
-          >
-            <i class="fas fa-stopwatch text-2xl"></i>
-          </div>
-          <h3 class="font-bold text-[#0a4a34] mb-2">Pomodoro</h3>
-          <p class="text-gray-500 text-[11px] leading-relaxed">
-            Odaklanma teknikleri ile çalışma sürenizi en verimli hale getirin.
-          </p>
-        </a>
-      </div>
+        </div>
+      </section>
     </main>
 
-    <footer class="bg-[#0a4a34] text-white/40 py-12 text-center">
-      <p class="text-xs tracking-[0.3em] uppercase">
-        © 2026 MERAKLA MATEMATİK | MURAT EREN AKGÜN
-      </p>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">
+              <img src="assets/img/logo.webp" alt="" width="68" height="52" loading="lazy" />
+              <strong>Merakla Matematik</strong>
+            </div>
+            <p>İlim bir gıda gibidir, sindirilmesi gerekir. LGS ve TYT matematiği için birebir özel ders, oyunlar ve notlar.</p>
+            <div class="socials">
+              <a href="https://www.instagram.com/meraklamatematik/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-instagram"/></svg></a>
+              <a href="https://www.youtube.com/@MeraklaMatematik" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-youtube"/></svg></a>
+            </div>
+          </div>
+          <div>
+            <h4>Site</h4>
+            <ul>
+              <li><a href="ben-kimim.html">Ben Kimim</a></li>
+              <li><a href="oyunlar.html">Oyunlar</a></li>
+              <li><a href="cikmis-sorular.html">Çıkmış Sorular</a></li>
+              <li><a href="ders-notlari.html">Dersler &amp; Notlar</a></li>
+              <li><a href="pomodoro.html">Pomodoro</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Özel ders</h4>
+            <ul>
+              <li><a href="https://ig.me/m/meraklamatematik" target="_blank" rel="noopener">Instagram'dan mesaj gönder</a></li>
+              <li><a href="https://www.youtube.com/@MeraklaMatematik" target="_blank" rel="noopener">YouTube kanalı</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span data-year>2026</span> Merakla Matematik · Murat Eren Akgün</span>
+          <span>Gebze Teknik Üniversitesi Matematik Bölümü</span>
+        </div>
+      </div>
     </footer>
+    <a class="btn btn-primary mobile-cta" href="https://ig.me/m/meraklamatematik" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-instagram"/></svg> Özel ders için Instagram'dan yaz</a>
+    <script src="assets/js/site.js" defer></script>
   </body>
 </html>
