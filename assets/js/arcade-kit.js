@@ -66,6 +66,7 @@
           .map(([l, v], k) => `<div class="qk-stat${k === 0 ? " gold" : ""}"><small>${l}</small><b>${v}</b></div>`)
           .join("");
         if (score > best()) localStorage.setItem(key, score);
+        try { const sk = "mm-stars-" + cfg.id; if (stars > +(localStorage.getItem(sk) || -1)) localStorage.setItem(sk, stars); } catch (e) {}
         showBest();
         $("#qk-end").hidden = false;
         $("#qk-again").focus({ preventScroll: true });

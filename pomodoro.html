@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Pomodoro Sayacı | Merakla Matematik</title>
     <meta name="description" content="Ders çalışırken odaklanman için ücretsiz pomodoro sayacı: 25 dakika çalışma, 5 dakika mola." />
-    <meta name="theme-color" content="#0a4a34" />
+    <meta name="theme-color" content="#06271c" />
     <link rel="canonical" href="https://muraterenakgun.github.io/merakla-matematik/pomodoro.html" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
@@ -17,12 +17,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="assets/img/favicon.png" />
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&amp;family=Inter:wght@400;500;600;700&amp;display=swap"
-    />
+    <link rel="preload" href="assets/fonts/luckiest-guy-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/luckiest-guy-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/site.css" />
   </head>
   <body>
@@ -50,15 +47,14 @@
 
     <main id="icerik">
       <section class="page-hero" style="text-align:center;padding-bottom:24px">
-        <div class="container" data-reveal>
-          <span class="eyebrow">Odaklan</span>
+        <div class="container">
           <h1>Pomodoro</h1>
           <p class="lead" style="margin:0 auto">25 dakika odaklan, 5 dakika dinlen. Dört turdan sonra uzun bir mola ver.</p>
         </div>
       </section>
       <section class="section" style="padding-top:16px">
         <div class="container">
-          <div class="pomo" data-reveal>
+          <div class="pomo">
             <div class="segmented" role="group" aria-label="Süre türü">
               <button type="button" data-mode="calisma" aria-pressed="true">Çalışma</button>
               <button type="button" data-mode="kisa" aria-pressed="false">Kısa mola</button>

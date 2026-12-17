@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Dersler ve Notlar | Merakla Matematik</title>
     <meta name="description" content="8. sınıf LGS matematiğinin 12 ünitesi için çözümlü ders notları ve konu anlatım videoları." />
-    <meta name="theme-color" content="#0a4a34" />
+    <meta name="theme-color" content="#06271c" />
     <link rel="canonical" href="https://muraterenakgun.github.io/merakla-matematik/ders-notlari.html" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
@@ -17,12 +17,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="assets/img/favicon.png" />
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&amp;family=Inter:wght@400;500;600;700&amp;display=swap"
-    />
+    <link rel="preload" href="assets/fonts/luckiest-guy-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/luckiest-guy-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/site.css" />
   </head>
   <body>
@@ -50,8 +47,7 @@
 
     <main id="icerik">
       <section class="page-hero">
-        <div class="container" data-reveal>
-          <span class="eyebrow">Dersler</span>
+        <div class="container">
           <h1>Ders Videoları &amp; Notlar</h1>
           <p class="lead">Matematiği sindirerek öğrenmen için hazırlanan konu anlatımları ve ünite notları.</p>
         </div>
@@ -70,8 +66,7 @@
           </div>
           <p style="margin-top:16px;color:var(--muted)">Tüm videolar için <a href="https://www.youtube.com/@MeraklaMatematik" target="_blank" rel="noopener" style="font-weight:700;color:var(--green-600)">YouTube kanalına</a> göz at.</p>
 
-          <div class="section-head" style="margin-top:72px;margin-bottom:28px" data-reveal>
-            <span class="eyebrow">8. sınıf üniteleri</span>
+          <div class="section-head" style="margin-top:72px;margin-bottom:28px">
             <h2>Ünite notları</h2>
           </div>
           <div class="grid grid-3" id="unit-grid"></div>
@@ -144,7 +139,7 @@
         const not = u.not
           ? `<a class="btn btn-primary btn-sm" href="${u.not}">${ikon("book")} Notu oku</a>`
           : `<span class="chip is-soon">Not · Yakında</span>`;
-        return `<div class="card unit-card"><span class="unit-no">${i + 1}. ünite</span><h3>${u.baslik}</h3><div class="unit-actions">${not}${video}</div></div>`;
+        return `<div class="card unit-card"><h3><span class="sr-only">${i + 1}. ünite: </span>${u.baslik}</h3><div class="unit-actions">${not}${video}</div></div>`;
       }).join("");
     </script>
   </body>

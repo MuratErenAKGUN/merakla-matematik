@@ -7,9 +7,7 @@
     <meta name="description" content="Kökten Geçiş: LGS matematik için eğitici oyun. Merakla Matematik." />
     <meta name="theme-color" content="#051710" />
     <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../assets/js/tw-brand.js"></script>
     <link rel="stylesheet" href="../assets/css/game.css" />
@@ -22,7 +20,7 @@
         margin: 0;
         padding: 0;
         overflow: hidden;
-        font-family: "Nunito", system-ui, sans-serif;
+        font-family: "Public Sans", system-ui, sans-serif;
         background-color: #051710;
         user-select: none;
         touch-action: manipulation;
@@ -37,18 +35,16 @@
       }
 
       .ui-panel {
-        font-family: "Nunito", system-ui, sans-serif;
+        font-family: "Public Sans", system-ui, sans-serif;
         pointer-events: none;
       }
 
       .neon-glow {
-        text-shadow:
-          0 0 10px rgba(34, 184, 122, 0.8),
-          0 0 20px rgba(34, 184, 122, 0.5);
+        text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
       }
 
       .neon-border {
-        box-shadow: 0 0 15px rgba(34, 184, 122, 0.5);
+        box-shadow: 0 6px 0 rgba(4, 25, 15, 0.6);
       }
     </style>
   </head>
@@ -94,7 +90,7 @@
       class="fixed inset-0 bg-slate-950/90 backdrop-blur-xl z-50 flex flex-col items-center justify-center text-center p-6"
     >
       <h1
-        class="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-fuchsia-500 mb-6 font-black tracking-tighter uppercase"
+        class="text-4xl md:text-6xl mb-6 tracking-tighter uppercase" style="color:#f4b41a;font-family:'Luckiest Guy',system-ui,sans-serif;font-weight:400;letter-spacing:0.01em"
       >
         KÖKTEN GEÇİŞ
       </h1>
@@ -208,7 +204,7 @@
 
           ctx.shadowBlur = 0;
           ctx.fillStyle = "#fff";
-          ctx.font = "bold 16px Nunito, sans-serif";
+          ctx.font = "bold 16px 'Public Sans', sans-serif";
           ctx.textAlign = "center";
           ctx.fillText("√", -2, 6);
           ctx.restore();
@@ -293,7 +289,7 @@
 
           ctx.shadowBlur = 5;
           ctx.fillStyle = "#fff";
-          ctx.font = "700 22px Nunito, sans-serif";
+          ctx.font = "700 22px 'Public Sans', sans-serif";
           ctx.textAlign = "center";
 
           const text1 =

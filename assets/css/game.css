@@ -9,7 +9,7 @@
 }
 html,
 body {
-  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif !important;
   -webkit-tap-highlight-color: transparent;
 }
 body {
@@ -17,7 +17,7 @@ body {
   color: var(--mm-text);
 }
 .orbitron {
-  font-family: "Nunito", sans-serif !important;
+  font-family: "Public Sans", sans-serif !important;
   font-weight: 900 !important;
   letter-spacing: 0 !important;
 }
@@ -37,7 +37,7 @@ body {
   background: rgba(10, 38, 28, 0.82);
   border: 1px solid rgba(244, 180, 26, 0.35);
   color: #fdf1d2;
-  font: 800 14px/1 "Nunito", sans-serif;
+  font: 800 14px/1 "Public Sans", sans-serif;
   text-decoration: none;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -101,7 +101,7 @@ body {
   border: 2px solid rgba(244, 180, 26, 0.5);
   background: rgba(10, 38, 28, 0.75);
   color: #fdf1d2;
-  font: 900 26px/1 "Nunito", sans-serif;
+  font: 900 26px/1 "Public Sans", sans-serif;
   display: flex;
   align-items: center;
   justify-content: center;

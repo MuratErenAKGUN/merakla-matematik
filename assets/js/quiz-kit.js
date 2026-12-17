@@ -299,6 +299,7 @@
       $("#qk-end-score").textContent = score;
       $("#qk-end-right").textContent = `${right}/${ROUND}`;
       if (score > best()) localStorage.setItem(storeKey, score);
+      try { const sk = "mm-stars-" + cfg.id; if (stars > +(localStorage.getItem(sk) || -1)) localStorage.setItem(sk, stars); } catch (e) {}
       showBest();
       $("#qk-end").hidden = false;
       $("#qk-again").focus({ preventScroll: true });

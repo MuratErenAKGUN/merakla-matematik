@@ -47,6 +47,47 @@
     items.forEach((el) => el.classList.add("is-visible"));
   }
 
+  // Haritadaki yıldızlar: oyunlar bitince kaydedilen en iyi yıldız sayısı
+  const yildiz = (id) => {
+    try {
+      return Math.max(0, Math.min(3, +(localStorage.getItem("mm-stars-" + id) || 0)));
+    } catch (e) {
+      return 0;
+    }
+  };
+  const oynandi = (id) => {
+    try {
+      return localStorage.getItem("mm-stars-" + id) !== null;
+    } catch (e) {
+      return false;
+    }
+  };
+  const starSvg = (on) =>
+    `<svg class="star${on ? "" : " is-off"}" aria-hidden="true"><use href="assets/img/icons.svg#i-star"/></svg>`;
+  let toplam = 0;
+  document.querySelectorAll(".game-stars[data-game]").forEach((el) => {
+    const id = el.dataset.game;
+    if (!oynandi(id)) return;
+    const n = yildiz(id);
+    toplam += n;
+    el.innerHTML = starSvg(n > 0) + starSvg(n > 1) + starSvg(n > 2);
+    el.setAttribute("role", "img");
+    el.setAttribute("aria-label", `En iyi sonucun: 3 yıldızdan ${n}`);
+    el.hidden = false;
+  });
+  const progress = document.getElementById("map-progress-text");
+  if (progress && toplam > 0) {
+    progress.innerHTML = `<strong>${toplam}</strong> yıldız topladın. Eksik yıldızlar için oyunları tekrar oyna.`;
+  }
+  document.querySelectorAll(".world-stars[data-games]").forEach((el) => {
+    const ids = el.dataset.games.split(",");
+    if (!ids.some(oynandi)) return;
+    const n = ids.reduce((t, id) => t + yildiz(id), 0);
+    el.innerHTML = `${starSvg(true)} ${n}/${ids.length * 3}`;
+    el.setAttribute("aria-label", `${ids.length * 3} yıldızdan ${n}`);
+    el.hidden = false;
+  });
+
   // Yıl
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 

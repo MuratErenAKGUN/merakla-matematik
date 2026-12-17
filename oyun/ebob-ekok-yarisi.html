@@ -10,9 +10,7 @@
     <meta name="description" content="EBOB-EKOK Yarışı: LGS matematik için eğitici oyun. Merakla Matematik." />
     <meta name="theme-color" content="#051710" />
     <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../assets/js/tw-brand.js"></script>
     <link rel="stylesheet" href="../assets/css/game.css" />
@@ -22,12 +20,12 @@
         margin: 0;
         overflow: hidden;
         background: #051710;
-        font-family: "Nunito", system-ui, sans-serif;
+        font-family: "Public Sans", system-ui, sans-serif;
         touch-action: none;
         color: white;
       }
       .orbitron {
-        font-family: "Nunito", system-ui, sans-serif;
+        font-family: "Public Sans", system-ui, sans-serif;
       }
       #game-canvas {
         display: block;
@@ -151,7 +149,7 @@
     >
       <div id="start-screen">
         <h1
-          class="text-4xl md:text-6xl font-black mb-6 orbitron bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500"
+          class="text-4xl md:text-6xl mb-6 orbitron" style="color:#f4b41a;font-family:'Luckiest Guy',system-ui,sans-serif;font-weight:400;letter-spacing:0.01em"
         >
           EBOB-EKOK YARIŞI
         </h1>
@@ -473,7 +471,7 @@
         bgSymbols.forEach((s) => {
           ctx.globalAlpha = s.op;
           ctx.fillStyle = "white";
-          ctx.font = `${s.s}px Nunito, sans-serif`;
+          ctx.font = `${s.s}px "Public Sans", sans-serif`;
           ctx.textAlign = "center";
           ctx.fillText(s.txt, s.x, s.y);
           s.y += s.v;
@@ -542,7 +540,7 @@
           ctx.globalAlpha = 1;
           ctx.shadowBlur = 0;
           ctx.fillStyle = "white";
-          ctx.font = "900 64px Nunito, sans-serif";
+          ctx.font = "900 64px 'Public Sans', sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillText(g.val, 0, 0);
