@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Çıkmış Sorular | Merakla Matematik</title>
     <meta name="description" content="LGS ve YKS (TYT, AYT) matematik çıkmış soru kitapçıkları arşivi." />
-    <meta name="theme-color" content="#0a4a34" />
+    <meta name="theme-color" content="#06271c" />
     <link rel="canonical" href="https://muraterenakgun.github.io/merakla-matematik/cikmis-sorular.html" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
@@ -17,12 +17,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="assets/img/favicon.png" />
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&amp;family=Inter:wght@400;500;600;700&amp;display=swap"
-    />
+    <link rel="preload" href="assets/fonts/luckiest-guy-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/luckiest-guy-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/site.css" />
   </head>
   <body>
@@ -50,24 +47,23 @@
 
     <main id="icerik">
       <section class="page-hero">
-        <div class="container" data-reveal>
-          <span class="eyebrow">Arşiv</span>
+        <div class="container">
           <h1>Çıkmış Sorular</h1>
           <p class="lead">LGS ve YKS matematik sorularının geçmiş yıllara ait kitapçıkları.</p>
         </div>
       </section>
       <section class="section" style="padding-top:8px">
         <div class="container">
-          <div class="notice" style="margin-bottom:32px" data-reveal>
+          <div class="notice" style="margin-bottom:32px">
             <svg aria-hidden="true"><use href="assets/img/icons.svg#i-info"/></svg>
             <div>Kitapçıkları yavaş yavaş ekliyorum. Henüz eklenmeyen yıllar <strong>Yakında</strong> olarak görünür. Resmi kitapçıklara <a href="https://www.meb.gov.tr" target="_blank" rel="noopener">MEB</a> ve <a href="https://www.osym.gov.tr" target="_blank" rel="noopener">ÖSYM</a> sitelerinden de ulaşabilirsin.</div>
           </div>
           <div class="grid grid-2">
-            <div class="archive" data-reveal>
+            <div class="archive">
               <div class="archive-head"><div><h2>LGS</h2><p>Liselere Geçiş Sınavı</p></div></div>
               <div id="lgs-list"></div>
             </div>
-            <div class="archive" data-reveal>
+            <div class="archive">
               <div class="archive-head gold"><div><h2>YKS</h2><p>TYT ve AYT matematik</p></div></div>
               <div id="yks-list"></div>
             </div>

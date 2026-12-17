@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Matematik Oyunları | Merakla Matematik</title>
     <meta name="description" content="8. sınıf LGS matematiğinin 12 ünitesi için ücretsiz eğitici oyunlar: çarpanlar, üslü ve kareköklü ifadeler, veri, olasılık, cebir, denklemler, geometri. Telefonda da oynanır." />
-    <meta name="theme-color" content="#0a4a34" />
+    <meta name="theme-color" content="#06271c" />
     <link rel="canonical" href="https://muraterenakgun.github.io/merakla-matematik/oyunlar.html" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
@@ -17,12 +17,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="assets/img/favicon.png" />
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&amp;family=Inter:wght@400;500;600;700&amp;display=swap"
-    />
+    <link rel="preload" href="assets/fonts/luckiest-guy-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/luckiest-guy-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/site.css" />
   </head>
   <body>
@@ -49,364 +46,592 @@
     </header>
 
     <main id="icerik">
-      <section class="games-hero">
-        <div class="band-pattern"></div>
-        <div class="container" style="position:relative">
-          <span class="eyebrow">8. sınıf · LGS matematik</span>
+      <section class="games-hero" data-hide-mobile-cta>
+        <div class="container">
           <h1>Oyunlarla öğren, oyunlarla pekiştir</h1>
-          <p class="lead" style="color:rgba(255,255,255,.78)">Her ünitede üç farklı tarzda oyun: soru turu, hızlı sıralama ya da kart eşleştirme ve elle çözülen bulmaca. Telefonda da bilgisayarda da oynayabilirsin.</p>
+          <p class="lead">8. sınıfın 12 ünitesi 12 durak. Her ünitede üç farklı tarzda oyun var: soru turu, hızlı oyun ya da kart eşleştirme ve elle çözülen bulmaca. Telefonda da bilgisayarda da oynayabilirsin.</p>
+          <p class="map-progress" id="map-progress"><svg class="star" aria-hidden="true"><use href="assets/img/icons.svg#i-star"/></svg> <span id="map-progress-text">Oyunları bitirdikçe kazandığın yıldızlar burada toplanır.</span></p>
+          <ol class="unit-jump" aria-label="Üniteye git">
+            <li><a href="#unite-1" aria-label="1. ünite: Çarpanlar ve Katlar">1</a></li>
+            <li><a href="#unite-2" aria-label="2. ünite: Üslü İfadeler">2</a></li>
+            <li><a href="#unite-3" aria-label="3. ünite: Kareköklü İfadeler">3</a></li>
+            <li><a href="#unite-4" aria-label="4. ünite: Veri Analizi">4</a></li>
+            <li><a href="#unite-5" aria-label="5. ünite: Basit Olayların Olasılığı">5</a></li>
+            <li><a href="#unite-6" aria-label="6. ünite: Cebirsel İfadeler ve Özdeşlikler">6</a></li>
+            <li><a href="#unite-7" aria-label="7. ünite: Doğrusal Denklemler">7</a></li>
+            <li><a href="#unite-8" aria-label="8. ünite: Eşitsizlikler">8</a></li>
+            <li><a href="#unite-9" aria-label="9. ünite: Üçgenler">9</a></li>
+            <li><a href="#unite-10" aria-label="10. ünite: Eşlik ve Benzerlik">10</a></li>
+            <li><a href="#unite-11" aria-label="11. ünite: Dönüşüm Geometrisi">11</a></li>
+            <li><a href="#unite-12" aria-label="12. ünite: Geometrik Cisimler">12</a></li>
+          </ol>
         </div>
       </section>
       <div class="container games-wrap">
-        <section class="unit-block">
-          <div class="unit-title"><span>1. ünite</span><h2>Çarpanlar ve Katlar</h2></div>
-          <div class="grid grid-3">
-            <a class="card game-card" href="oyun/carpan-yagmuru.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">÷</span></div>
-              <div class="game-body">
-                <h3>Çarpan Yağmuru</h3>
-                <p>Gökten düşen sayılardan yalnızca hedef sayının çarpanlarını yakala.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
-            <a class="card game-card" href="oyun/asal-mi.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">p</span></div>
-              <div class="game-body">
-                <h3>Asal mı Değil mi?</h3>
-                <p>Sayıyı gör, hızla karar ver: asal mı, bileşik mi?</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
-            <a class="card game-card" href="oyun/ebob-ekok-yarisi.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">⌀</span></div>
-              <div class="game-body">
-                <h3>EBOB-EKOK Yarışı</h3>
-                <p>Zamana karşı yarış, doğru sonucun yazdığı kapıdan geç.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
+        <section class="unit-block" id="unite-1" aria-labelledby="unite-1-ad">
+          <div class="unit-title">
+            <span class="coin" aria-hidden="true">1</span>
+            <h2 id="unite-1-ad"><span class="sr-only">1. ünite: </span>Çarpanlar ve Katlar</h2>
           </div>
+          <ol class="stops" data-reveal>
+            <li style="--i:0">
+              <a class="card game-card" href="oyun/carpan-yagmuru.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">24÷6</span></div>
+                <div class="game-body">
+                  <h3>Çarpan Yağmuru</h3>
+                  <p>Gökten düşen sayılardan yalnızca hedef sayının çarpanlarını yakala.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="carpan-yagmuru" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li style="--i:1">
+              <a class="card game-card" href="oyun/asal-mi.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">2,3,5,7</span></div>
+                <div class="game-body">
+                  <h3>Asal mı Değil mi?</h3>
+                  <p>Sayıyı gör, hızla karar ver: asal mı, bileşik mi?</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="asal-mi" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li style="--i:2">
+              <a class="card game-card" href="oyun/ebob-ekok-yarisi.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">EBOB</span></div>
+                <div class="game-body">
+                  <h3>EBOB-EKOK Yarışı</h3>
+                  <p>Zamana karşı yarış, doğru sonucun yazdığı kapıdan geç.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="ebob-ekok-yarisi" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+          </ol>
         </section>
-        <section class="unit-block">
-          <div class="unit-title"><span>2. ünite</span><h2>Üslü İfadeler</h2></div>
-          <div class="grid grid-3">
-            <a class="card game-card" href="oyun/us-birlestirici.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">aⁿ</span></div>
-              <div class="game-body">
-                <h3>Üs Birleştirici</h3>
-                <p>Çarpma ve bölme kurallarıyla iki kuvveti birleştirip hedefe ulaş.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
-            <a class="card game-card" href="oyun/kuvvet-laboratuvari.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">2ˣ</span></div>
-              <div class="game-body">
-                <h3>Kuvvet Laboratuvarı</h3>
-                <p>Doğru üssü ayarla, örneği mikroskopta netleştir.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
-            <a class="card game-card" href="oyun/uslu-kule.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">10³</span></div>
-              <div class="game-body">
-                <h3>Üslü Kule Tırmanışı</h3>
-                <p>Hedef sayıya eşit olan basamağa zıpla, zirveye çık.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
+        <section class="unit-block" id="unite-2" aria-labelledby="unite-2-ad">
+          <div class="unit-title">
+            <span class="coin" aria-hidden="true">2</span>
+            <h2 id="unite-2-ad"><span class="sr-only">2. ünite: </span>Üslü İfadeler</h2>
           </div>
+          <ol class="stops" data-reveal>
+            <li style="--i:0">
+              <a class="card game-card" href="oyun/us-birlestirici.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">aᵐ·aⁿ</span></div>
+                <div class="game-body">
+                  <h3>Üs Birleştirici</h3>
+                  <p>Çarpma ve bölme kurallarıyla iki kuvveti birleştirip hedefe ulaş.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="us-birlestirici" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li style="--i:1">
+              <a class="card game-card" href="oyun/kuvvet-laboratuvari.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">2⁴=16</span></div>
+                <div class="game-body">
+                  <h3>Kuvvet Laboratuvarı</h3>
+                  <p>Doğru üssü ayarla, örneği mikroskopta netleştir.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="kuvvet-laboratuvari" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li style="--i:2">
+              <a class="card game-card" href="oyun/uslu-kule.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">10³</span></div>
+                <div class="game-body">
+                  <h3>Üslü Kule Tırmanışı</h3>
+                  <p>Hedef sayıya eşit olan basamağa zıpla, zirveye çık.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="uslu-kule" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+          </ol>
         </section>
-        <section class="unit-block">
-          <div class="unit-title"><span>3. ünite</span><h2>Kareköklü İfadeler</h2></div>
-          <div class="grid grid-3">
-            <a class="card game-card" href="oyun/kokten-kurtulus.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">a√b</span></div>
-              <div class="game-body">
-                <h3>Kökten Kurtuluş</h3>
-                <p>Sayıyı a√b biçiminde en sade haline getir.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
-            <a class="card game-card" href="oyun/kokten-gecis.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">√x</span></div>
-              <div class="game-body">
-                <h3>Kökten Geçiş</h3>
-                <p>Kökün hangi iki tam sayı arasında olduğunu bul, doğru kapıdan uç.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
-            <a class="card game-card" href="oyun/kok-tahmin-ustasi.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">≈</span></div>
-              <div class="game-body">
-                <h3>Kök Tahmin Ustası</h3>
-                <p>Köke en yakın tam sayının yazdığı meteoru vur.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
+        <section class="unit-block" id="unite-3" aria-labelledby="unite-3-ad">
+          <div class="unit-title">
+            <span class="coin" aria-hidden="true">3</span>
+            <h2 id="unite-3-ad"><span class="sr-only">3. ünite: </span>Kareköklü İfadeler</h2>
           </div>
+          <ol class="stops" data-reveal>
+            <li style="--i:0">
+              <a class="card game-card" href="oyun/kokten-kurtulus.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">a√b</span></div>
+                <div class="game-body">
+                  <h3>Kökten Kurtuluş</h3>
+                  <p>Sayıyı a√b biçiminde en sade haline getir.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="kokten-kurtulus" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li style="--i:1">
+              <a class="card game-card" href="oyun/kokten-gecis.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">√x</span></div>
+                <div class="game-body">
+                  <h3>Kökten Geçiş</h3>
+                  <p>Kökün hangi iki tam sayı arasında olduğunu bul, doğru kapıdan uç.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="kokten-gecis" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li style="--i:2">
+              <a class="card game-card" href="oyun/kok-tahmin-ustasi.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">√50≈7</span></div>
+                <div class="game-body">
+                  <h3>Kök Tahmin Ustası</h3>
+                  <p>Köke en yakın tam sayının yazdığı meteoru vur.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="kok-tahmin-ustasi" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+          </ol>
         </section>
-        <section class="unit-block">
-          <div class="unit-title"><span>4. ünite</span><h2>Veri Analizi</h2></div>
-          <div class="grid grid-3">
-            <a class="card game-card" href="oyun/grafik-dedektifi.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">x̄</span></div>
-              <div class="game-body">
-                <h3>Grafik Dedektifi</h3>
-                <p>Sütun, çizgi ve daire grafiklerini oku; ortalama ve merkez açıyı bul.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
-            <a class="card game-card" href="oyun/grafik-kur.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">▥</span></div>
-              <div class="game-body">
-                <h3>Grafik Kur</h3>
-                <p>Tablodaki verileri sütunlara dök, ortalaması verilen eksik sütunu tamamla.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
-            <a class="card game-card" href="oyun/veri-eslestir.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">x̄=</span></div>
-              <div class="game-body">
-                <h3>Veri Eşleştir</h3>
-                <p>Hafıza oyunu: veri grubunu ortalamasıyla, dilimi merkez açısıyla eşleştir.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
+        <section class="unit-block" id="unite-4" aria-labelledby="unite-4-ad">
+          <div class="unit-title">
+            <span class="coin" aria-hidden="true">4</span>
+            <h2 id="unite-4-ad"><span class="sr-only">4. ünite: </span>Veri Analizi</h2>
           </div>
+          <ol class="stops" data-reveal>
+            <li style="--i:0">
+              <a class="card game-card" href="oyun/grafik-dedektifi.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">%25</span></div>
+                <div class="game-body">
+                  <h3>Grafik Dedektifi</h3>
+                  <p>Sütun, çizgi ve daire grafiklerini oku; ortalama ve merkez açıyı bul.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="grafik-dedektifi" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li style="--i:1">
+              <a class="card game-card" href="oyun/grafik-kur.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">Σx</span></div>
+                <div class="game-body">
+                  <h3>Grafik Kur</h3>
+                  <p>Tablodaki verileri sütunlara dök, ortalaması verilen eksik sütunu tamamla.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="grafik-kur" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li style="--i:2">
+              <a class="card game-card" href="oyun/veri-eslestir.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">x̄=5</span></div>
+                <div class="game-body">
+                  <h3>Veri Eşleştir</h3>
+                  <p>Hafıza oyunu: veri grubunu ortalamasıyla, dilimi merkez açısıyla eşleştir.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="veri-eslestir" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+          </ol>
         </section>
-        <section class="unit-block">
-          <div class="unit-title"><span>5. ünite</span><h2>Basit Olayların Olasılığı</h2></div>
-          <div class="grid grid-3">
-            <a class="card game-card" href="oyun/torba-cekilisi.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">P(A)</span></div>
-              <div class="game-body">
-                <h3>Torba Çekilişi</h3>
-                <p>Torbadan top çek, zar at, olayın olasılığını hesapla.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
-            <a class="card game-card" href="oyun/torba-kur.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">◍</span></div>
-              <div class="game-body">
-                <h3>Torba Kur</h3>
-                <p>Topları torbaya yerleştir, istenen olasılığı tam tuttur.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
-            <a class="card game-card" href="oyun/kesin-mi-imkansiz-mi.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">0–1</span></div>
-              <div class="game-body">
-                <h3>Kesin mi, İmkânsız mı?</h3>
-                <p>Olayları hızla imkânsız, olası ve kesin kutularına ayır.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
+        <section class="unit-block" id="unite-5" aria-labelledby="unite-5-ad">
+          <div class="unit-title">
+            <span class="coin" aria-hidden="true">5</span>
+            <h2 id="unite-5-ad"><span class="sr-only">5. ünite: </span>Basit Olayların Olasılığı</h2>
           </div>
+          <ol class="stops" data-reveal>
+            <li style="--i:0">
+              <a class="card game-card" href="oyun/torba-cekilisi.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">P(A)</span></div>
+                <div class="game-body">
+                  <h3>Torba Çekilişi</h3>
+                  <p>Torbadan top çek, zar at, olayın olasılığını hesapla.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="torba-cekilisi" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li style="--i:1">
+              <a class="card game-card" href="oyun/torba-kur.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">3/8</span></div>
+                <div class="game-body">
+                  <h3>Torba Kur</h3>
+                  <p>Topları torbaya yerleştir, istenen olasılığı tam tuttur.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="torba-kur" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li style="--i:2">
+              <a class="card game-card" href="oyun/kesin-mi-imkansiz-mi.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">0–1</span></div>
+                <div class="game-body">
+                  <h3>Kesin mi, İmkânsız mı?</h3>
+                  <p>Olayları hızla imkânsız, olası ve kesin kutularına ayır.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="kesin-mi-imkansiz-mi" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+          </ol>
         </section>
-        <section class="unit-block">
-          <div class="unit-title"><span>6. ünite</span><h2>Cebirsel İfadeler ve Özdeşlikler</h2></div>
-          <div class="grid grid-3">
-            <a class="card game-card" href="oyun/ozdeslik-avcisi.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">(a+b)²</span></div>
-              <div class="game-body">
-                <h3>Özdeşlik Avcısı</h3>
-                <p>Parantezleri aç, ifadeleri çarpanlarına ayır, özdeşliği yakala.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
-            <a class="card game-card" href="oyun/ozdeslik-mi.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">≡?</span></div>
-              <div class="game-body">
-                <h3>Özdeşlik mi?</h3>
-                <p>Ekrana düşen eşitlik özdeşlik mi değil mi, hızla karar ver.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
-            <a class="card game-card" href="oyun/ozdeslik-eslestir.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">(a+b)²</span></div>
-              <div class="game-body">
-                <h3>Özdeşlik Eşleştir</h3>
-                <p>Hafıza oyunu: çarpım biçimini açılmış haliyle eşleştir.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
+        <section class="unit-block" id="unite-6" aria-labelledby="unite-6-ad">
+          <div class="unit-title">
+            <span class="coin" aria-hidden="true">6</span>
+            <h2 id="unite-6-ad"><span class="sr-only">6. ünite: </span>Cebirsel İfadeler ve Özdeşlikler</h2>
           </div>
+          <ol class="stops" data-reveal>
+            <li style="--i:0">
+              <a class="card game-card" href="oyun/ozdeslik-avcisi.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">(a+b)²</span></div>
+                <div class="game-body">
+                  <h3>Özdeşlik Avcısı</h3>
+                  <p>Parantezleri aç, ifadeleri çarpanlarına ayır, özdeşliği yakala.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="ozdeslik-avcisi" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li style="--i:1">
+              <a class="card game-card" href="oyun/ozdeslik-mi.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">(x+1)²?</span></div>
+                <div class="game-body">
+                  <h3>Özdeşlik mi?</h3>
+                  <p>Ekrana düşen eşitlik özdeşlik mi değil mi, hızla karar ver.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="ozdeslik-mi" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li style="--i:2">
+              <a class="card game-card" href="oyun/ozdeslik-eslestir.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">(a+b)²</span></div>
+                <div class="game-body">
+                  <h3>Özdeşlik Eşleştir</h3>
+                  <p>Hafıza oyunu: çarpım biçimini açılmış haliyle eşleştir.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="ozdeslik-eslestir" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+          </ol>
         </section>
-        <section class="unit-block">
-          <div class="unit-title"><span>7. ünite</span><h2>Doğrusal Denklemler</h2></div>
-          <div class="grid grid-3">
-            <a class="card game-card" href="oyun/terazi-dengesi.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">ax+b</span></div>
-              <div class="game-body">
-                <h3>Terazi Dengesi</h3>
-                <p>Teraziyi dengede tutarak denklemi çöz, eğimi ve doğruyu bul.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
-            <a class="card game-card" href="oyun/dogruyu-ciz.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">⟋</span></div>
-              <div class="game-body">
-                <h3>Doğruyu Çiz</h3>
-                <p>Denklemi oku, iki noktaya dokunarak doğruyu düzleme çiz.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
-            <a class="card game-card" href="oyun/denklem-eslestir.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">x=?</span></div>
-              <div class="game-body">
-                <h3>Denklem Eşleştir</h3>
-                <p>Hafıza oyunu: her denklemi kendi çözümüyle eşleştir.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
+        <section class="unit-block" id="unite-7" aria-labelledby="unite-7-ad">
+          <div class="unit-title">
+            <span class="coin" aria-hidden="true">7</span>
+            <h2 id="unite-7-ad"><span class="sr-only">7. ünite: </span>Doğrusal Denklemler</h2>
           </div>
+          <ol class="stops" data-reveal>
+            <li style="--i:0">
+              <a class="card game-card" href="oyun/terazi-dengesi.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">ax+b</span></div>
+                <div class="game-body">
+                  <h3>Terazi Dengesi</h3>
+                  <p>Teraziyi dengede tutarak denklemi çöz, eğimi ve doğruyu bul.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="terazi-dengesi" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li style="--i:1">
+              <a class="card game-card" href="oyun/dogruyu-ciz.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">y=2x</span></div>
+                <div class="game-body">
+                  <h3>Doğruyu Çiz</h3>
+                  <p>Denklemi oku, iki noktaya dokunarak doğruyu düzleme çiz.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="dogruyu-ciz" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li style="--i:2">
+              <a class="card game-card" href="oyun/denklem-eslestir.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">2x=8</span></div>
+                <div class="game-body">
+                  <h3>Denklem Eşleştir</h3>
+                  <p>Hafıza oyunu: her denklemi kendi çözümüyle eşleştir.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="denklem-eslestir" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+          </ol>
         </section>
-        <section class="unit-block">
-          <div class="unit-title"><span>8. ünite</span><h2>Eşitsizlikler</h2></div>
-          <div class="grid grid-3">
-            <a class="card game-card" href="oyun/sayi-dogrusu.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">≤</span></div>
-              <div class="game-body">
-                <h3>Sayı Doğrusu</h3>
-                <p>Gösterimi oku, eşitsizliği çöz, aralıktaki tam sayıları say.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
-            <a class="card game-card" href="oyun/araligi-goster.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">⊢</span></div>
-              <div class="game-body">
-                <h3>Aralığı Göster</h3>
-                <p>Eşitsizliği çöz, çözümünü sayı doğrusunda kendin çiz.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
-            <a class="card game-card" href="oyun/saglar-mi.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">x?</span></div>
-              <div class="game-body">
-                <h3>Sağlar mı?</h3>
-                <p>Sayı kuralı sağlıyor mu? Sola ya da sağa at.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
+        <section class="unit-block" id="unite-8" aria-labelledby="unite-8-ad">
+          <div class="unit-title">
+            <span class="coin" aria-hidden="true">8</span>
+            <h2 id="unite-8-ad"><span class="sr-only">8. ünite: </span>Eşitsizlikler</h2>
           </div>
+          <ol class="stops" data-reveal>
+            <li style="--i:0">
+              <a class="card game-card" href="oyun/sayi-dogrusu.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">x≤3</span></div>
+                <div class="game-body">
+                  <h3>Sayı Doğrusu</h3>
+                  <p>Gösterimi oku, eşitsizliği çöz, aralıktaki tam sayıları say.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="sayi-dogrusu" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li style="--i:1">
+              <a class="card game-card" href="oyun/araligi-goster.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">x>2</span></div>
+                <div class="game-body">
+                  <h3>Aralığı Göster</h3>
+                  <p>Eşitsizliği çöz, çözümünü sayı doğrusunda kendin çiz.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="araligi-goster" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li style="--i:2">
+              <a class="card game-card" href="oyun/saglar-mi.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">x=3?</span></div>
+                <div class="game-body">
+                  <h3>Sağlar mı?</h3>
+                  <p>Sayı kuralı sağlıyor mu? Sola ya da sağa at.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="saglar-mi" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+          </ol>
         </section>
-        <section class="unit-block">
-          <div class="unit-title"><span>9. ünite</span><h2>Üçgenler</h2></div>
-          <div class="grid grid-3">
-            <a class="card game-card" href="oyun/ucgen-atolyesi.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">△</span></div>
-              <div class="game-body">
-                <h3>Üçgen Atölyesi</h3>
-                <p>Açıları hesapla, Pisagor'u kullan, üçgen kurulur mu karar ver.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
-            <a class="card game-card" href="oyun/ucgen-olur-mu.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">△?</span></div>
-              <div class="game-body">
-                <h3>Üçgen Olur mu?</h3>
-                <p>Üç kenara bak: üçgen olmaz mı, olur mu, dik üçgen mi?</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
-            <a class="card game-card" href="oyun/pisagor-eslestir.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">a²+b²</span></div>
-              <div class="game-body">
-                <h3>Pisagor Eşleştir</h3>
-                <p>Hafıza oyunu: dik üçgenin kenarlarını eksik kenarla eşleştir.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
+        <section class="unit-block" id="unite-9" aria-labelledby="unite-9-ad">
+          <div class="unit-title">
+            <span class="coin" aria-hidden="true">9</span>
+            <h2 id="unite-9-ad"><span class="sr-only">9. ünite: </span>Üçgenler</h2>
           </div>
+          <ol class="stops" data-reveal>
+            <li style="--i:0">
+              <a class="card game-card" href="oyun/ucgen-atolyesi.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">a+b>c</span></div>
+                <div class="game-body">
+                  <h3>Üçgen Atölyesi</h3>
+                  <p>Açıları hesapla, Pisagor'u kullan, üçgen kurulur mu karar ver.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="ucgen-atolyesi" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li style="--i:1">
+              <a class="card game-card" href="oyun/ucgen-olur-mu.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">3,4,8?</span></div>
+                <div class="game-body">
+                  <h3>Üçgen Olur mu?</h3>
+                  <p>Üç kenara bak: üçgen olmaz mı, olur mu, dik üçgen mi?</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="ucgen-olur-mu" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li style="--i:2">
+              <a class="card game-card" href="oyun/pisagor-eslestir.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">a²+b²</span></div>
+                <div class="game-body">
+                  <h3>Pisagor Eşleştir</h3>
+                  <p>Hafıza oyunu: dik üçgenin kenarlarını eksik kenarla eşleştir.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="pisagor-eslestir" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+          </ol>
         </section>
-        <section class="unit-block">
-          <div class="unit-title"><span>10. ünite</span><h2>Eşlik ve Benzerlik</h2></div>
-          <div class="grid grid-3">
-            <a class="card game-card" href="oyun/benzerlik-buyuteci.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">∼</span></div>
-              <div class="game-body">
-                <h3>Benzerlik Büyüteci</h3>
-                <p>Benzerlik oranını bul, eksik kenarı ve ağacın boyunu hesapla.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
-            <a class="card game-card" href="oyun/benzerini-ciz.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">⧉</span></div>
-              <div class="game-body">
-                <h3>Benzerini Çiz</h3>
-                <p>Kareli zeminde verilen şekle benzeyen yeni bir şekil çiz.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
-            <a class="card game-card" href="oyun/benzer-mi.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">∼?</span></div>
-              <div class="game-body">
-                <h3>Benzer mi?</h3>
-                <p>Dikdörtgenler ve üçgenler benzer mi, hızla ayır.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
+        <section class="unit-block" id="unite-10" aria-labelledby="unite-10-ad">
+          <div class="unit-title">
+            <span class="coin" aria-hidden="true">10</span>
+            <h2 id="unite-10-ad"><span class="sr-only">10. ünite: </span>Eşlik ve Benzerlik</h2>
           </div>
+          <ol class="stops" data-reveal>
+            <li style="--i:0">
+              <a class="card game-card" href="oyun/benzerlik-buyuteci.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">k=1/2</span></div>
+                <div class="game-body">
+                  <h3>Benzerlik Büyüteci</h3>
+                  <p>Benzerlik oranını bul, eksik kenarı ve ağacın boyunu hesapla.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="benzerlik-buyuteci" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li style="--i:1">
+              <a class="card game-card" href="oyun/benzerini-ciz.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">k=2</span></div>
+                <div class="game-body">
+                  <h3>Benzerini Çiz</h3>
+                  <p>Kareli zeminde verilen şekle benzeyen yeni bir şekil çiz.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="benzerini-ciz" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li style="--i:2">
+              <a class="card game-card" href="oyun/benzer-mi.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">2:3?</span></div>
+                <div class="game-body">
+                  <h3>Benzer mi?</h3>
+                  <p>Dikdörtgenler ve üçgenler benzer mi, hızla ayır.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="benzer-mi" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+          </ol>
         </section>
-        <section class="unit-block">
-          <div class="unit-title"><span>11. ünite</span><h2>Dönüşüm Geometrisi</h2></div>
-          <div class="grid grid-3">
-            <a class="card game-card" href="oyun/donusum-ustasi.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">⇄</span></div>
-              <div class="game-body">
-                <h3>Dönüşüm Ustası</h3>
-                <p>Noktaları ötele, eksenlere göre yansıt, dönüşümü tanı.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
-            <a class="card game-card" href="oyun/goruntuyu-yerlestir.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">⇢</span></div>
-              <div class="game-body">
-                <h3>Görüntüyü Yerleştir</h3>
-                <p>Noktayı ve üçgeni ötele ya da yansıt, görüntüyü işaretle.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
-            <a class="card game-card" href="oyun/sekli-tasi.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">⧈</span></div>
-              <div class="game-body">
-                <h3>Şekli Taşı</h3>
-                <p>Bulmaca: şekli oklarla ötele, yansıt ve hedefe oturt.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
+        <section class="unit-block" id="unite-11" aria-labelledby="unite-11-ad">
+          <div class="unit-title">
+            <span class="coin" aria-hidden="true">11</span>
+            <h2 id="unite-11-ad"><span class="sr-only">11. ünite: </span>Dönüşüm Geometrisi</h2>
           </div>
+          <ol class="stops" data-reveal>
+            <li style="--i:0">
+              <a class="card game-card" href="oyun/donusum-ustasi.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">(−x,y)</span></div>
+                <div class="game-body">
+                  <h3>Dönüşüm Ustası</h3>
+                  <p>Noktaları ötele, eksenlere göre yansıt, dönüşümü tanı.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="donusum-ustasi" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li style="--i:1">
+              <a class="card game-card" href="oyun/goruntuyu-yerlestir.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">A′</span></div>
+                <div class="game-body">
+                  <h3>Görüntüyü Yerleştir</h3>
+                  <p>Noktayı ve üçgeni ötele ya da yansıt, görüntüyü işaretle.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="goruntuyu-yerlestir" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li style="--i:2">
+              <a class="card game-card" href="oyun/sekli-tasi.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">(2,−1)</span></div>
+                <div class="game-body">
+                  <h3>Şekli Taşı</h3>
+                  <p>Bulmaca: şekli oklarla ötele, yansıt ve hedefe oturt.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="sekli-tasi" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+          </ol>
         </section>
-        <section class="unit-block">
-          <div class="unit-title"><span>12. ünite</span><h2>Geometrik Cisimler</h2></div>
-          <div class="grid grid-3">
-            <a class="card game-card" href="oyun/cisim-laboratuvari.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">πr²h</span></div>
-              <div class="game-body">
-                <h3>Cisim Laboratuvarı</h3>
-                <p>Prizma ve silindirin hacmini, yüzey alanını ve açınımını bul.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
-            <a class="card game-card" href="oyun/hacmi-tuttur.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">⬚</span></div>
-              <div class="game-body">
-                <h3>Hacmi Tuttur</h3>
-                <p>Prizmanın ve silindirin ölçülerini ayarla, hedef hacmi tuttur.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
-            <a class="card game-card" href="oyun/acinim-eslestir.html" data-reveal>
-              <div class="game-art" aria-hidden="true"><span class="glyph">⬒</span></div>
-              <div class="game-body">
-                <h3>Açınım Eşleştir</h3>
-                <p>Hafıza oyunu: cismi açınımıyla, hacmiyle ve elemanlarıyla eşleştir.</p>
-                <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-              </div>
-            </a>
+        <section class="unit-block" id="unite-12" aria-labelledby="unite-12-ad">
+          <div class="unit-title">
+            <span class="coin" aria-hidden="true">12</span>
+            <h2 id="unite-12-ad"><span class="sr-only">12. ünite: </span>Geometrik Cisimler</h2>
           </div>
+          <ol class="stops" data-reveal>
+            <li style="--i:0">
+              <a class="card game-card" href="oyun/cisim-laboratuvari.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">πr²h</span></div>
+                <div class="game-body">
+                  <h3>Cisim Laboratuvarı</h3>
+                  <p>Prizma ve silindirin hacmini, yüzey alanını ve açınımını bul.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="cisim-laboratuvari" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li style="--i:1">
+              <a class="card game-card" href="oyun/hacmi-tuttur.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">V=a³</span></div>
+                <div class="game-body">
+                  <h3>Hacmi Tuttur</h3>
+                  <p>Prizmanın ve silindirin ölçülerini ayarla, hedef hacmi tuttur.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="hacmi-tuttur" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li style="--i:2">
+              <a class="card game-card" href="oyun/acinim-eslestir.html">
+                <div class="game-art" aria-hidden="true"><span class="glyph">2πr</span></div>
+                <div class="game-body">
+                  <h3>Açınım Eşleştir</h3>
+                  <p>Hafıza oyunu: cismi açınımıyla, hacmiyle ve elemanlarıyla eşleştir.</p>
+                  <div class="game-foot">
+                    <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
+                    <span class="game-stars" data-game="acinim-eslestir" hidden></span>
+                  </div>
+                </div>
+              </a>
+            </li>
+          </ol>
         </section>
-        <div style="height:72px"></div>
       </div>
     </main>
 

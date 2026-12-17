@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Merakla Matematik | LGS ve TYT Matematik Özel Ders</title>
     <meta name="description" content="Murat Eren Akgün ile LGS ve TYT matematik özel dersi. Eğitici matematik oyunları, çıkmış sorular, ders notları ve pomodoro sayacı." />
-    <meta name="theme-color" content="#0a4a34" />
+    <meta name="theme-color" content="#06271c" />
     <link rel="canonical" href="https://muraterenakgun.github.io/merakla-matematik/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
@@ -17,12 +17,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="assets/img/favicon.png" />
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&amp;family=Inter:wght@400;500;600;700&amp;display=swap"
-    />
+    <link rel="preload" href="assets/fonts/luckiest-guy-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/luckiest-guy-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/site.css" />
   </head>
   <body>
@@ -49,93 +46,37 @@
     </header>
 
     <main id="icerik">
-      <section class="hero">
-        <div class="math-deco" aria-hidden="true">
-          <span style="left:4%;top:8%">∑</span><span style="left:46%;top:2%">π</span>
-          <span style="left:88%;top:60%">√</span><span style="left:30%;top:78%">∞</span>
-        </div>
+      <section class="hero" data-hide-mobile-cta>
         <div class="container hero-grid">
-          <div data-reveal>
-            <span class="eyebrow">Birebir özel ders · LGS · TYT</span>
+          <div>
             <h1>Matematiği ezberleme, <em>anlayarak</em> öğren.</h1>
             <p class="lead">Ben Murat Eren Akgün. 2022'den beri matematik özel dersi veriyorum. Konuları sindirerek öğrenmen için sana özel bir plan hazırlıyor, oyunlar ve notlarla pekiştiriyoruz.</p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="https://ig.me/m/meraklamatematik" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-instagram"/></svg> Özel ders için yaz</a>
-              <a class="btn btn-ghost" href="oyunlar.html"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-game"/></svg> Oyunları dene</a>
+              <a class="btn btn-ghost" href="oyunlar.html"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-game"/></svg> Oyunlara başla</a>
             </div>
             <ul class="hero-facts">
               <li><svg aria-hidden="true"><use href="assets/img/icons.svg#i-cap"/></svg> GTÜ Matematik Bölümü</li>
               <li><svg aria-hidden="true"><use href="assets/img/icons.svg#i-check"/></svg> Kişiye özel ders planı</li>
-              <li><svg aria-hidden="true"><use href="assets/img/icons.svg#i-game"/></svg> 12 ünitede 36 eğitici matematik oyunu</li>
+              <li><svg aria-hidden="true"><use href="assets/img/icons.svg#i-game"/></svg> 12 ünitede 36 oyun</li>
             </ul>
           </div>
-          <div class="hero-visual" data-reveal>
-            <div class="portrait">
-              <img src="assets/img/murat-eren-akgun.webp" alt="Murat Eren Akgün" width="900" height="1125" fetchpriority="high" />
+          <div class="try-card" id="try">
+            <div class="try-head">
+              <h2 id="try-title">Hemen bir soru çöz</h2>
+              <div class="try-stars" id="try-stars" aria-hidden="true"><svg class="star is-off" aria-hidden="true"><use href="assets/img/icons.svg#i-star"/></svg><svg class="star is-off" aria-hidden="true"><use href="assets/img/icons.svg#i-star"/></svg><svg class="star is-off" aria-hidden="true"><use href="assets/img/icons.svg#i-star"/></svg></div>
             </div>
-            <div class="badge-card"><span class="dot"></span> Yeni öğrenci kabul ediyorum</div>
-            <div class="quote-card">
-              <p>“İlim bir gıda gibidir, <span>sindirilmesi gerekir.</span>”</p>
+            <p class="try-q" id="try-q"><span class="m">√48</span> sayısı <span class="m">a√b</span> biçiminde en sade hâliyle yazılırsa <span class="m">a + b</span> kaçtır?</p>
+            <div class="try-options" id="try-options" role="group" aria-labelledby="try-q">
+              <button class="try-opt" type="button">7</button>
+              <button class="try-opt" type="button">14</button>
+              <button class="try-opt" type="button">12</button>
+              <button class="try-opt" type="button">19</button>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" style="padding-top:24px">
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <span class="eyebrow">Sitede neler var</span>
-            <h2>Dersin dışında da yanındayım</h2>
-            <p>Özel derslerde öğrendiklerini pekiştirmen için ücretsiz araçlar hazırladım.</p>
-          </div>
-          <div class="grid grid-4">
-            <a class="card" href="oyunlar.html" data-reveal>
-              <div class="icon-tile"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-game"/></svg></div>
-              <h3>Oyunlar</h3>
-              <p>8. sınıfın 12 ünitesi için 36 oyun: soru turları, hızlı sıralama, kart eşleştirme ve bulmacalar.</p>
-              <span class="card-link">Oyna <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-            </a>
-            <a class="card" href="cikmis-sorular.html" data-reveal>
-              <div class="icon-tile gold"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-file"/></svg></div>
-              <h3>Çıkmış Sorular</h3>
-              <p>LGS ve YKS sınavlarının geçmiş yıllara ait kitapçıkları.</p>
-              <span class="card-link">Arşive git <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-            </a>
-            <a class="card" href="ders-notlari.html" data-reveal>
-              <div class="icon-tile"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-book"/></svg></div>
-              <h3>Dersler &amp; Notlar</h3>
-              <p>Konu anlatım videoları ve 12 ünitenin tamamı için çözümlü ders notları.</p>
-              <span class="card-link">İncele <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-            </a>
-            <a class="card" href="pomodoro.html" data-reveal>
-              <div class="icon-tile gold"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-timer"/></svg></div>
-              <h3>Pomodoro</h3>
-              <p>25 dakika odak, 5 dakika mola. Çalışma süreni verimli kullan.</p>
-              <span class="card-link">Başlat <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-        <div class="container">
-          <div class="section-head center" data-reveal>
-            <span class="eyebrow">Özel ders</span>
-            <h2>Nasıl başlıyoruz?</h2>
-            <p>Üç adımda sana uygun bir çalışma düzeni kuruyoruz.</p>
-          </div>
-          <div class="grid grid-3 steps">
-            <div class="card step" data-reveal>
-              <h3>Instagram'dan yaz</h3>
-              <p>Sınıfını, hedeflediğin sınavı ve zorlandığın konuları bir mesajla anlat.</p>
-            </div>
-            <div class="card step" data-reveal>
-              <h3>Seviyeni birlikte görelim</h3>
-              <p>Nerede olduğunu ve nereye gitmek istediğini konuşup eksikleri belirleyelim.</p>
-            </div>
-            <div class="card step" data-reveal>
-              <h3>Sana özel planla çalışalım</h3>
-              <p>Birebir derslerle ilerleyelim, aradaki günlerde oyun ve notlarla pekiştir.</p>
+            <p class="try-feedback" id="try-feedback" aria-live="polite">Doğru bildiğin cevaba dokun.</p>
+            <div class="try-foot">
+              <a id="try-link" href="oyunlar.html#unite-3">Bu ünitenin oyunları</a>
+              <button class="btn btn-dark btn-sm" type="button" id="try-next" hidden>Sonraki soru <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></button>
             </div>
           </div>
         </div>
@@ -143,11 +84,162 @@
 
       <section class="section">
         <div class="container">
-          <div class="section-head center" data-reveal>
-            <span class="eyebrow">Tanıtım</span>
+          <div class="section-head center">
+            <h2>12 ünite, 36 oyun</h2>
+            <p>8. sınıfın her ünitesi haritada bir durak. Her durakta üç farklı oyun var: soru turu, hızlı oyun ve elle çözülen bulmaca.</p>
+          </div>
+          <ol class="worlds" data-reveal>
+          <li style="--i:0">
+            <a class="world-link" href="oyunlar.html#unite-1">
+              <span class="coin" aria-hidden="true">1</span>
+              <span>Çarpanlar ve Katlar</span>
+              <span class="world-stars" data-games="carpan-yagmuru,asal-mi,ebob-ekok-yarisi" hidden></span>
+            </a>
+          </li>
+          <li style="--i:1">
+            <a class="world-link" href="oyunlar.html#unite-2">
+              <span class="coin" aria-hidden="true">2</span>
+              <span>Üslü İfadeler</span>
+              <span class="world-stars" data-games="us-birlestirici,kuvvet-laboratuvari,uslu-kule" hidden></span>
+            </a>
+          </li>
+          <li style="--i:2">
+            <a class="world-link" href="oyunlar.html#unite-3">
+              <span class="coin" aria-hidden="true">3</span>
+              <span>Kareköklü İfadeler</span>
+              <span class="world-stars" data-games="kokten-kurtulus,kokten-gecis,kok-tahmin-ustasi" hidden></span>
+            </a>
+          </li>
+          <li style="--i:3">
+            <a class="world-link" href="oyunlar.html#unite-4">
+              <span class="coin" aria-hidden="true">4</span>
+              <span>Veri Analizi</span>
+              <span class="world-stars" data-games="grafik-dedektifi,grafik-kur,veri-eslestir" hidden></span>
+            </a>
+          </li>
+          <li style="--i:4">
+            <a class="world-link" href="oyunlar.html#unite-5">
+              <span class="coin" aria-hidden="true">5</span>
+              <span>Basit Olayların Olasılığı</span>
+              <span class="world-stars" data-games="torba-cekilisi,torba-kur,kesin-mi-imkansiz-mi" hidden></span>
+            </a>
+          </li>
+          <li style="--i:5">
+            <a class="world-link" href="oyunlar.html#unite-6">
+              <span class="coin" aria-hidden="true">6</span>
+              <span>Cebirsel İfadeler ve Özdeşlikler</span>
+              <span class="world-stars" data-games="ozdeslik-avcisi,ozdeslik-mi,ozdeslik-eslestir" hidden></span>
+            </a>
+          </li>
+          <li style="--i:6">
+            <a class="world-link" href="oyunlar.html#unite-7">
+              <span class="coin" aria-hidden="true">7</span>
+              <span>Doğrusal Denklemler</span>
+              <span class="world-stars" data-games="terazi-dengesi,dogruyu-ciz,denklem-eslestir" hidden></span>
+            </a>
+          </li>
+          <li style="--i:7">
+            <a class="world-link" href="oyunlar.html#unite-8">
+              <span class="coin" aria-hidden="true">8</span>
+              <span>Eşitsizlikler</span>
+              <span class="world-stars" data-games="sayi-dogrusu,araligi-goster,saglar-mi" hidden></span>
+            </a>
+          </li>
+          <li style="--i:8">
+            <a class="world-link" href="oyunlar.html#unite-9">
+              <span class="coin" aria-hidden="true">9</span>
+              <span>Üçgenler</span>
+              <span class="world-stars" data-games="ucgen-atolyesi,ucgen-olur-mu,pisagor-eslestir" hidden></span>
+            </a>
+          </li>
+          <li style="--i:9">
+            <a class="world-link" href="oyunlar.html#unite-10">
+              <span class="coin" aria-hidden="true">10</span>
+              <span>Eşlik ve Benzerlik</span>
+              <span class="world-stars" data-games="benzerlik-buyuteci,benzerini-ciz,benzer-mi" hidden></span>
+            </a>
+          </li>
+          <li style="--i:10">
+            <a class="world-link" href="oyunlar.html#unite-11">
+              <span class="coin" aria-hidden="true">11</span>
+              <span>Dönüşüm Geometrisi</span>
+              <span class="world-stars" data-games="donusum-ustasi,goruntuyu-yerlestir,sekli-tasi" hidden></span>
+            </a>
+          </li>
+          <li style="--i:11">
+            <a class="world-link" href="oyunlar.html#unite-12">
+              <span class="coin" aria-hidden="true">12</span>
+              <span>Geometrik Cisimler</span>
+              <span class="world-stars" data-games="cisim-laboratuvari,hacmi-tuttur,acinim-eslestir" hidden></span>
+            </a>
+          </li>
+          </ol>
+          <div class="center" style="margin-top:48px">
+            <a class="btn btn-dark" href="oyunlar.html"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-game"/></svg> Oyun haritasını aç</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section is-paper">
+        <div class="container split">
+          <div class="section-head">
+            <h2>Dersin dışında da yanındayım</h2>
+            <p>Özel derslerde öğrendiklerini pekiştirmen için ücretsiz araçlar hazırladım.</p>
+          </div>
+          <ul class="tool-list">
+            <li><a class="tool-row" href="ders-notlari.html"><span class="icon-tile"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-book"/></svg></span><div><h3>Dersler &amp; Notlar</h3><p>Konu anlatım videoları ve 12 ünitenin tamamı için çözümlü ders notları.</p></div><svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></a></li>
+            <li><a class="tool-row" href="cikmis-sorular.html"><span class="icon-tile"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-file"/></svg></span><div><h3>Çıkmış Sorular</h3><p>LGS ve YKS sınavlarının geçmiş yıllara ait kitapçıkları.</p></div><svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></a></li>
+            <li><a class="tool-row" href="pomodoro.html"><span class="icon-tile"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-timer"/></svg></span><div><h3>Pomodoro</h3><p>25 dakika odak, 5 dakika mola. Çalışma süreni verimli kullan.</p></div><svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head center">
+            <h2>Nasıl başlıyoruz?</h2>
+            <p>Üç adımda sana uygun bir çalışma düzeni kuruyoruz.</p>
+          </div>
+          <ol class="steps">
+            <li class="step">
+              <span class="coin" aria-hidden="true">1</span>
+              <div><h3>Instagram'dan yaz</h3><p>Sınıfını, hedeflediğin sınavı ve zorlandığın konuları bir mesajla anlat.</p></div>
+            </li>
+            <li class="step">
+              <span class="coin" aria-hidden="true">2</span>
+              <div><h3>Seviyeni birlikte görelim</h3><p>Nerede olduğunu ve nereye gitmek istediğini konuşup eksikleri belirleyelim.</p></div>
+            </li>
+            <li class="step">
+              <span class="coin" aria-hidden="true">3</span>
+              <div><h3>Sana özel planla çalışalım</h3><p>Birebir derslerle ilerleyelim, aradaki günlerde oyun ve notlarla pekiştir.</p></div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section is-paper">
+        <div class="container meet">
+          <div class="portrait">
+            <img src="assets/img/murat-eren-akgun.webp" alt="Murat Eren Akgün" width="900" height="1125" loading="lazy" />
+          </div>
+          <div>
+            <h2>Merhaba, ben Murat</h2>
+            <p>Gebze Teknik Üniversitesi Matematik Bölümü öğrencisiyim. 2022'den beri matematik özel dersi veriyorum. Merakla Matematik sitesini de öğrencilerime yardımcı olması için kurdum.</p>
+            <p class="meet-quote">“İlim bir gıda gibidir, <span>sindirilmesi gerekir.</span>”</p>
+            <img class="signature" src="assets/img/imza.webp" alt="Murat Eren Akgün imzası" width="514" height="254" loading="lazy" />
+            <div class="hero-actions">
+              <a class="btn btn-ghost" href="ben-kimim.html">Beni daha yakından tanı <svg aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head center">
             <h2>Merakla Matematik'i tanı</h2>
           </div>
-          <div class="video-frame" data-reveal style="max-width:960px;margin:0 auto">
+          <div class="video-frame" style="max-width:960px;margin:0 auto">
             <iframe
               src="https://www.youtube-nocookie.com/embed/ByzjZKzkg2A?rel=0"
               title="Merakla Matematik tanıtım videosu"
@@ -161,10 +253,8 @@
       </section>
 
       <section class="section band" data-hide-mobile-cta>
-        <div class="band-pattern"></div>
         <div class="container cta-box">
           <div>
-            <span class="eyebrow">Özel ders</span>
             <h2>Birlikte çalışmaya başlayalım</h2>
             <p>Instagram'dan bana sınıfını ve hedefini yaz. Sana uygun ders planını birlikte konuşalım.</p>
           </div>
@@ -215,5 +305,6 @@
     </footer>
     <a class="btn btn-primary mobile-cta" href="https://ig.me/m/meraklamatematik" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/img/icons.svg#i-instagram"/></svg> Özel ders için Instagram'dan yaz</a>
     <script src="assets/js/site.js" defer></script>
+    <script src="assets/js/try.js" defer></script>
   </body>
 </html>
