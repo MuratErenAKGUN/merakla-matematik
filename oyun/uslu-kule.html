@@ -7,9 +7,7 @@
     <meta name="description" content="Üslü Kule Tırmanışı: LGS matematik için eğitici oyun. Merakla Matematik." />
     <meta name="theme-color" content="#051710" />
     <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../assets/js/tw-brand.js"></script>
     <link rel="stylesheet" href="../assets/css/game.css" />
@@ -22,7 +20,7 @@
         padding: 0;
         overflow: hidden;
         background-color: #051710;
-        font-family: "Nunito", system-ui, sans-serif;
+        font-family: "Public Sans", system-ui, sans-serif;
       }
 
       #game-container {
@@ -40,7 +38,7 @@
         display: block;
         border: 4px solid #22b87a;
         border-radius: 20px;
-        box-shadow: 0 0 80px rgba(34, 184, 122, 0.4);
+        box-shadow: 0 6px 0 rgba(4, 25, 15, 0.6);
         max-width: 100%;
         max-height: 90vh;
       }
@@ -62,7 +60,7 @@
         color: white;
         border: 2px solid #22b87a;
         backdrop-filter: blur(10px);
-        font-family: "Nunito", system-ui, sans-serif;
+        font-family: "Public Sans", system-ui, sans-serif;
         font-size: 14px;
         letter-spacing: 1px;
       }
@@ -76,11 +74,9 @@
         color: #0a4a34;
         padding: 18px 45px;
         border-radius: 28px;
-        font-family: "Nunito", system-ui, sans-serif;
+        font-family: "Public Sans", system-ui, sans-serif;
         font-size: 34px;
-        box-shadow:
-          0 8px 0 #b07a05,
-          0 0 40px rgba(244, 180, 26, 0.5);
+        box-shadow: 0 8px 0 #b07a05;
         z-index: 10;
         text-align: center;
         min-width: 240px;
@@ -100,8 +96,8 @@
       }
 
       .btn-start {
-        background: linear-gradient(135deg, #22b87a, #14935f);
-        color: white;
+        background: #f4b41a;
+        color: #04190f;
         padding: 20px 60px;
         border-radius: 50px;
         font-size: 28px;
@@ -109,14 +105,19 @@
         cursor: pointer;
         border: none;
         margin-top: 30px;
-        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        font-family: "Nunito", system-ui, sans-serif;
-        box-shadow: 0 8px 0 #0a4a34;
+        transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1), filter 0.2s;
+        font-family: "Public Sans", system-ui, sans-serif;
+        box-shadow: 0 8px 0 #b37d05;
       }
 
-      .btn-start:hover {
-        transform: scale(1.08) translateY(-4px);
-        filter: brightness(1.1);
+      @media (hover: hover) and (pointer: fine) {
+        .btn-start:hover {
+          transform: translateY(-3px);
+          filter: brightness(1.05);
+        }
+      }
+      .btn-start:active {
+        transform: translateY(4px);
       }
 
       @media (max-width: 640px) {
@@ -152,10 +153,10 @@
       <div id="overlay">
         <h1
           style="
-            font-family: &quot;Nunito&quot;, sans-serif; font-weight: 900;
+            font-family: &quot;Public Sans&quot;, sans-serif; font-weight: 900;
             font-size: 60px;
             color: #22b87a;
-            text-shadow: 0 0 30px rgba(34, 184, 122, 0.6);
+            text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
           "
         >
           ÜSLÜ KULE TIRMANIŞI
@@ -614,15 +615,15 @@
           ctx.fillStyle = "white";
           ctx.textAlign = "center";
           if (p.text) {
-            ctx.font = "bold 18px Nunito, sans-serif";
+            ctx.font = "bold 18px 'Public Sans', sans-serif";
             ctx.fillText(p.text, p.x + p.width / 2, p.y + 20);
           } else {
             const base = p.base.toString();
             const exp = p.exp.toString();
-            ctx.font = "bold 20px Nunito, sans-serif";
+            ctx.font = "bold 20px 'Public Sans', sans-serif";
             const bW = ctx.measureText(base).width;
             ctx.fillText(base, p.x + p.width / 2 - 6, p.y + 21);
-            ctx.font = "bold 13px Nunito, sans-serif";
+            ctx.font = "bold 13px 'Public Sans', sans-serif";
             ctx.fillText(exp, p.x + p.width / 2 + bW / 2 + 3, p.y + 13);
           }
         });
@@ -650,9 +651,9 @@
         playSound(110, "sawtooth", 0.6, 0.2);
         overlay.style.display = "flex";
         overlay.innerHTML = `
-                <h1 style="font-family: 'Nunito', sans-serif; font-weight: 900; font-size: clamp(36px, 9vw, 60px); color: #ef4444; text-shadow: 0 0 20px rgba(239, 68, 68, 0.5);">OYUN BİTTİ</h1>
+                <h1 style="font-family: 'Public Sans', sans-serif; font-weight: 900; font-size: clamp(36px, 9vw, 60px); color: #ef4444; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);">OYUN BİTTİ</h1>
                 <p style="margin-top: 15px; color: #9fbfb0; font-size: 20px;">${reason}</p>
-                <div style="margin: 30px; font-size: 40px; color: #f4b41a; font-family: 'Nunito', sans-serif; font-weight: 900;">SKOR: ${score}</div>
+                <div style="margin: 30px; font-size: 40px; color: #f4b41a; font-family: 'Public Sans', sans-serif; font-weight: 900;">SKOR: ${score}</div>
                 <button class="btn-start" onclick="startGame()">TEKRAR DENE</button>
                 <a class="mm-back-link" href="../oyunlar.html">← Tüm oyunlar</a>
             `;

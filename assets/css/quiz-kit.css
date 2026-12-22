@@ -10,7 +10,7 @@ body {
 body {
   background: radial-gradient(1200px 600px at 50% -10%, #0e3b2b 0%, #051710 60%) fixed, #051710;
   color: #f3f8f5;
-  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 button {
@@ -33,17 +33,17 @@ button {
   margin-bottom: 14px;
 }
 .qk-title {
-  font-weight: 900;
-  font-size: 20px;
+  font-family: "Luckiest Guy", "Public Sans", sans-serif;
+  font-weight: 400;
+  font-size: 21px;
+  padding-top: 0.1em;
   letter-spacing: 0.01em;
   color: #fdf1d2;
   margin: 0;
 }
 .qk-unit {
-  font-size: 12px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  font-size: 13px;
+  font-weight: 700;
   color: #86e5bb;
 }
 .qk-stats {
@@ -250,15 +250,19 @@ button {
   font-size: 36px;
   font-weight: 900;
   color: #051710;
-  background: linear-gradient(135deg, #f7c84d, #f4b41a);
-  box-shadow: 0 10px 30px -10px rgba(244, 180, 26, 0.6);
+  background: #f4b41a;
+  box-shadow: 0 5px 0 #b37d05;
 }
 .qk-panel h1,
 .qk-panel h2 {
   margin: 0 0 8px;
-  font-size: 30px;
-  font-weight: 900;
+  font-family: "Luckiest Guy", "Public Sans", sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
   color: #fff;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
 }
 .qk-panel p {
   color: #c6dbd0;
@@ -351,15 +355,15 @@ sup {
 /* SVG yardımcı sınıfları */
 .sv-txt {
   fill: #e6f2ec;
-  font: 700 14px "Nunito", sans-serif;
+  font: 700 14px "Public Sans", sans-serif;
 }
 .sv-mut {
   fill: #8fb3a2;
-  font: 700 12px "Nunito", sans-serif;
+  font: 700 12px "Public Sans", sans-serif;
 }
 .sv-big {
   fill: #fdf1d2;
-  font: 900 18px "Nunito", sans-serif;
+  font: 900 18px "Public Sans", sans-serif;
 }
 .sv-grid {
   stroke: #1a4635;

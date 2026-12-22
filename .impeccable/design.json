@@ -1,0 +1,755 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T21:48:49+00:00",
+  "title": "Design System: Merakla Matematik",
+  "extensions": {
+    "colorMeta": {
+      "green-950": {
+        "role": "primary",
+        "displayName": "Deep Green",
+        "canonical": "#04190f",
+        "tonalRamp": [
+          "#04190f",
+          "#06271c",
+          "#0a3a2a",
+          "#0a4a34",
+          "#136246",
+          "#1f7d5a",
+          "#d3e6da",
+          "#e9f3ec"
+        ],
+        "usage": "Footer field, dark lips, text on gold."
+      },
+      "green-900": {
+        "role": "primary",
+        "displayName": "Night Green",
+        "canonical": "#06271c",
+        "tonalRamp": [
+          "#04190f",
+          "#06271c",
+          "#0a3a2a",
+          "#0a4a34",
+          "#136246",
+          "#1f7d5a",
+          "#d3e6da",
+          "#e9f3ec"
+        ],
+        "usage": "Top bar, menu sheet, theme-color."
+      },
+      "green-800": {
+        "role": "primary",
+        "displayName": "Map Green",
+        "canonical": "#0a3a2a",
+        "tonalRamp": [
+          "#04190f",
+          "#06271c",
+          "#0a3a2a",
+          "#0a4a34",
+          "#136246",
+          "#1f7d5a",
+          "#d3e6da",
+          "#e9f3ec"
+        ],
+        "usage": "World field with dot grid; heading colour on light fields."
+      },
+      "green-700": {
+        "role": "primary",
+        "displayName": "Coin Green",
+        "canonical": "#0a4a34",
+        "tonalRamp": [
+          "#04190f",
+          "#06271c",
+          "#0a3a2a",
+          "#0a4a34",
+          "#136246",
+          "#1f7d5a",
+          "#d3e6da",
+          "#e9f3ec"
+        ],
+        "usage": "Coin faces, btn-dark, archive heads."
+      },
+      "green-600": {
+        "role": "primary",
+        "displayName": "Path Green",
+        "canonical": "#136246",
+        "tonalRamp": [
+          "#04190f",
+          "#06271c",
+          "#0a3a2a",
+          "#0a4a34",
+          "#136246",
+          "#1f7d5a",
+          "#d3e6da",
+          "#e9f3ec"
+        ],
+        "usage": "Links, card links, icons, correct answers."
+      },
+      "green-500": {
+        "role": "primary",
+        "displayName": "Wave Green",
+        "canonical": "#1f7d5a",
+        "tonalRamp": [
+          "#04190f",
+          "#06271c",
+          "#0a3a2a",
+          "#0a4a34",
+          "#136246",
+          "#1f7d5a",
+          "#d3e6da",
+          "#e9f3ec"
+        ],
+        "usage": "Wavy underline in the hero only."
+      },
+      "green-100": {
+        "role": "neutral",
+        "displayName": "Pale Green",
+        "canonical": "#d3e6da",
+        "tonalRamp": [
+          "#04190f",
+          "#06271c",
+          "#0a3a2a",
+          "#0a4a34",
+          "#136246",
+          "#1f7d5a",
+          "#d3e6da",
+          "#e9f3ec"
+        ],
+        "usage": "Pomodoro dots off-state."
+      },
+      "mint": {
+        "role": "neutral",
+        "displayName": "Mint",
+        "canonical": "#e9f3ec",
+        "tonalRamp": [
+          "#04190f",
+          "#06271c",
+          "#0a3a2a",
+          "#0a4a34",
+          "#136246",
+          "#1f7d5a",
+          "#d3e6da",
+          "#e9f3ec"
+        ],
+        "usage": "Page background and secondary surfaces; alias green-50."
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#1a1a1a",
+          "#4d4d4d",
+          "#808080",
+          "#b3b3b3",
+          "#d9d9d9",
+          "#ececec",
+          "#f6f6f6",
+          "#ffffff"
+        ],
+        "usage": "Cards, try-card, paper bands."
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0b2a1f",
+        "tonalRamp": [
+          "#04190f",
+          "#06271c",
+          "#0a3a2a",
+          "#0a4a34",
+          "#136246",
+          "#1f7d5a",
+          "#d3e6da",
+          "#e9f3ec"
+        ],
+        "usage": "Body text."
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#46614f",
+        "tonalRamp": [
+          "#04190f",
+          "#06271c",
+          "#0a3a2a",
+          "#0a4a34",
+          "#136246",
+          "#1f7d5a",
+          "#d3e6da",
+          "#e9f3ec"
+        ],
+        "usage": "Leads, card copy, captions."
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#d3e6da",
+        "tonalRamp": [
+          "#04190f",
+          "#06271c",
+          "#0a3a2a",
+          "#0a4a34",
+          "#136246",
+          "#1f7d5a",
+          "#d3e6da",
+          "#e9f3ec"
+        ],
+        "usage": "2px borders and card lips."
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Line Strong",
+        "canonical": "#b9d4c4",
+        "tonalRamp": [
+          "#04190f",
+          "#06271c",
+          "#0a3a2a",
+          "#0a4a34",
+          "#136246",
+          "#1f7d5a",
+          "#d3e6da",
+          "#e9f3ec"
+        ],
+        "usage": "Dashed map paths, hover lips, ghost ring."
+      },
+      "on-dark": {
+        "role": "neutral",
+        "displayName": "On Dark",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#04190f",
+          "#06271c",
+          "#0a3a2a",
+          "#0a4a34",
+          "#136246",
+          "#1f7d5a",
+          "#d3e6da",
+          "#e9f3ec"
+        ],
+        "usage": "Text on green fields."
+      },
+      "on-dark-muted": {
+        "role": "neutral",
+        "displayName": "On Dark Muted",
+        "canonical": "#c9ded1",
+        "tonalRamp": [
+          "#04190f",
+          "#06271c",
+          "#0a3a2a",
+          "#0a4a34",
+          "#136246",
+          "#1f7d5a",
+          "#d3e6da",
+          "#e9f3ec"
+        ],
+        "usage": "Secondary text on green fields."
+      },
+      "gold-500": {
+        "role": "secondary",
+        "displayName": "Star Gold",
+        "canonical": "#f4b41a",
+        "tonalRamp": [
+          "#5c3c00",
+          "#8a5a00",
+          "#b37d05",
+          "#d99a06",
+          "#f4b41a",
+          "#f7c84d",
+          "#fbe2a0",
+          "#fdf1d2"
+        ],
+        "usage": "Stars, coins, primary button."
+      },
+      "gold-700": {
+        "role": "secondary",
+        "displayName": "Gold Lip",
+        "canonical": "#b37d05",
+        "tonalRamp": [
+          "#5c3c00",
+          "#8a5a00",
+          "#b37d05",
+          "#d99a06",
+          "#f4b41a",
+          "#f7c84d",
+          "#fbe2a0",
+          "#fdf1d2"
+        ],
+        "usage": "Lip under the primary button."
+      },
+      "gold-400": {
+        "role": "secondary",
+        "displayName": "Selection Gold",
+        "canonical": "#f7c84d",
+        "tonalRamp": [
+          "#5c3c00",
+          "#8a5a00",
+          "#b37d05",
+          "#d99a06",
+          "#f4b41a",
+          "#f7c84d",
+          "#fbe2a0",
+          "#fdf1d2"
+        ],
+        "usage": "Text selection highlight."
+      },
+      "gold-100": {
+        "role": "secondary",
+        "displayName": "Gold Wash",
+        "canonical": "#fdf1d2",
+        "tonalRamp": [
+          "#5c3c00",
+          "#8a5a00",
+          "#b37d05",
+          "#d99a06",
+          "#f4b41a",
+          "#f7c84d",
+          "#fbe2a0",
+          "#fdf1d2"
+        ],
+        "usage": "Example question band, gold icon tile."
+      },
+      "gold-ink": {
+        "role": "secondary",
+        "displayName": "Gold Ink",
+        "canonical": "#8a5a00",
+        "tonalRamp": [
+          "#5c3c00",
+          "#8a5a00",
+          "#b37d05",
+          "#d99a06",
+          "#f4b41a",
+          "#f7c84d",
+          "#fbe2a0",
+          "#fdf1d2"
+        ],
+        "usage": "Gold as readable text on light fields."
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Danger",
+        "canonical": "#c2412d",
+        "tonalRamp": [
+          "#4a140c",
+          "#6e1f14",
+          "#8f2c1d",
+          "#b23a27",
+          "#c2412d",
+          "#e0806e",
+          "#f0c4b8",
+          "#fbe9e4"
+        ],
+        "usage": "Warning markers in notes."
+      },
+      "wrong-ink": {
+        "role": "tertiary",
+        "displayName": "Wrong Ink",
+        "canonical": "#8f2c1d",
+        "tonalRamp": [
+          "#4a140c",
+          "#6e1f14",
+          "#8f2c1d",
+          "#b23a27",
+          "#c2412d",
+          "#e0806e",
+          "#f0c4b8",
+          "#fbe9e4"
+        ],
+        "usage": "Wrong answer text and lip."
+      },
+      "wrong-bg": {
+        "role": "tertiary",
+        "displayName": "Wrong Wash",
+        "canonical": "#fbe9e4",
+        "tonalRamp": [
+          "#4a140c",
+          "#6e1f14",
+          "#8f2c1d",
+          "#b23a27",
+          "#c2412d",
+          "#e0806e",
+          "#f0c4b8",
+          "#fbe9e4"
+        ],
+        "usage": "Wrong answer fill."
+      },
+      "game-night": {
+        "role": "neutral",
+        "displayName": "Game Night",
+        "canonical": "#051710",
+        "tonalRamp": [
+          "#030e09",
+          "#051710",
+          "#0a261c",
+          "#0f3327",
+          "#1a4635",
+          "#2a6a51",
+          "#8fb3a2",
+          "#e6f2ec"
+        ],
+        "usage": "Game screen background (--mm-bg)."
+      },
+      "game-panel": {
+        "role": "neutral",
+        "displayName": "Game Panel",
+        "canonical": "#0a261c",
+        "tonalRamp": [
+          "#030e09",
+          "#051710",
+          "#0a261c",
+          "#0f3327",
+          "#1a4635",
+          "#2a6a51",
+          "#8fb3a2",
+          "#e6f2ec"
+        ],
+        "usage": "Game screen panels and stats (--mm-panel)."
+      },
+      "game-line": {
+        "role": "neutral",
+        "displayName": "Game Line",
+        "canonical": "#1a4635",
+        "tonalRamp": [
+          "#030e09",
+          "#051710",
+          "#0a261c",
+          "#0f3327",
+          "#1a4635",
+          "#2a6a51",
+          "#8fb3a2",
+          "#e6f2ec"
+        ],
+        "usage": "Game screen borders (--mm-line)."
+      },
+      "game-mint": {
+        "role": "tertiary",
+        "displayName": "Game Mint",
+        "canonical": "#4fd69c",
+        "tonalRamp": [
+          "#0b3a26",
+          "#14935f",
+          "#22b277",
+          "#4fd69c",
+          "#86e5bb",
+          "#b5efd3",
+          "#d9f7e9",
+          "#effcf5"
+        ],
+        "usage": "Correct feedback and success button on game screens (--mm-mint)."
+      }
+    },
+    "typographyMeta": {
+      "display-hero": {
+        "displayName": "Display Hero",
+        "purpose": "Home hero line only, with a 4px dark text shadow on green."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page h1."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2, unit titles, the quote."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3 and h4 in cards, rows and steps."
+      },
+      "note-heading": {
+        "displayName": "Note Heading",
+        "purpose": "h2 inside lesson notes, in the body face."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Intro paragraphs, muted, max 60ch."
+      },
+      "note-body": {
+        "displayName": "Note Body",
+        "purpose": "Lesson note article text, max 740px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Button labels."
+      },
+      "math": {
+        "displayName": "Math",
+        "purpose": "Answer options, inline expressions (.m), game glyphs."
+      }
+    },
+    "shadows": [
+      {
+        "name": "button-lip",
+        "value": "0 5px 0 var(--lip-color)",
+        "purpose": "Under every button; 4px on btn-sm. Hover 0 7px 0, active 0 1px 0 with translateY(4px)."
+      },
+      {
+        "name": "card-lip",
+        "value": "0 4px 0 var(--line)",
+        "purpose": "Cards, tool rows, archive, note pager. Hover 0 7px 0 var(--line-strong) (6px on tool rows)."
+      },
+      {
+        "name": "coin-lip",
+        "value": "inset 0 0 0 4px rgba(255,255,255,0.1), 0 5px 0 var(--green-950)",
+        "purpose": "Unit coins."
+      },
+      {
+        "name": "glyph-lip",
+        "value": "0 5px 0 var(--green-950)",
+        "purpose": "Gold glyph coin on game cards."
+      },
+      {
+        "name": "try-card-float",
+        "value": "0 8px 0 var(--green-950), 0 30px 60px -28px rgba(4,25,15,0.6)",
+        "purpose": "Try-card resting on the green hero."
+      },
+      {
+        "name": "frame-lip",
+        "value": "0 8px 0 var(--line-strong), 0 30px 50px -30px rgba(6,39,28,0.5)",
+        "purpose": "Portrait and video frames with a 6px paper border."
+      },
+      {
+        "name": "header-scrolled",
+        "value": "0 12px 28px -18px rgba(0,0,0,0.7)",
+        "purpose": "Top bar after 8px scroll."
+      },
+      {
+        "name": "mobile-cta",
+        "value": "0 5px 0 var(--lip-color), 0 18px 30px -10px rgba(4,25,15,0.55)",
+        "purpose": "Fixed mobile contact button."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "All UI feedback: buttons and options 160ms, cards and rows 200ms, menu sheet clip-path 240ms, header shadow 250ms."
+      },
+      {
+        "name": "ease-pop",
+        "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "purpose": "Coins, glyphs and stars settling; the map reveal transform."
+      },
+      {
+        "name": "map-reveal",
+        "value": "translateY(18px) scale(0.94) to none; opacity 350ms ease-out, transform 500ms ease-pop; delay min(--i, 8) x 50ms",
+        "purpose": "The one authored moment: worlds map and unit stops entering the viewport."
+      },
+      {
+        "name": "block-reveal",
+        "value": "translateY(14px) to none; opacity and transform 450ms ease-out",
+        "purpose": "Other [data-reveal] blocks."
+      },
+      {
+        "name": "star-pop",
+        "value": "scale 0.6 rotate -24deg to 1.25 rotate 6deg to 1; 500ms ease-out",
+        "purpose": "Try-card star earned."
+      },
+      {
+        "name": "try-shake",
+        "value": "translateX -5px, 4px, -2px; 360ms ease-out",
+        "purpose": "Wrong answer."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "reveals: opacity 300ms ease only; component transitions off; star and options use mm-fade (opacity 0.4 to 1)",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "nav-tight",
+        "value": "1320px"
+      },
+      {
+        "name": "nav-collapse",
+        "value": "1180px"
+      },
+      {
+        "name": "grid-2",
+        "value": "1000px"
+      },
+      {
+        "name": "hero-stack",
+        "value": "900px"
+      },
+      {
+        "name": "steps-vertical",
+        "value": "760px"
+      },
+      {
+        "name": "mobile",
+        "value": "640px"
+      },
+      {
+        "name": "phone",
+        "value": "520px"
+      },
+      {
+        "name": "small-phone",
+        "value": "420px"
+      }
+    ],
+    "surfaces": {
+      "map-dots": "radial-gradient(circle at 1.5px 1.5px, rgba(255,255,255,0.07) 1.5px, transparent 0) at 28px 28px (22px on game art, 24px on note games panel)"
+    },
+    "fonts": {
+      "files": [
+        "assets/fonts/luckiest-guy-400-latin.woff2",
+        "assets/fonts/luckiest-guy-400-latin-ext.woff2",
+        "assets/fonts/public-sans-latin.woff2",
+        "assets/fonts/public-sans-latin-ext.woff2"
+      ],
+      "display": "swap",
+      "declaredIn": [
+        "assets/css/site.css",
+        "assets/css/fonts.css"
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Gold coin button; only for writing to Murat on Instagram.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.5\" cy=\"6.5\" r=\"1\" fill=\"currentColor\"/></svg> Özel ders için yaz</a>",
+      "css": ":host{--green-950:#04190f;--green-900:#06271c;--green-800:#0a3a2a;--green-700:#0a4a34;--green-600:#136246;--mint:#e9f3ec;--paper:#fff;--ink:#0b2a1f;--muted:#46614f;--line:#d3e6da;--line-strong:#b9d4c4;--gold-500:#f4b41a;--gold-700:#b37d05;--gold-ink:#8a5a00;--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-pop:cubic-bezier(0.34,1.56,0.64,1);--map-dots:radial-gradient(circle at 1.5px 1.5px,rgba(255,255,255,0.07) 1.5px,transparent 0);font-family:'Public Sans',system-ui,sans-serif;color:var(--ink)}.ds-btn{--lip:var(--gold-700);--ring:0 0 0 0 transparent;display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border:0;border-radius:16px;font:800 1rem/1.2 'Public Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;box-shadow:var(--ring),0 5px 0 var(--lip);transition:transform .16s var(--ease-out),box-shadow .16s var(--ease-out),background-color .2s}.ds-btn svg{width:20px;height:20px}.ds-btn:hover{transform:translateY(-2px);box-shadow:var(--ring),0 7px 0 var(--lip)}.ds-btn:active{transform:translateY(4px);box-shadow:var(--ring),0 1px 0 var(--lip)}.ds-btn:focus-visible{outline:3px solid var(--gold-500);outline-offset:3px}.ds-btn-primary{background:var(--gold-500);color:var(--green-950)}"
+    },
+    {
+      "name": "Dark Button",
+      "kind": "button",
+      "refersTo": "button-dark",
+      "description": "Green coin button for secondary navigation on light fields.",
+      "html": "<a class=\"ds-btn ds-btn-dark\" href=\"#\">Oyun haritasını aç</a>",
+      "css": ":host{--green-950:#04190f;--green-900:#06271c;--green-800:#0a3a2a;--green-700:#0a4a34;--green-600:#136246;--mint:#e9f3ec;--paper:#fff;--ink:#0b2a1f;--muted:#46614f;--line:#d3e6da;--line-strong:#b9d4c4;--gold-500:#f4b41a;--gold-700:#b37d05;--gold-ink:#8a5a00;--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-pop:cubic-bezier(0.34,1.56,0.64,1);--map-dots:radial-gradient(circle at 1.5px 1.5px,rgba(255,255,255,0.07) 1.5px,transparent 0);font-family:'Public Sans',system-ui,sans-serif;color:var(--ink)}.ds-btn{--lip:var(--gold-700);--ring:0 0 0 0 transparent;display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border:0;border-radius:16px;font:800 1rem/1.2 'Public Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;box-shadow:var(--ring),0 5px 0 var(--lip);transition:transform .16s var(--ease-out),box-shadow .16s var(--ease-out),background-color .2s}.ds-btn svg{width:20px;height:20px}.ds-btn:hover{transform:translateY(-2px);box-shadow:var(--ring),0 7px 0 var(--lip)}.ds-btn:active{transform:translateY(4px);box-shadow:var(--ring),0 1px 0 var(--lip)}.ds-btn:focus-visible{outline:3px solid var(--gold-500);outline-offset:3px}.ds-btn-dark{--lip:var(--green-950);background:var(--green-700);color:#fff}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Paper button with an inset ring; translucent on green fields.",
+      "html": "<div class=\"ds-field\"><a class=\"ds-btn ds-btn-ghost ds-on-dark\" href=\"#\">Oyunlara başla</a> <a class=\"ds-btn ds-btn-ghost\" href=\"#\">Beni daha yakından tanı</a></div>",
+      "css": ":host{--green-950:#04190f;--green-900:#06271c;--green-800:#0a3a2a;--green-700:#0a4a34;--green-600:#136246;--mint:#e9f3ec;--paper:#fff;--ink:#0b2a1f;--muted:#46614f;--line:#d3e6da;--line-strong:#b9d4c4;--gold-500:#f4b41a;--gold-700:#b37d05;--gold-ink:#8a5a00;--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-pop:cubic-bezier(0.34,1.56,0.64,1);--map-dots:radial-gradient(circle at 1.5px 1.5px,rgba(255,255,255,0.07) 1.5px,transparent 0);font-family:'Public Sans',system-ui,sans-serif;color:var(--ink)}.ds-btn{--lip:var(--gold-700);--ring:0 0 0 0 transparent;display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border:0;border-radius:16px;font:800 1rem/1.2 'Public Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;box-shadow:var(--ring),0 5px 0 var(--lip);transition:transform .16s var(--ease-out),box-shadow .16s var(--ease-out),background-color .2s}.ds-btn svg{width:20px;height:20px}.ds-btn:hover{transform:translateY(-2px);box-shadow:var(--ring),0 7px 0 var(--lip)}.ds-btn:active{transform:translateY(4px);box-shadow:var(--ring),0 1px 0 var(--lip)}.ds-btn:focus-visible{outline:3px solid var(--gold-500);outline-offset:3px}.ds-field{display:flex;gap:14px;flex-wrap:wrap;padding:24px;background:var(--mint)}.ds-btn-ghost{--lip:var(--line-strong);--ring:inset 0 0 0 2px var(--line-strong);background:var(--paper);color:var(--green-800)}.ds-btn-ghost.ds-on-dark{--lip:rgba(0,0,0,.35);--ring:inset 0 0 0 2px rgba(255,255,255,.28);background:var(--green-800);color:#fff}"
+    },
+    {
+      "name": "Unit Coin",
+      "kind": "custom",
+      "refersTo": "coin",
+      "description": "Numbered coin for worlds, unit titles and steps, joined by a dashed path.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-coin\">1</span><span class=\"ds-path\"></span><span class=\"ds-coin\">2</span><span class=\"ds-path\"></span><span class=\"ds-coin\">3</span></div>",
+      "css": ":host{--green-950:#04190f;--green-900:#06271c;--green-800:#0a3a2a;--green-700:#0a4a34;--green-600:#136246;--mint:#e9f3ec;--paper:#fff;--ink:#0b2a1f;--muted:#46614f;--line:#d3e6da;--line-strong:#b9d4c4;--gold-500:#f4b41a;--gold-700:#b37d05;--gold-ink:#8a5a00;--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-pop:cubic-bezier(0.34,1.56,0.64,1);--map-dots:radial-gradient(circle at 1.5px 1.5px,rgba(255,255,255,0.07) 1.5px,transparent 0);font-family:'Public Sans',system-ui,sans-serif;color:var(--ink)}.ds-row{display:flex;align-items:center;gap:0;padding:24px;background:var(--mint)}.ds-path{width:48px;border-top:3px dashed var(--line-strong);margin:0 6px}.ds-coin{width:68px;height:68px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--green-700);color:var(--gold-500);font:400 1.9rem/1 'Luckiest Guy','Arial Rounded MT Bold',sans-serif;padding-top:.12em;box-shadow:inset 0 0 0 4px rgba(255,255,255,.1),0 5px 0 var(--green-950);transition:transform .3s var(--ease-pop)}.ds-coin:hover{transform:translateY(-4px) rotate(-6deg)}"
+    },
+    {
+      "name": "Try Card",
+      "kind": "card",
+      "refersTo": "try-card",
+      "description": "Solvable question card resting on the green hero.",
+      "html": "<div class=\"ds-hero\"><div class=\"ds-try\"><div class=\"ds-try-head\"><h2>Hemen bir soru çöz</h2><span class=\"ds-stars\"><svg class=\"ds-star\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z\"/></svg><svg class=\"ds-star off\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z\"/></svg><svg class=\"ds-star off\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z\"/></svg></span></div><p class=\"ds-q\"><span class=\"ds-m\">√48</span> sayısı <span class=\"ds-m\">a√b</span> biçiminde en sade hâliyle yazılırsa <span class=\"ds-m\">a + b</span> kaçtır?</p><div class=\"ds-opts\"><button class=\"ds-opt is-right\">7</button><button class=\"ds-opt\">14</button><button class=\"ds-opt is-wrong\">12</button><button class=\"ds-opt\">19</button></div><p class=\"ds-fb\">Doğru bildiğin cevaba dokun.</p></div></div>",
+      "css": ":host{--green-950:#04190f;--green-900:#06271c;--green-800:#0a3a2a;--green-700:#0a4a34;--green-600:#136246;--mint:#e9f3ec;--paper:#fff;--ink:#0b2a1f;--muted:#46614f;--line:#d3e6da;--line-strong:#b9d4c4;--gold-500:#f4b41a;--gold-700:#b37d05;--gold-ink:#8a5a00;--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-pop:cubic-bezier(0.34,1.56,0.64,1);--map-dots:radial-gradient(circle at 1.5px 1.5px,rgba(255,255,255,0.07) 1.5px,transparent 0);font-family:'Public Sans',system-ui,sans-serif;color:var(--ink)}.ds-hero{padding:28px;background-color:var(--green-800);background-image:var(--map-dots);background-size:28px 28px}.ds-try{background:var(--paper);border-radius:30px;padding:26px 26px 22px;box-shadow:0 8px 0 var(--green-950),0 30px 60px -28px rgba(4,25,15,.6);max-width:460px}.ds-try-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.ds-try-head h2{margin:0;font:800 1.02rem/1.3 'Public Sans',sans-serif;color:var(--green-600)}.ds-stars{display:flex;gap:3px;font-size:1.5rem}.ds-star{width:1em;height:1em;color:var(--gold-500)}.ds-star.off{color:rgba(10,58,42,.16)}.ds-q{font-weight:800;font-size:1.3rem;line-height:1.35;color:var(--green-800);margin:0 0 20px}.ds-m{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-weight:700;white-space:nowrap}.ds-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ds-opt{--lip:var(--line-strong);--ring:inset 0 0 0 2px var(--line);border:0;border-radius:18px;padding:15px 12px;font:700 1.45rem/1.2 'Cambria Math','STIX Two Math',Georgia,serif;color:var(--green-800);background:var(--mint);box-shadow:var(--ring),0 5px 0 var(--lip);cursor:pointer;transition:transform .16s var(--ease-out),box-shadow .16s var(--ease-out)}.ds-opt:hover{transform:translateY(-2px);box-shadow:var(--ring),0 7px 0 var(--lip)}.ds-opt:active{transform:translateY(4px);box-shadow:var(--ring),0 1px 0 var(--lip)}.ds-opt:focus-visible{outline:3px solid var(--gold-500);outline-offset:3px}.ds-opt.is-right{--lip:var(--green-950);--ring:inset 0 0 0 2px var(--green-600);background:var(--green-600);color:#fff}.ds-opt.is-wrong{--lip:#8f2c1d;--ring:inset 0 0 0 2px #f0c4b8;background:#fbe9e4;color:#8f2c1d}.ds-fb{margin:18px 0 0;color:var(--muted);font-size:.98rem}"
+    },
+    {
+      "name": "Game Card",
+      "kind": "card",
+      "refersTo": "game-glyph",
+      "description": "A stop on the unit path: green art band with a gold glyph coin, then title, line and stars.",
+      "html": "<a class=\"ds-game\" href=\"#\"><div class=\"ds-art\"><span class=\"ds-glyph\">24÷6</span></div><div class=\"ds-body\"><h3>Çarpan Yağmuru</h3><p>Gökten düşen sayılardan yalnızca hedef sayının çarpanlarını yakala.</p><div class=\"ds-foot\"><span class=\"ds-link\">Oyna →</span><span class=\"ds-gstars\"><svg class=\"ds-star\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z\"/></svg><svg class=\"ds-star\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z\"/></svg><svg class=\"ds-star off\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z\"/></svg></span></div></div></a>",
+      "css": ":host{--green-950:#04190f;--green-900:#06271c;--green-800:#0a3a2a;--green-700:#0a4a34;--green-600:#136246;--mint:#e9f3ec;--paper:#fff;--ink:#0b2a1f;--muted:#46614f;--line:#d3e6da;--line-strong:#b9d4c4;--gold-500:#f4b41a;--gold-700:#b37d05;--gold-ink:#8a5a00;--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-pop:cubic-bezier(0.34,1.56,0.64,1);--map-dots:radial-gradient(circle at 1.5px 1.5px,rgba(255,255,255,0.07) 1.5px,transparent 0);font-family:'Public Sans',system-ui,sans-serif;color:var(--ink)}.ds-game{display:flex;flex-direction:column;max-width:340px;background:var(--paper);border:2px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 4px 0 var(--line);text-decoration:none;color:inherit;transition:transform .2s var(--ease-out),box-shadow .2s var(--ease-out),border-color .2s}.ds-game:hover{transform:translateY(-3px);border-color:var(--line-strong);box-shadow:0 7px 0 var(--line-strong)}.ds-game:focus-visible{outline:3px solid var(--gold-500);outline-offset:3px}.ds-art{height:116px;display:flex;align-items:center;justify-content:center;background-color:var(--green-800);background-image:var(--map-dots);background-size:22px 22px}.ds-glyph{min-width:76px;height:76px;padding:0 14px;border-radius:38px;display:inline-flex;align-items:center;justify-content:center;font:700 1.7rem/1 'Cambria Math','STIX Two Math',Georgia,serif;color:var(--green-950);background:var(--gold-500);box-shadow:0 5px 0 var(--green-950);transition:transform .3s var(--ease-pop)}.ds-game:hover .ds-glyph{transform:translateY(-4px) rotate(-4deg)}.ds-body{padding:20px 22px 22px}.ds-body h3{margin:0 0 6px;font:800 1.2rem/1.25 'Public Sans',sans-serif;color:var(--green-800)}.ds-body p{margin:0 0 16px;color:var(--muted);font-size:.96rem}.ds-foot{display:flex;justify-content:space-between;align-items:center}.ds-link{font-weight:800;color:var(--green-600)}.ds-gstars{display:inline-flex;gap:2px}.ds-star{width:20px;height:20px;color:var(--gold-500)}.ds-star.off{color:rgba(10,58,42,.16)}"
+    },
+    {
+      "name": "Tool Row",
+      "kind": "card",
+      "refersTo": "tool-row",
+      "description": "Full-width paper row linking to a free tool.",
+      "html": "<a class=\"ds-tool\" href=\"#\"><span class=\"ds-tile\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 9v4l2 2M9 2h6\"/></svg></span><div><h3>Pomodoro</h3><p>25 dakika odak, 5 dakika mola.</p></div><svg class=\"ds-arr\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ":host{--green-950:#04190f;--green-900:#06271c;--green-800:#0a3a2a;--green-700:#0a4a34;--green-600:#136246;--mint:#e9f3ec;--paper:#fff;--ink:#0b2a1f;--muted:#46614f;--line:#d3e6da;--line-strong:#b9d4c4;--gold-500:#f4b41a;--gold-700:#b37d05;--gold-ink:#8a5a00;--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-pop:cubic-bezier(0.34,1.56,0.64,1);--map-dots:radial-gradient(circle at 1.5px 1.5px,rgba(255,255,255,0.07) 1.5px,transparent 0);font-family:'Public Sans',system-ui,sans-serif;color:var(--ink)}.ds-tool{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:22px 24px;background:var(--paper);border:2px solid var(--line);border-radius:20px;box-shadow:0 4px 0 var(--line);text-decoration:none;color:inherit;max-width:560px;transition:transform .2s var(--ease-out),box-shadow .2s var(--ease-out),border-color .2s}.ds-tool:hover{transform:translateY(-2px);border-color:var(--line-strong);box-shadow:0 6px 0 var(--line-strong)}.ds-tool:hover .ds-arr{transform:translateX(4px)}.ds-tool:focus-visible{outline:3px solid var(--gold-500);outline-offset:3px}.ds-tile{width:52px;height:52px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;background:var(--mint);color:var(--green-600)}.ds-tile svg{width:26px;height:26px}.ds-tool h3{margin:0 0 2px;font:800 1.2rem/1.25 'Public Sans',sans-serif;color:var(--green-800)}.ds-tool p{margin:0;color:var(--muted)}.ds-arr{width:22px;height:22px;color:var(--green-600);transition:transform .2s var(--ease-out)}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Mint pill link; inert grey when coming soon.",
+      "html": "<div class=\"ds-chips\"><a class=\"ds-chip\" href=\"#\">Ders notu</a><span class=\"ds-chip is-soon\">Video · Yakında</span></div>",
+      "css": ":host{--green-950:#04190f;--green-900:#06271c;--green-800:#0a3a2a;--green-700:#0a4a34;--green-600:#136246;--mint:#e9f3ec;--paper:#fff;--ink:#0b2a1f;--muted:#46614f;--line:#d3e6da;--line-strong:#b9d4c4;--gold-500:#f4b41a;--gold-700:#b37d05;--gold-ink:#8a5a00;--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-pop:cubic-bezier(0.34,1.56,0.64,1);--map-dots:radial-gradient(circle at 1.5px 1.5px,rgba(255,255,255,0.07) 1.5px,transparent 0);font-family:'Public Sans',system-ui,sans-serif;color:var(--ink)}.ds-chips{display:flex;gap:10px}.ds-chip{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:var(--mint);border:2px solid var(--line);color:var(--green-700);font-weight:800;font-size:.84rem;text-decoration:none;transition:background-color .2s,color .2s,border-color .2s}a.ds-chip:hover{background:var(--green-700);border-color:var(--green-700);color:#fff}a.ds-chip:focus-visible{outline:3px solid var(--gold-500);outline-offset:3px}.ds-chip.is-soon{background:#f1f4f2;border-color:#e2e8e4;color:#5f6f67}"
+    },
+    {
+      "name": "Note Rule Box",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Lesson-note rule box and worked example.",
+      "html": "<div class=\"ds-rule\"><strong>Sıfır ve negatif üs</strong><p>Sıfırdan farklı her sayının sıfırıncı kuvveti 1'dir.</p></div><div class=\"ds-ex\"><p class=\"ds-ex-q\"><span>Örnek</span>2⁵ · 2³ ÷ 2⁴ işleminin sonucu kaçtır?</p><div class=\"ds-ex-a\"><span>Çözüm</span><p>Üsler: 5 + 3 − 4 = 4.</p></div></div>",
+      "css": ":host{--green-950:#04190f;--green-900:#06271c;--green-800:#0a3a2a;--green-700:#0a4a34;--green-600:#136246;--mint:#e9f3ec;--paper:#fff;--ink:#0b2a1f;--muted:#46614f;--line:#d3e6da;--line-strong:#b9d4c4;--gold-500:#f4b41a;--gold-700:#b37d05;--gold-ink:#8a5a00;--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-pop:cubic-bezier(0.34,1.56,0.64,1);--map-dots:radial-gradient(circle at 1.5px 1.5px,rgba(255,255,255,0.07) 1.5px,transparent 0);font-family:'Public Sans',system-ui,sans-serif;color:var(--ink)}.ds-rule{background:var(--mint);border:2px solid var(--line-strong);border-radius:20px;padding:16px 20px;margin:0 0 18px;max-width:600px}.ds-rule strong{display:block;font-size:.95rem;font-weight:800;color:var(--green-600);margin-bottom:4px}.ds-rule p{margin:0}.ds-ex{border:2px solid var(--line);border-radius:20px;background:var(--paper);overflow:hidden;max-width:600px}.ds-ex-q{margin:0;padding:16px 20px;background:#fdf1d2;color:#4a3806}.ds-ex-q span{font-size:.9rem;font-weight:800;margin-right:10px;color:var(--gold-ink)}.ds-ex-a{padding:16px 20px}.ds-ex-a span{display:block;font-size:.9rem;font-weight:800;color:var(--green-600);margin-bottom:4px}.ds-ex-a p{margin:0}"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "button-sm",
+      "description": "One-line night-green bar with wordmark, links and the small primary button.",
+      "html": "<header class=\"ds-bar\"><a class=\"ds-brand\" href=\"#\"><strong>Merakla Matematik</strong><span>Murat Eren Akgün</span></a><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Ana Sayfa</a><a href=\"#\">Ben Kimim</a><a href=\"#\">Oyunlar</a><a href=\"#\">Çıkmış Sorular</a><a href=\"#\">Dersler &amp; Notlar</a><a href=\"#\">Pomodoro</a><a class=\"ds-sm\" href=\"#\">Özel ders</a></nav></header>",
+      "css": ":host{--green-950:#04190f;--green-900:#06271c;--green-800:#0a3a2a;--green-700:#0a4a34;--green-600:#136246;--mint:#e9f3ec;--paper:#fff;--ink:#0b2a1f;--muted:#46614f;--line:#d3e6da;--line-strong:#b9d4c4;--gold-500:#f4b41a;--gold-700:#b37d05;--gold-ink:#8a5a00;--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-pop:cubic-bezier(0.34,1.56,0.64,1);--map-dots:radial-gradient(circle at 1.5px 1.5px,rgba(255,255,255,0.07) 1.5px,transparent 0);font-family:'Public Sans',system-ui,sans-serif;color:var(--ink)}.ds-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px;padding:0 24px;background:var(--green-900);border-bottom:1px solid rgba(255,255,255,.08)}.ds-brand{display:flex;flex-direction:column;line-height:1.1;text-decoration:none}.ds-brand strong{font:400 1.22rem 'Luckiest Guy',sans-serif;letter-spacing:.02em;color:var(--gold-500);white-space:nowrap}.ds-brand span{font-size:.78rem;font-weight:600;color:#c9ded1;white-space:nowrap}.ds-nav{display:flex;align-items:center;gap:4px}.ds-nav a:not(.ds-sm){position:relative;padding:9px 13px;border-radius:12px;font-weight:700;font-size:.95rem;text-decoration:none;color:#c9ded1;white-space:nowrap;transition:color .2s,background-color .2s}.ds-nav a:not(.ds-sm):hover{color:#fff;background:rgba(255,255,255,.07)}.ds-nav a:focus-visible{outline:3px solid var(--gold-500);outline-offset:3px}.ds-nav a[aria-current=page]{color:#fff}.ds-nav a[aria-current=page]::after{content:'';position:absolute;left:13px;right:13px;bottom:2px;height:3px;border-radius:3px;background:var(--gold-500)}.ds-sm{margin-left:10px;padding:9px 15px;border-radius:12px;background:var(--gold-500);color:var(--green-950);font-weight:800;font-size:.9rem;text-decoration:none;white-space:nowrap;box-shadow:0 4px 0 var(--gold-700);transition:transform .16s var(--ease-out),box-shadow .16s var(--ease-out)}.ds-sm:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--gold-700)}.ds-sm:active{transform:translateY(4px);box-shadow:0 1px 0 var(--gold-700)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Level Map",
+    "overview": "The site is the level-select screen of a mobile game. The 12 units of 8th-grade math are 12 worlds, the 36 games are stops along a dashed path, and stars fill in as a student plays. Dark brand-green fields carry the map (dotted like a game board), light mint fields carry reading, and gold appears only where a game would put it: on stars, on coins, and on the one button that matters. Everything that can be pressed has a physical lip and sinks when pressed.\n\nThe world is loud in its materials and calm in its layout. Display type is a chunky comic face that rhymes with the hand-lettered logo; body text is a plain, sturdy sans for 13 and 14 year olds reading on a phone. Proof is the tools themselves: a question that can be solved in the first viewport, the 36-game map, real notes. No testimonials, no invented numbers.\n\nIt rejects the default \"private tutor brochure\": cream paper, serif headlines, stock photos of desks.",
+    "keyCharacteristics": [
+      "Dark green map fields with a 28px dot grid; light mint reading fields; white paper panels between them.",
+      "Gold reserved for stars, coins and the primary button.",
+      "Lipped \"coin\" controls: a hard, same-family bottom edge that collapses on press.",
+      "Round coin nodes joined by 3px dashed paths, as the map's only connective device.",
+      "One authored motion moment (the staggered map reveal); everything else is short ease-out feedback."
+    ],
+    "rules": [
+      {
+        "name": "The Gold Means Reward Rule",
+        "body": "Gold (#f4b41a) fills only stars, coins (numerals, glyph coins, stop dots) and the primary `btn-primary`. Its shipped exceptions are functional, not decorative: the wordmark, the 3px focus ring, and the 3px current-page bar in the top nav. A gold hover, gold border or gold gradient anywhere else is drift.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Fields Rule",
+        "body": "A section is either a map field (green-800/950 + dot grid, white text) or a reading field (mint or paper, ink text). Nothing in between: no grey panels, no cream.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Weight Display Rule",
+        "body": "Luckiest Guy is set at weight 400 and nowhere else; never synthesised bold, never for body, labels or long headings inside notes.",
+        "section": "typography"
+      },
+      {
+        "name": "The One-Line Bar Rule",
+        "body": "On desktop the top bar is a single row: brand, six links (Ana Sayfa, Ben Kimim, Oyunlar, Çıkmış Sorular, Dersler & Notlar, Pomodoro) and the small \"Özel ders\" button, all `nowrap`. When it no longer fits (1180px), it collapses into the menu sheet; it never wraps to two lines.",
+        "section": "layout"
+      },
+      {
+        "name": "The Same-Family Lip Rule",
+        "body": "A lip is always straight down (no x offset) and always a darker step of the surface's own family. Never a black diagonal offset; that belongs to neobrutalism, not to this world.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Moment Rule",
+        "body": "The site has a single authored motion moment: the map reveal. When the worlds map or a unit's stops enter the viewport, each item rises 18px from 94% scale, staggered 50ms per item (capped at 8 steps), with a 350ms opacity fade and a 500ms pop transform. Other `[data-reveal]` blocks get a plain 14px, 450ms fade-up. Small rewards (star pop, wrong-answer shake) are feedback, not choreography.",
+        "section": "motion"
+      }
+    ],
+    "dos": [
+      "Do keep gold (#f4b41a) for stars, coins and `btn-primary`, with only the wordmark, focus ring and current-page bar as exceptions.",
+      "Do put every map field on green-800 or green-950 with the 28px `--map-dots` grid.",
+      "Do give every pressable control a straight-down same-family lip (5px, 4px small) that grows to 7px on hover and shrinks to 1px as it sinks 4px on press.",
+      "Do connect sequences (worlds, stops, steps) with 3px dashed line-strong paths and number them with coins.",
+      "Do set Luckiest Guy at weight 400 only, and keep both latin and latin-ext woff2 files so Turkish letters stay in face.",
+      "Do keep the desktop top bar on one line; collapse to the menu sheet at 1180px instead of wrapping.",
+      "Do keep a question solvable in the first viewport and every page one tap from the Instagram DM."
+    ],
+    "donts": [
+      "Don't add a second authored motion moment; reveals other than the map stay plain fade-ups.",
+      "Don't use gold for hovers, borders, gradients or decoration.",
+      "Don't link from games (the games page or any game screen) to lesson notes. Notes may link to games; games never link back.",
+      "Don't restyle or restructure the lesson-video section on `ders-notlari.html` (the video frame and the \"Tüm videolar için\" YouTube channel line above \"Ünite notları\"); it belongs to separate work.",
+      "Don't use cream paper, serif headlines or grey panels; the light field is mint, derived from green.",
+      "Don't use black diagonal offset shadows; lips are vertical and same-family.",
+      "Don't add uppercase tracked labels above headings, testimonials, or invented statistics."
+    ]
+  }
+}
